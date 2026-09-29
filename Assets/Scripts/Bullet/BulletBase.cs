@@ -1,39 +1,43 @@
+using Common;
 using UnityEngine;
 
-public abstract class BulletBase : MonoBehaviour,IPooledObject
+namespace Bullet
 {
-    [SerializeField] protected BulletType bulletType;
-    [SerializeField] protected HitTarget hitTarget;
-    [SerializeField] protected float damageAmount;
-
-    public virtual void SetDamageAmount(float amount)
+    public abstract class BulletBase : MonoBehaviour, IPooledObject
     {
-        damageAmount = amount;
-    }
+        [SerializeField] protected BulletType bulletType;
+        [SerializeField] protected HitTarget hitTarget;
+        [SerializeField] protected float damageAmount;
 
-    public virtual void ReturnToPool()
-    {
-        ObjectPool.Instance.ReturnToPool(bulletType, gameObject);
-    }
+        public virtual void SetDamageAmount(float amount)
+        {
+            damageAmount = amount;
+        }
 
-    public virtual bool CheckHit(IStatus hitObject)
-    {
-        ActorType hitActor = hitObject.ActorType;
-        if(hitTarget == HitTarget.Both && (hitActor == ActorType.Player || hitActor == ActorType.Enemy))
+        public virtual void ReturnToPool()
         {
-            return true;
+            ObjectPool.Instance.ReturnToPool(bulletType, gameObject);
         }
-        else if(hitTarget == HitTarget.Enemy && hitActor == ActorType.Enemy)
+
+        public virtual bool CheckHit(IStatus hitObject)
         {
-            return true;
-        }
-        else if (hitTarget == HitTarget.Player && hitActor == ActorType.Player)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
+            ActorType hitActor = hitObject.ActorType;
+            if (hitTarget == HitTarget.Both && (hitActor == ActorType.Player || hitActor == ActorType.Enemy))
+            {
+                return true;
+            }
+            else if (hitTarget == HitTarget.Enemy && hitActor == ActorType.Enemy)
+            {
+                return true;
+            }
+            else if (hitTarget == HitTarget.Player && hitActor == ActorType.Player)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 }

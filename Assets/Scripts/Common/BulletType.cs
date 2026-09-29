@@ -1,8 +1,11 @@
-/// <summary>
-/// 弾の種類
-/// </summary>
-public enum BulletType
+namespace Common
 {
-    Normal,  // 通常弾
-    Homing,  // 追尾弾
+    /// <summary>
+    /// 弾の種類
+    /// </summary>
+    public enum BulletType
+    {
+        Normal,  // 通常弾
+        Homing,  // 追尾弾
+    }
 }
