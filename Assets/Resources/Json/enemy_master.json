@@ -1,0 +1,36 @@
+{
+  "Sheets": [
+    {
+      "EnemyId": "E001",
+      "EnemyName": "ゴブリンフライヤー（ザコ）",
+      "MaxHp": 3,
+      "MaxEp": 3,
+      "AttackPower": 100,
+      "MoveSpeed": 3.0,
+      "RotateSpeed": 3.0,
+      "AiJsonName": "zako_rush",
+      "BulletTypeName": [
+        "Normal"
+      ] ,
+      "PatternAssetName": [
+        "1WayPattern"
+      ]
+    },
+    {
+      "EnemyId": "B001",
+      "EnemyName": "ドラゴン",
+      "MaxHp": 3,
+      "MaxEp": 3,
+      "AttackPower": 100,
+      "MoveSpeed": 3.0,
+      "RotateSpeed": 3.0,
+      "AiJsonName": "zako_rush",
+      "BulletTypeName": [
+        "Normal"
+      ] ,
+      "PatternAssetName": [
+        "1WayPattern"
+      ]
+    }
+  ]
+}
