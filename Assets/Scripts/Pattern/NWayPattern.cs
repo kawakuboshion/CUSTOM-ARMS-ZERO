@@ -24,7 +24,7 @@ namespace Pattern
                 Quaternion bulletRotation = rotation * Quaternion.Euler(0, 0, currentAngle);
 
                 // 指定された弾の種類をオブジェクトプールから発射！
-                ObjectPool.Instance.Launch(bulletType, origin, bulletRotation);
+                ObjectPool.Instance.Launch(bulletType, HitTarget.Player, origin, bulletRotation);
             }
         }
     }

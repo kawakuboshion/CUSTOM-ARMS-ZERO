@@ -1,3 +1,4 @@
+using Bullet;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -58,7 +59,7 @@ namespace Common
         /// <param name="position">弾の座標</param>
         /// <param name="rotation">弾の回転</param>
         /// <returns>弾</returns>
-        public GameObject Launch(BulletType type, Vector3 position, Quaternion rotation)
+        public GameObject Launch(BulletType type, HitTarget target, Vector3 position, Quaternion rotation)
         {
             if (!poolDictionary.ContainsKey(type))
             {
@@ -77,6 +78,9 @@ namespace Common
             {
                 obj = Instantiate(prefabDictionary[type], transform);
             }
+
+            // 弾のターゲットを設定
+            obj.transform.GetComponent<BulletBase>().SetHitTarget(target);
 
             // 位置と角度を設定してアクティブにする
             obj.transform.position = position;

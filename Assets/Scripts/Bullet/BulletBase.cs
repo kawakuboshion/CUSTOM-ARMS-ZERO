@@ -14,6 +14,11 @@ namespace Bullet
             damageAmount = amount;
         }
 
+        public virtual void SetHitTarget(HitTarget target)
+        {
+            hitTarget = target;
+        }
+
         public virtual void ReturnToPool()
         {
             ObjectPool.Instance.ReturnToPool(bulletType, gameObject);
@@ -21,6 +26,10 @@ namespace Bullet
 
         public virtual bool CheckHit(IStatus hitObject)
         {
+            if(hitObject == null)
+            {
+                return false;
+            }
             ActorType hitActor = hitObject.ActorType;
             if (hitTarget == HitTarget.Both && (hitActor == ActorType.Player || hitActor == ActorType.Enemy))
             {
