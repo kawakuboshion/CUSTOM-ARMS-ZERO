@@ -10,6 +10,8 @@ namespace Player
         public ActorType ActorType { get; set; } = ActorType.Player;
         public float MaxHp { get { return maxHp; } set { maxHp = value; } }
         public float CurrentHp { get; set; }
+        public float MaxEp { get { return maxEp; } set { maxEp = value; } }
+        public float CurrentEp { get; set; }
         public float AttackPower { get { return attackPower; } set { attackPower = value; } }
         public float MoveSpeed { get { return moveSpeed; } set { moveSpeed = value; } }
         public float RotateSpeed { get { return rotateSpeed; } set { rotateSpeed = value; } }
@@ -20,6 +22,7 @@ namespace Player
         public List<BulletPatternBase> CurrentPattern { get => currentPattern; set => currentPattern = value; }
 
         [SerializeField] private float maxHp = 100;
+        [SerializeField] private float maxEp = 100;
         [SerializeField] private float attackPower = 100;
         [SerializeField] private float moveSpeed = 100;
         [SerializeField] private float rotateSpeed = 100;

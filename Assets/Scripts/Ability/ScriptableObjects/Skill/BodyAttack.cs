@@ -1,0 +1,56 @@
+using System.Collections;
+using UnityEngine;
+using Common;
+
+namespace Ability.ScriptableObjects.Skill
+{
+    [CreateAssetMenu(fileName = "New Body Attack", menuName = "ScriptableObject/Abilities/Skill/Body Attack")]
+    public class BodyAttack : AbilityData
+    {
+        [Header("攻撃パラメータ")]
+        public float damageAmount = 10f; // 攻撃力
+        public float attackRange = 1f; // 攻撃範囲
+        public float attackDuration = 0.5f; // 攻撃の持続時間
+        public float speedBoost = 5f; // 突進の速度ブースト量
+        public override void Execute(GameObject user)
+        {
+            user.GetComponent<MonoBehaviour>().StartCoroutine(AttackCoroutine(user));
+        }
+
+        private IEnumerator AttackCoroutine(GameObject user)
+        {
+            if(user.TryGetComponent(out IStatus status) && status.CurrentEp >= epCost)
+            {
+                if (user.TryGetComponent(out Rigidbody2D rb))
+                {
+                    rb.linearVelocity += (Vector2)(user.transform.up * speedBoost); // 前方に突進する力を加える
+                }
+
+                if (user.TryGetComponent(out Collider2D collider))
+                {
+                    collider.enabled = false; // 攻撃中は当たり判定を無効化
+                }
+
+                float elapsedTime = 0f;
+                while (elapsedTime < attackDuration)
+                {
+                    elapsedTime += Time.deltaTime;
+                    // 攻撃範囲内の敵を検出してダメージを与える
+                    Collider2D[] hitColliders = Physics2D.OverlapCircleAll(user.transform.position, attackRange);
+                    foreach (var hitCollider in hitColliders)
+                    {
+                        if (hitCollider.TryGetComponent(out IStatus enemyStatus) && enemyStatus != status)
+                        {
+                            enemyStatus.ApplyDamage(damageAmount + status.AttackPower);
+                        }
+                    }
+                    yield return null;
+                }
+
+                if (collider != null)
+                {
+                    collider.enabled = true; // 攻撃後は当たり判定を有効化
+                }
+            }        }
+    }
+}
