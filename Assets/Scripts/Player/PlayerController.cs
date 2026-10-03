@@ -1,3 +1,4 @@
+using Ability;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,21 +8,27 @@ namespace Player
     {
         [SerializeField] private PlayerStatus status;
         [SerializeField] private PlayerShot shooter;
+        [SerializeField] private AbilityExecutor abilityExecutor;
         private Rigidbody2D rb;
         private InputAction moveAction;
         private InputAction shotAction;
+        private InputAction skillAction;
+        private InputAction ultimateAction;
 
         void Start()
         {
             rb = GetComponent<Rigidbody2D>();
             moveAction = InputSystem.actions.FindAction("Move");
             shotAction = InputSystem.actions.FindAction("Shot");
+            skillAction = InputSystem.actions.FindAction("Skill");
+            ultimateAction = InputSystem.actions.FindAction("Ultimate");
         }
 
         void Update()
         {
             Movement();
             Shot();
+            UseAbility();
         }
 
         private void Movement()
@@ -51,6 +58,19 @@ namespace Player
             if (shotAction.IsPressed())
             {
                 shooter.Fire();
+            }
+        }
+
+        private void UseAbility()
+        {
+            if (skillAction.IsPressed())
+            {
+                abilityExecutor.TryExecuteAbility((int)AbilityType.Skill);
+            }
+
+            if (ultimateAction.IsPressed())
+            {
+                abilityExecutor.TryExecuteAbility((int)AbilityType.Ultimate);
             }
         }
     }
