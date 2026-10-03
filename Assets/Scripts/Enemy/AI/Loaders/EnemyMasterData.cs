@@ -1,0 +1,26 @@
+using System;
+using System.Collections.Generic;
+
+namespace Enemy
+{
+    [Serializable]
+    public class EnemyMasterRow
+    {
+        public string EnemyId;
+        public string EnemyName;
+        public int MaxHp;
+        public int MaxEp;
+        public float AttackPower;
+        public float MoveSpeed;
+        public float RotateSpeed;
+        public string AiJsonName;       // AIのJSONファイル名
+        public string[] BulletTypeName;  // 弾のタイプ名
+        public string[] PatternAssetName; // パターンのSOアセット名
+    }
+
+    [Serializable]
+    public class EnemyMasterData
+    {
+        public List<EnemyMasterRow> Sheets;
+    }
+}
