@@ -68,7 +68,7 @@ namespace Enemy
             var (enemyBullet, enemyPattern) = Status.GetCurrentBulletAndPattern();
             if (enemyPattern != null)
             {
-                enemyPattern.Fire(enemyBullet, transform.position, transform.rotation);
+                enemyPattern.Fire(enemyBullet, HitTarget.Player, transform.position, transform.rotation);
             }
         }
     }

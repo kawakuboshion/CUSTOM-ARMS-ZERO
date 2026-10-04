@@ -9,7 +9,7 @@ namespace Pattern
         [SerializeField] private int bulletCount = 3; // 弾の数（3Wayなら3）
         [SerializeField] private float angleRange = 30f; // 広がる角度の範囲
 
-        public override void Fire(BulletType bulletType, Vector3 origin, Quaternion rotation)
+        public override void Fire(BulletType bulletType, HitTarget hitTarget, Vector3 origin, Quaternion rotation)
         {
             if (bulletCount <= 0) return;
 
@@ -24,7 +24,7 @@ namespace Pattern
                 Quaternion bulletRotation = rotation * Quaternion.Euler(0, 0, currentAngle);
 
                 // 指定された弾の種類をオブジェクトプールから発射！
-                ObjectPool.Instance.Launch(bulletType, HitTarget.Player, origin, bulletRotation);
+                ObjectPool.Instance.Launch(bulletType, hitTarget, origin, bulletRotation);
             }
         }
     }
