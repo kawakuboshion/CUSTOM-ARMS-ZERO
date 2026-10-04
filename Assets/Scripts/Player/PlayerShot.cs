@@ -1,4 +1,5 @@
 using UnityEngine;
+using Common;
 
 namespace Player
 {
@@ -14,7 +15,7 @@ namespace Player
             {
                 var fireData = playerStatus.GetCurrentBulletAndPattern();
 
-                fireData.Item2?.Fire(fireData.Item1, transform.position, transform.rotation);
+                fireData.Item2?.Fire(fireData.Item1, HitTarget.Enemy, transform.position, transform.rotation);
 
                 playerStatus.StartCoolTime();
             }

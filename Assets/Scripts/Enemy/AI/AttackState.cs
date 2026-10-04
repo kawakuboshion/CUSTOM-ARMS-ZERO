@@ -1,4 +1,5 @@
 using UnityEngine;
+using Common;
 
 namespace Enemy.AI
 {
@@ -21,7 +22,7 @@ namespace Enemy.AI
             if (timer >= attackInterval)
             {
                 var (bulletType, pattern) = enemy.Status.GetCurrentBulletAndPattern();
-                pattern.Fire(bulletType, enemy.transform.position, enemy.transform.rotation);
+                pattern.Fire(bulletType, HitTarget.Player, enemy.transform.position, enemy.transform.rotation);
 
                 timer = 0f;
             }
