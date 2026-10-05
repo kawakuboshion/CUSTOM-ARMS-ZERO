@@ -1,0 +1,26 @@
+{
+  "stageName": "Stage 1: Cosmic Dust",
+  "spawnEvents": [
+    {
+      "enemyId": "E001",
+      "spawnX": -2.0,
+      "spawnY": 6.0,
+      "conditionType": "Time",
+      "conditionValue": 2.0
+    },
+    {
+      "enemyId": "E001",
+      "spawnX": 2.0,
+      "spawnY": 6.0,
+      "conditionType": "Time",
+      "conditionValue": 2.5
+    },
+    {
+      "enemyId": "B001",
+      "spawnX": 0.0,
+      "spawnY": 4.0,
+      "conditionType": "Defeat",
+      "conditionValue": 0.0
+    }
+  ]
+}
