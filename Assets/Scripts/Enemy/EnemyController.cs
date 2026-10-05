@@ -1,8 +1,9 @@
-using UnityEngine;
+using Common;
 using Enemy.AI;
 using Pattern;
-using Common;
+using Systems;
 using System;
+using UnityEngine;
 
 namespace Enemy
 {
@@ -13,17 +14,26 @@ namespace Enemy
         public EnemyStatus Status { get; private set; }
         private EnemyStateBase currentState;
 
-        private void Start()
+        private void Awake()
         {
             Status = GetComponent<EnemyStatus>();
-            // IDを基にマスターデータから設定を適用
-            SetupFromMaster("E001");
         }
 
         public void SetupFromMaster(string enemyId)
         {
+            if (EnemyMasterManager.Instance == null)
+            {
+                Debug.LogError("EnemyMasterManager がシーン内に存在しないか、初期化が間に合っていません！");
+                return;
+            }
+
             EnemyMasterRow master = EnemyMasterManager.Instance.GetEnemyData(enemyId);
-            if (master == null) return;
+
+            if (master == null)
+            {
+                Debug.LogError($"敵ID: [{enemyId}] はマスターデータに登録されていません。");
+                return;
+            }
 
             // 1. 基本ステータスの適用
             Status.EnemyId = master.EnemyId;

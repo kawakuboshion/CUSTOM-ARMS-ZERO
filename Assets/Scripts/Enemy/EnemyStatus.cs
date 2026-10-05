@@ -1,8 +1,8 @@
 using Common;
 using Pattern;
+using Systems;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 namespace Enemy
 {
@@ -37,16 +37,14 @@ namespace Enemy
         private void Start()
         {
             CurrentHp = MaxHp;
+            GameManager.Instance.RegisterEnemy();
         }
 
         private void Update()
         {
             if(CurrentHp <= 0)
             {
-                // 敵が死亡した場合の処理
-                Debug.Log($"{EnemyName} が死亡しました。");
-
-                Destroy(gameObject); // オブジェクトを破棄する
+                Die();
             }
         }
 
@@ -84,6 +82,19 @@ namespace Enemy
             {
                 Debug.LogWarning("パターンのインデックスが範囲外です。");
             }
+        }
+
+        // 敵のHPが0になって消滅する関数内
+        public void Die()
+        {
+            // スコアを100点加算
+            GameManager.Instance.AddScore(100);
+
+            // 死亡した（数が減った）ことを報告
+            GameManager.Instance.UnregisterEnemy();
+
+            // プールに戻る、または破棄
+            Destroy(gameObject);
         }
     }
 }
