@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using Enemy;
 
 namespace Systems
 {
@@ -12,6 +13,7 @@ namespace Systems
         public GameState CurrentGameState => currentGameState;
 
         [Header("ゲームステータス")]
+        private EnemySpawner enemySpawner; // 敵スポナーの参照
         private int currentScore = 0;
         private int activeEnemyCount = 0; // 画面内の敵の数をリアルタイムにカウント
 
@@ -74,12 +76,24 @@ namespace Systems
             activeEnemyCount++;
         }
 
+        public void SetEnemySpawner(EnemySpawner spawner)
+        {
+            enemySpawner = spawner;
+        }
+
         // 敵が倒された（または画面外で消えた）時にカウントを減らす関数
         public void UnregisterEnemy()
         {
             activeEnemyCount = Mathf.Max(0, activeEnemyCount - 1);
 
             // もし「プレイ中」かつ「スケジュールが空（スポナー終了）」かつ「敵が0」ならステージクリア！
+            if (currentGameState == GameState.Playing && 
+                enemySpawner?.GetSpawnTimeLineCount() == 0 && 
+                activeEnemyCount == 0)
+            {
+                // ステージクリア時の処理
+                ChangeState(GameState.StageClear);
+            }
         }
     }
 }

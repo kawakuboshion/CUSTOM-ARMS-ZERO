@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Systems;
 using UnityEngine;
 
 namespace Enemy
@@ -13,18 +15,48 @@ namespace Enemy
 
         private List<SpawnEvent> spawnTimeline = new List<SpawnEvent>();
         private float elapsedTime = 0f;
+        
+        // UIに進捗を伝えるためのイベント
+        public static event Action<TimelineProgressInfo> OnTimelineProgressChanged;
+
+        // 統計用のカウンター
+        private TimelineProgressInfo timelineProgressInfo;
 
         void Start()
         {
             if (stageJsonFile != null)
             {
                 spawnTimeline = SpawnerJsonLoader.LoadTimelineFromJson(stageJsonFile.text);
+                timelineProgressInfo.remainingCount = spawnTimeline.Count;
+                timelineProgressInfo.completedCount = 0;
+
+                NotifyProgress();
             }
             else
             {
                 Debug.LogError("ステージのJSONファイルが割り当てられていません。");
             }
+            GameManager.Instance.SetEnemySpawner(this);
         }
+
+        private void NotifyProgress()
+        {
+            // 現在の目標テキストを条件クラスから取得
+            if (spawnTimeline.Count > 0)
+            {
+                string conditionText = spawnTimeline[0].condition.ConditionText;
+                timelineProgressInfo.currentConditionText = conditionText;
+            }
+            else
+            {
+                timelineProgressInfo.currentConditionText = "ALL WAVES SPAWNED";
+            }
+
+            // イベントを発火してUIシーンに届ける
+            OnTimelineProgressChanged?.Invoke(timelineProgressInfo);
+        }
+
+        public int GetSpawnTimeLineCount(){ return spawnTimeline.Count; }
 
         void Update()
         {
@@ -32,11 +64,19 @@ namespace Enemy
 
             elapsedTime += Time.deltaTime;
 
+            NotifyProgress();
+
+            spawnTimeline[0].condition.UpdateConditon();
+
             if (spawnTimeline[0].condition.CanSpawn(elapsedTime))
             {
                 Spawn(spawnTimeline[0]);
-
                 spawnTimeline.RemoveAt(0);
+
+                timelineProgressInfo.completedCount++;// 達成数をカウントアップ
+
+                // タイムラインが進んだのでUIに最新情報を通知
+                NotifyProgress();
             }
         }
 

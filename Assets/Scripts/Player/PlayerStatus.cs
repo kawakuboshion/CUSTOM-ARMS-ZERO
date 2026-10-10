@@ -1,6 +1,9 @@
 using Common;
 using Pattern;
+using System;
 using System.Collections.Generic;
+using Systems;
+using UI.HUD;
 using UnityEngine;
 
 namespace Player
@@ -8,8 +11,8 @@ namespace Player
     public class PlayerStatus : MonoBehaviour,IStatus
     {
         public ActorType ActorType { get; set; } = ActorType.Player;
-        public float MaxHp { get { return maxHp; } set { maxHp = value; } }
-        public float CurrentHp { get; set; }
+        public float MaxHp { get { return maxHp; } set { OnHpChanged?.Invoke(currentHp,value); maxHp = value; } }
+        public float CurrentHp { get { return currentHp; } set { OnHpChanged?.Invoke(value, MaxHp); currentHp = value; } }
         public float MaxEp { get { return maxEp; } set { maxEp = value; } }
         public float CurrentEp { get; set; }
         public float AttackPower { get { return attackPower; } set { attackPower = value; } }
@@ -22,6 +25,7 @@ namespace Player
         public List<BulletPatternBase> CurrentPattern { get => currentPattern; set => currentPattern = value; }
 
         [SerializeField] private float maxHp = 100;
+        [SerializeField] private float currentHp = 100;
         [SerializeField] private float maxEp = 100;
         [SerializeField] private float attackPower = 100;
         [SerializeField] private float moveSpeed = 100;
@@ -32,6 +36,9 @@ namespace Player
         private int currentBulletIndex = 0;
         private int currentPatternIndex = 0;
         private float coolTime = 0f;
+
+        // 🔔 HPが変更されたことを外部に通知するイベント（現在のHP, 最大HP を一緒に送る）
+        public static event Action<float, float> OnHpChanged;
 
         private void Start()
         {
@@ -52,6 +59,15 @@ namespace Player
             else
             {
                 CanFire = true;
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (GetIsDied())
+            {
+                Debug.Log("プレイヤーが死亡しました。");
+                GameManager.Instance.ChangeState(GameState.GameOver);
             }
         }
 
