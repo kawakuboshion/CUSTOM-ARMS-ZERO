@@ -1,5 +1,4 @@
 using UnityEngine;
-using Effect;
 
 namespace Buff
 {
@@ -21,9 +20,5 @@ namespace Buff
         [Header("このバフ専用のVFXプレハブ")]
         [Tooltip("Visual Effectコンポーネントがついたエフェクト用プレハブをセット")]
         public GameObject vfxPrefab;
-
-        [SerializeReference]
-        [VfxParameterSelection]
-        public IVfxParameter[] parameters;
     }
 }
