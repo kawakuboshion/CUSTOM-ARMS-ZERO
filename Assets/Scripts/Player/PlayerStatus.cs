@@ -1,9 +1,9 @@
+using Buff;
 using Common;
 using Pattern;
 using System;
 using System.Collections.Generic;
 using Systems;
-using UI.HUD;
 using UnityEngine;
 
 namespace Player
@@ -16,9 +16,8 @@ namespace Player
         public float MaxEp { get { return maxEp; } set { maxEp = value; } }
         public float CurrentEp { get; set; }
         public float AttackPower { get { return attackPower; } set { attackPower = value; } }
-        public float MoveSpeed { get { return moveSpeed; } set { moveSpeed = value; } }
-        public float RotateSpeed { get { return rotateSpeed; } set { rotateSpeed = value; } }
-        public float FireRate { get; set; } // 連射速度
+        public float MoveSpeed { get { return moveSpeed * buffHandler.GetMultiplier(BuffTargetStatus.MoveSpeed); } set { moveSpeed = value; } }
+        public float RotateSpeed { get { return rotateSpeed * buffHandler.GetMultiplier(BuffTargetStatus.MoveSpeed); } set { rotateSpeed = value; } }
         public bool GetIsDied() { return CurrentHp <= 0; }
         public void ApplyDamage(float damage) { CurrentHp -= damage; }
         public List<BulletType> EquippedBullets { get => equippedBullets; set => equippedBullets = value; }
@@ -32,12 +31,13 @@ namespace Player
         [SerializeField] private float rotateSpeed = 100;
         [SerializeField] private List<BulletType> equippedBullets = new List<BulletType>();
         [SerializeField] private List<BulletPatternBase> currentPattern = new List<BulletPatternBase>();
+        [SerializeField] private BuffHandler buffHandler;
         public bool CanFire { get; private set; } = true;
         private int currentBulletIndex = 0;
         private int currentPatternIndex = 0;
         private float coolTime = 0f;
 
-        // 🔔 HPが変更されたことを外部に通知するイベント（現在のHP, 最大HP を一緒に送る）
+        // HPが変更されたことを外部に通知するイベント（現在のHP, 最大HP を一緒に送る）
         public static event Action<float, float> OnHpChanged;
 
         private void Start()
@@ -52,7 +52,7 @@ namespace Player
                 Debug.LogWarning("パターンが設定されていません。");
                 return;
             }
-            if (coolTime <= currentPattern[currentPatternIndex].fireRate)
+            if (coolTime <= currentPattern[currentPatternIndex].fireRate * buffHandler.GetMultiplier(BuffTargetStatus.FireRate))
             {
                 coolTime += Time.deltaTime;
             }
