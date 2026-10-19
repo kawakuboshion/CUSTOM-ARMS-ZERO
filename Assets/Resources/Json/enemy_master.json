@@ -8,7 +8,23 @@
       "AttackPower": 100,
       "MoveSpeed": 3.0,
       "RotateSpeed": 3.0,
-      "AiJsonName": "zako_rush",
+      "AiJsonName": "Enemy",
+      "BulletTypeName": [
+        "Normal"
+      ] ,
+      "PatternAssetName": [
+        "1WayPattern"
+      ]
+    },
+    {
+      "EnemyId": "E002",
+      "EnemyName": "ゴブリンウェーブフライヤー（ザコ）",
+      "MaxHp": 3,
+      "MaxEp": 3,
+      "AttackPower": 100,
+      "MoveSpeed": 3.0,
+      "RotateSpeed": 3.0,
+      "AiJsonName": "Zako_Wave_Pattern",
       "BulletTypeName": [
         "Normal"
       ] ,
@@ -24,7 +40,7 @@
       "AttackPower": 100,
       "MoveSpeed": 3.0,
       "RotateSpeed": 3.0,
-      "AiJsonName": "zako_rush",
+      "AiJsonName": "Enemy",
       "BulletTypeName": [
         "Normal"
       ] ,

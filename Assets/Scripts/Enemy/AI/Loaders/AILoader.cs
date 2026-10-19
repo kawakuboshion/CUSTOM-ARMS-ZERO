@@ -59,6 +59,7 @@ namespace Enemy.AI
             return type switch
             {
                 "Move" => new MoveState(enemy),
+                "WaveMove" => new WaveMoveState(enemy),
                 "Attack" => new AttackState(enemy),
                 // 将来新しいステート（例: "Evade"）が増えたらここに1行足すだけ
                 _ => null
