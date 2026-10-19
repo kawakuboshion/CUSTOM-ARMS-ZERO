@@ -9,7 +9,7 @@
       "conditionValue": 2.0
     },
     {
-      "enemyId": "E001",
+      "enemyId": "E002",
       "spawnX": 2.0,
       "spawnY": 6.0,
       "conditionType": "Time",
@@ -17,6 +17,13 @@
     },
     {
       "enemyId": "B001",
+      "spawnX": 0.0,
+      "spawnY": 4.0,
+      "conditionType": "Defeat",
+      "conditionValue": 0.0
+    },
+    {
+      "enemyId": "E002",
       "spawnX": 0.0,
       "spawnY": 4.0,
       "conditionType": "Defeat",
