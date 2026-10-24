@@ -13,7 +13,7 @@ TagManager:
   - Water
   - UI
   - MinimapIcon
-  - 
+  - BackGround
   - 
   - 
   - 
@@ -39,8 +39,26 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: BackGround
+    uniqueID: 334769355
+    locked: 0
+  - name: Stage
+    uniqueID: 3404458363
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Enemy
+    uniqueID: 2664980509
+    locked: 0
+  - name: Player
+    uniqueID: 3956867325
+    locked: 0
+  - name: Effects
+    uniqueID: 4194381807
+    locked: 0
+  - name: UI
+    uniqueID: 615781047
     locked: 0
   m_RenderingLayers:
   - Default
