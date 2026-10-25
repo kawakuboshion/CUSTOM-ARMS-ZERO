@@ -7924,6 +7924,61 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1252145596}
   m_CullTransparentMesh: 1
+--- !u!1 &1288046796
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1288046798}
+  - component: {fileID: 1288046797}
+  m_Layer: 0
+  m_Name: CustomizeScreenManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1288046797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288046796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34090b4437b0f3e47b5cd0d68a473076, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomizeScreenManager
+  bulletTypes:
+  - {fileID: 1142774433}
+  - {fileID: 2009473534}
+  - {fileID: 1677487128}
+  patterns:
+  - {fileID: 650240610}
+  - {fileID: 1143871372}
+  - {fileID: 1832504517}
+  skill: {fileID: 1738855178}
+  ultimate: {fileID: 1938827944}
+  confirmationCanvas: {fileID: 1521736496}
+--- !u!4 &1288046798
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288046796}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 765.11005, y: 616.1939, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1298968895
 GameObject:
   m_ObjectHideFlags: 0
@@ -8250,6 +8305,7 @@ GameObject:
   - component: {fileID: 1352357296}
   - component: {fileID: 1352357295}
   - component: {fileID: 1352357294}
+  - component: {fileID: 1352357297}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -8320,7 +8376,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1352357295}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1352357297}
+        m_TargetAssemblyTypeName: OnClickLoadScene, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Title
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1352357295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8359,6 +8427,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1352357292}
   m_CullTransparentMesh: 1
+--- !u!114 &1352357297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352357292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f489dfbbb2bb51d41bbc9abca222ccc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OnClickLoadScene
 --- !u!1 &1360969016
 GameObject:
   m_ObjectHideFlags: 0
@@ -9694,7 +9774,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1483882780}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1288046797}
+        m_TargetAssemblyTypeName: CustomizeScreenManager, Assembly-CSharp
+        m_MethodName: TryQuit
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Title
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1483882780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13725,7 +13817,7 @@ GameObject:
   - component: {fileID: 2028995532}
   - component: {fileID: 2028995531}
   m_Layer: 5
-  m_Name: SaveButton
+  m_Name: CancelButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13795,13 +13887,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1025538756}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 1521736493}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -14481,3 +14573,4 @@ SceneRoots:
   - {fileID: 1187355650}
   - {fileID: 1025538762}
   - {fileID: 1521736497}
+  - {fileID: 1288046798}
