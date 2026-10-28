@@ -6456,13 +6456,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1025538756}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 1288046797}
+        m_TargetAssemblyTypeName: CustomizeScreenManager, Assembly-CSharp
+        m_MethodName: Save
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -7953,6 +7953,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34090b4437b0f3e47b5cd0d68a473076, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomizeScreenManager
+  playerCustomReceiver: {fileID: 1025538763}
   bulletTypes:
   - {fileID: 1142774433}
   - {fileID: 2009473534}
@@ -10472,7 +10473,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1521736494
 MonoBehaviour:
   m_ObjectHideFlags: 0
