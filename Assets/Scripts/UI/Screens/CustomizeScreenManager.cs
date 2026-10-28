@@ -1,20 +1,20 @@
 using Ability;
 using Common;
 using Pattern;
+using Player;
 using Save;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
-using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class CustomizeScreenManager : MonoBehaviour
 {
-    
+    [SerializeField] private PlayerCustomReceiver playerCustomReceiver;
     [SerializeField] private List<TMP_Dropdown> bulletTypes;
     [SerializeField] private List<TMP_Dropdown> patterns;
     [SerializeField] private TMP_Dropdown skill;
@@ -28,7 +28,7 @@ public class CustomizeScreenManager : MonoBehaviour
         SetUpPatternTMP_Dropdown();
         SetUpSkillDropDown();
         SetUpUltimateDropDown();
-        LoadSaveData();
+        StartCoroutine(LoadSaveData());
         SetOnValueChanged();
     }
 
@@ -36,16 +36,32 @@ public class CustomizeScreenManager : MonoBehaviour
     {
         for (int i = 0; i < bulletTypes.Count; i++)
         {
-            bulletTypes[i].onValueChanged.AddListener(_ => isChanged = true);
+            bulletTypes[i].onValueChanged.AddListener(_ => 
+            { 
+                isChanged = true;
+                playerCustomReceiver.LoadAndApply();
+            });
         }
 
         for (int i = 0; i < patterns.Count; i++)
         {
-            patterns[i].onValueChanged.AddListener(_ => isChanged = true);
+            patterns[i].onValueChanged.AddListener(_ =>
+            {
+                isChanged = true;
+                playerCustomReceiver.LoadAndApply();
+            });
         }
 
-        skill.onValueChanged.AddListener(_ => isChanged = true);
-        ultimate.onValueChanged.AddListener(_ => isChanged = true);
+        skill.onValueChanged.AddListener(_ =>
+        {
+            isChanged = true;
+            playerCustomReceiver.LoadAndApply();
+        });
+        ultimate.onValueChanged.AddListener(_ =>
+        {
+            isChanged = true;
+            playerCustomReceiver.LoadAndApply();
+        });
     }
 
     private void SetUpbulletTypesTMP_Dropdown()
@@ -69,7 +85,7 @@ public class CustomizeScreenManager : MonoBehaviour
 
     private void SetUpPatternTMP_Dropdown()
     {
-        Addressables.LoadAssetsAsync<BulletPatternBase>("Pattern", null, Addressables.MergeMode.Intersection).Completed += handle =>
+        Addressables.LoadAssetsAsync<BulletPatternBase>("Patterns", null, Addressables.MergeMode.Intersection).Completed += handle =>
         {
             List<TMP_Dropdown.OptionData> options = new();
             BulletPatternBase[] patterns = handle.Result.ToArray();
@@ -133,7 +149,7 @@ public class CustomizeScreenManager : MonoBehaviour
         };
     }
 
-    private void LoadSaveData()
+    private IEnumerator LoadSaveData()
     {
         GameSaveData data = SaveManager.Load();
         for(int i = 0; i < data.EquippedBullets.Count; i++)
@@ -152,12 +168,29 @@ public class CustomizeScreenManager : MonoBehaviour
             }
         }
 
-        skill.captionText.text = data.EquippedSkill.abilityName;
+        var skillHandle = Addressables.LoadAssetAsync<AbilityData>("Ability/Skill/" + data.EquippedSkillName);
+        yield return skillHandle;
+        AbilityData skill = skillHandle.Result;
+        if(skill != null)
+        {
+            this.skill.captionText.text = skill.abilityName;
+        }
 
-        ultimate.captionText.text = data.EquippedUltimate.abilityName;
+        var ultimateHandle = Addressables.LoadAssetAsync<AbilityData>("Ability/Ultimate/" + data.EquippedUltimateName);
+        yield return ultimateHandle;
+        AbilityData ultimate = ultimateHandle.Result;
+        if(ultimate != null)
+        {
+            this.ultimate.captionText.text = ultimate.abilityName;
+        }
     }
 
     public void Save()
+    {
+        StartCoroutine(SaveCoroutine());
+    }
+
+    private IEnumerator SaveCoroutine()
     {
         GameSaveData saveData = new();
         List<BulletType> bulletTypes = new();
@@ -174,8 +207,13 @@ public class CustomizeScreenManager : MonoBehaviour
         }
         saveData.PatternAssetNames = patterns;
 
-        saveData.EquippedSkill = Addressables.LoadAssetAsync<AbilityData>(skill.captionText.text).Result;
-        saveData.EquippedUltimate = Addressables.LoadAssetAsync<AbilityData>(ultimate.captionText.text).Result;
+        var skillHandle = Addressables.LoadAssetAsync<AbilityData>("Ability/Skill/" + skill.captionText.text);
+        yield return skillHandle;
+        saveData.EquippedSkillName = skillHandle.Result.name;
+
+        var ultimateHandle = Addressables.LoadAssetAsync<AbilityData>("Ability/Ultimate/" + ultimate.captionText.text);
+        yield return ultimateHandle;
+        saveData.EquippedUltimateName = ultimateHandle.Result.name;
 
         SaveManager.Save(saveData);
         isChanged = false;
