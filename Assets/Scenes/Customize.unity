@@ -6521,6 +6521,7 @@ GameObject:
   - component: {fileID: 1025538758}
   - component: {fileID: 1025538757}
   - component: {fileID: 1025538763}
+  - component: {fileID: 1025538764}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -6636,8 +6637,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -338099971
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
@@ -6679,6 +6680,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCustomReceiver
   playerStatus: {fileID: 1025538760}
+  abilityExecutor: {fileID: 1025538757}
+--- !u!114 &1025538764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1025538756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85c16ff38817eef4faa9c4fbe964bf8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerShowCustomize
+  tebToggles:
+  - {fileID: 646857089}
+  - {fileID: 2123286268}
+  - {fileID: 1828484138}
+  - {fileID: 1027684433}
+  shot: {fileID: 1025538758}
   abilityExecutor: {fileID: 1025538757}
 --- !u!1 &1027684431
 GameObject:
@@ -7694,8 +7714,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 334769355
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
@@ -7934,8 +7954,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1288046798}
   - component: {fileID: 1288046797}
+  - component: {fileID: 1288046799}
   m_Layer: 0
-  m_Name: CustomizeScreenManager
+  m_Name: CustomizeScripts
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7954,17 +7975,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomizeScreenManager
   playerCustomReceiver: {fileID: 1025538763}
-  bulletTypes:
-  - {fileID: 1142774433}
-  - {fileID: 2009473534}
-  - {fileID: 1677487128}
-  patterns:
-  - {fileID: 650240610}
-  - {fileID: 1143871372}
-  - {fileID: 1832504517}
-  skill: {fileID: 1738855178}
-  ultimate: {fileID: 1938827944}
-  confirmationCanvas: {fileID: 1521736496}
+  uiController: {fileID: 1288046799}
 --- !u!4 &1288046798
 Transform:
   m_ObjectHideFlags: 0
@@ -7980,6 +7991,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1288046799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288046796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 536e323e74c316d44bfbffd7431650dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CustomizeUIController
+  bulletTypes:
+  - {fileID: 1142774433}
+  - {fileID: 2009473534}
+  - {fileID: 1677487128}
+  patterns:
+  - {fileID: 650240610}
+  - {fileID: 1143871372}
+  - {fileID: 1832504517}
+  skill: {fileID: 1738855178}
+  ultimate: {fileID: 1938827944}
+  confirmationCanvas: {fileID: 1521736496}
 --- !u!1 &1298968895
 GameObject:
   m_ObjectHideFlags: 0
@@ -11562,6 +11596,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1698124095}
   m_CullTransparentMesh: 1
+--- !u!1 &1727291142
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1727291144}
+  - component: {fileID: 1727291143}
+  m_Layer: 0
+  m_Name: ObjectPool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1727291143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727291142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d838e02cbe81334fb7c823681e47a57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.ObjectPool
+  poolConfigs:
+  - type: 0
+    prefab: {fileID: 8136639471696903140, guid: 3458ba1203befe544ba0baa9ae09f9e1, type: 3}
+    defaultCount: 10
+--- !u!4 &1727291144
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727291142}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.67356, y: 0.95715, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1732635154
 GameObject:
   m_ObjectHideFlags: 0
@@ -14575,3 +14657,4 @@ SceneRoots:
   - {fileID: 1025538762}
   - {fileID: 1521736497}
   - {fileID: 1288046798}
+  - {fileID: 1727291144}

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Player
 {
@@ -13,6 +14,9 @@ namespace Player
     {
         [SerializeField] private PlayerStatus playerStatus; // 射撃を制御しているコンポーネント
         [SerializeField] private AbilityExecutor abilityExecutor;
+
+        // 現在ロードしているアセットのハンドルを保持するリスト
+        private List<AsyncOperationHandle> loadedHandles = new List<AsyncOperationHandle>();
 
         private void Start()
         {
@@ -29,15 +33,16 @@ namespace Player
             playerStatus.EquippedBullets = data.EquippedBullets;
 
             // パターン名からScriptableObjectを探して適用
-            // (注: パターンのSOアセットを 'Assets/Resources/Patterns/' 内に配置しておく必要があります)
-            for(int i = 0; i < data.PatternAssetNames.Count; i++)
+            playerStatus.CurrentPattern = new();
+            for (int i = 0; i < data.PatternAssetNames.Count; i++)
             {
                 var handle = Addressables.LoadAssetAsync<BulletPatternBase>("Patterns/" + data.PatternAssetNames[i]);
                 yield return handle;
-                BulletPatternBase patternSO = handle.Result;
-                if (patternSO != null)
+                BulletPatternBase pattern = handle.Result;
+                loadedHandles.Add(handle);
+                if (pattern != null)
                 {
-                    playerStatus.CurrentPattern.Add(patternSO);
+                    playerStatus.CurrentPattern.Add(pattern);
                 }
                 else
                 {
@@ -54,7 +59,11 @@ namespace Player
                 skillHandle.Result,
                 ultimateHandle.Result
             };
+            loadedHandles.Add(skillHandle);
+            loadedHandles.Add(ultimateHandle);
             abilityExecutor.SetAbility(newEquippedAbility);
+
+            Debug.Log("Apply");
         }
 
         // セーブファイルから読み込んで適用する
@@ -64,6 +73,22 @@ namespace Player
             GameSaveData savedData = SaveManager.Load();
             StartCoroutine(ApplyCustomize(savedData));
         }
-    }
 
+        private void ReleasePreviousAssets()
+        {
+            foreach (var handle in loadedHandles)
+            {
+                if (handle.IsValid()) // ハンドルが有効かチェック
+                {
+                    Addressables.Release(handle);
+                }
+            }
+            loadedHandles.Clear(); // リストを空にする
+        }
+
+        private void OnDestroy()
+        {
+            ReleasePreviousAssets();
+        }
+    }
 }
