@@ -12,14 +12,11 @@ EditorBuildSettings:
     path: Assets/Scenes/StageSelect.unity
     guid: 9999cad301ebc3344b9e82db966b65b4
   - enabled: 1
+    path: Assets/Scenes/GamePlay.unity
+    guid: 27f4260da07affd4ca3f23bd289e1701
+  - enabled: 1
     path: Assets/Scenes/GameUI.unity
     guid: 5916c3d651e912f4c8af40b5929a0c07
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 1
-    path: Assets/Scenes/Customize.unity
-    guid: 2b12342a6bcdb0c4c8582a2a1fb2fed2
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 4a74958288509f249ad38ac3f63ba4e1, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

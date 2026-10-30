@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Systems;
 using UnityEngine;
 
 namespace Enemy
@@ -14,7 +15,12 @@ namespace Enemy
             SpawnTimelineData data = JsonUtility.FromJson<SpawnTimelineData>(jsonText);
             if (data == null || data.spawnEvents == null) return runtimeTimeline;
 
-            Debug.Log($"ステージタイムラインをロード中: {data.stageName}");
+            if(StageProgressManager.Instance != null)
+            {
+                StageProgressManager.Instance.CurrentPlayingStageNum = data.stageId;
+            }
+
+            Debug.Log($"ステージタイムラインをロード中: {data.stageId}");
 
             // 2. JSON専用データをゲーム用データ（ExtendedSpawnEvent）に変換
             foreach (var jsonData in data.spawnEvents)
