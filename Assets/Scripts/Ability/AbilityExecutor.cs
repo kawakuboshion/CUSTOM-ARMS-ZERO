@@ -41,5 +41,10 @@ namespace Ability
             // クールタイムの開始
             cooldownTimers[ability] = ability.cooldownTime;
         }
+
+        public void SetAbility(List<AbilityData> equippedAbilities)
+        {
+            this.equippedAbilities = equippedAbilities;
+        }
     }
 }
