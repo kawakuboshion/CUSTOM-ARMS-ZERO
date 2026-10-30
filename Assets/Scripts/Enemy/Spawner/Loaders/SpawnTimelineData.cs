@@ -25,7 +25,7 @@ namespace Enemy
     [Serializable]
     public class SpawnTimelineData
     {
-        public string stageName;
+        public int stageId;
         public List<JsonSpawnEventData> spawnEvents;
     }
 }

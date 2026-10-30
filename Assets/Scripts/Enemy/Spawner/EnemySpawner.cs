@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using Systems;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Enemy
 {
@@ -9,9 +11,6 @@ namespace Enemy
     {
         [Header("敵の共通ベースプレハブ")]
         [SerializeField] private GameObject enemyBasePrefab;
-
-        [Header("ステージ設定用のJSONファイル")]
-        [SerializeField] private TextAsset stageJsonFile;
 
         private List<SpawnEvent> spawnTimeline = new List<SpawnEvent>();
         private float elapsedTime = 0f;
@@ -22,21 +21,14 @@ namespace Enemy
         // 統計用のカウンター
         private TimelineProgressInfo timelineProgressInfo;
 
-        void Start()
-        {
-            if (stageJsonFile != null)
-            {
-                spawnTimeline = SpawnerJsonLoader.LoadTimelineFromJson(stageJsonFile.text);
-                timelineProgressInfo.remainingCount = spawnTimeline.Count;
-                timelineProgressInfo.completedCount = 0;
+        private AsyncOperationHandle handle;
 
-                NotifyProgress();
-            }
-            else
-            {
-                Debug.LogError("ステージのJSONファイルが割り当てられていません。");
-            }
+        private void Awake()
+        {
+            Debug.Log("Set");
             GameManager.Instance.SetEnemySpawner(this);
+            GameManager.Instance.ChangeState(GameState.Playing); 
+            LoadStage(GameManager.Instance.StageJsonName);
         }
 
         private void NotifyProgress()
@@ -91,11 +83,43 @@ namespace Enemy
             }
         }
 
-        public void LoadNewStage(TextAsset nextStageJson)
+        public void LoadStage(TextAsset stageJson)
         {
-            stageJsonFile = nextStageJson;
-            spawnTimeline = SpawnerJsonLoader.LoadTimelineFromJson(stageJsonFile.text);
-            elapsedTime = 0f;
+            if (stageJson != null)
+            {
+                spawnTimeline = SpawnerJsonLoader.LoadTimelineFromJson(stageJson.text);
+                timelineProgressInfo.remainingCount = spawnTimeline.Count;
+                timelineProgressInfo.completedCount = 0;
+
+                NotifyProgress();
+            }
+            else
+            {
+                Debug.LogError("ステージのJSONファイルが割り当てられていません。");
+            }
+        }
+
+        public void LoadStage(string stageJsonName)
+        {
+            ReleasePreviousAssets();
+            Addressables.LoadAssetAsync<TextAsset>("Json/" + stageJsonName).Completed += handle =>
+            {
+                this.handle = handle;
+                LoadStage(handle.Result);
+            };
+        }
+
+        private void ReleasePreviousAssets()
+        {
+            if (handle.IsValid())
+            {
+                Addressables.Release(handle);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            ReleasePreviousAssets();
         }
     }
 }
