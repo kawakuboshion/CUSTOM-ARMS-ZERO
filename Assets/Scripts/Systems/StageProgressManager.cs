@@ -33,9 +33,9 @@ namespace Systems
         public void ClearCurrentStage()
         {
             // もしプレイしていたステージが、アンロックされている最大ステージと同じなら、次のステージをアンロック
-            if ((SaveData.stageUnlocked & 1 << CurrentPlayingStageNum - 1) == 0)
+            if ((SaveData.stageUnlocked & 1 << CurrentPlayingStageNum) == 0)
             {
-                SaveData.stageUnlocked |= 1 << CurrentPlayingStageNum - 1;
+                SaveData.stageUnlocked |= 1 << CurrentPlayingStageNum;
                 SaveManager.Save(SaveData); // 即座にセーブ
                 Debug.Log($"ステージ {CurrentPlayingStageNum} クリア！ 次のステージをアンロックしました。");
             }
