@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Default Local Group
+  m_GUID: 0987ac5353911494bb6816d701f8c28a
+  m_SerializeEntries:
+  - m_GUID: 2bec11ad6b2fced4cb8b5811920d842b
+    m_Address: Patterns/CirclePattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 450c56af43bfe284e8db4ed4ab01b291
+    m_Address: Json/Zako_Wave_Pattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AI
+    - Enemy
+    - Json
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45fc4342d91792140a9bc6d367a3e7f7
+    m_Address: Patterns/SpiralPattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6655b8d583f29e64990cc97e13daeeec
+    m_Address: Json/stage_1_timeline
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - TimeLine
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 77fba4c1ac02cb845a48237b6603c22b
+    m_Address: Json/Enemy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AI
+    - Enemy
+    - Json
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 925cd72b76ade344f9674d201342fea5
+    m_Address: Ability/Skill/Body Attack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Skill
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 933c807edb6913d4b99d859554693714
+    m_Address: Buff/SpeedUP
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Buff
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f578ea515e83ec4e82bc6b10c70c882
+    m_Address: Image/Arrow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6f8bd881d7d7d745ac86fc998c631bf
+    m_Address: Item/SpeedUP
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Item
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb42ef358588e434d8a9d23bda420819
+    m_Address: Patterns/3WayPattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: df30dfa0aa610c64b9a8f3ea569c01be
+    m_Address: Patterns/1WayPattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ecc5d7e266ce89442826d982d3464596
+    m_Address: Ability/Ultimate/Energy Burst
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Ultimate
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8eb12c7b65e4c24aa4f5994e39d7829
+    m_Address: Json/enemy_master
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Enemy
+    - Json
+    - Master
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 5eab2ced1c63f5845b75395b10353738, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: cc536cbc25f7a934fa876798656ed74b, type: 2}
+    - {fileID: 11400000, guid: ecb8b49ae7f615e438e826358b052586, type: 2}

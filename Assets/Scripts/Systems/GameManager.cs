@@ -14,6 +14,7 @@ namespace Systems
 
         [Header("ゲームステータス")]
         private EnemySpawner enemySpawner; // 敵スポナーの参照
+        public string StageJsonName;
         private int currentScore = 0;
         private int activeEnemyCount = 0; // 画面内の敵の数をリアルタイムにカウント
 
@@ -39,12 +40,6 @@ namespace Systems
             }
         }
 
-        private void Start()
-        {
-            // ゲーム開始！
-            ChangeState(GameState.Playing);
-        }
-
         // ゲームの状態を安全に切り替える関数
         public void ChangeState(GameState newState)
         {
@@ -53,11 +48,6 @@ namespace Systems
 
             // 状態が変わったことをUIなどのリスナーに通知
             OnStateChanged?.Invoke(currentGameState);
-
-            if (currentGameState == GameState.GameOver)
-            {
-                // ここにゲームオーバー時のスロー演出やUI表示の命令を書く
-            }
         }
 
         // スコアを加算する関数（敵が倒された時に呼ばれる）
@@ -93,6 +83,7 @@ namespace Systems
             {
                 // ステージクリア時の処理
                 ChangeState(GameState.StageClear);
+                StageProgressManager.Instance.ClearCurrentStage();
             }
         }
     }
