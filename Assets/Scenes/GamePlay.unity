@@ -3768,8 +3768,52 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4861914932037472840, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 396895757816188759}
   m_SourcePrefab: {fileID: 100100000, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+--- !u!1 &396895757816188756 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4861914932037472840, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+  m_PrefabInstance: {fileID: 396895757816188755}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &396895757816188757 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1297270817578344521, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+  m_PrefabInstance: {fileID: 396895757816188755}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396895757816188756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7b496b390390c34e9d806aff06bc942, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ability.AbilityExecutor
+--- !u!114 &396895757816188758 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9036929457788171167, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+  m_PrefabInstance: {fileID: 396895757816188755}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396895757816188756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0f0390407f8dcb43854995dddec97af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerStatus
+--- !u!114 &396895757816188759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396895757816188756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65caf91a6ce2f7947bbef5834bd701b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCustomReceiver
+  playerStatus: {fileID: 396895757816188758}
+  abilityExecutor: {fileID: 396895757816188757}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
