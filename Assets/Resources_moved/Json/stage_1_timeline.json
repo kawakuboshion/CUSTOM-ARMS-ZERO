@@ -1,5 +1,5 @@
 {
-  "stageName": "Stage 1: Cosmic Dust",
+  "stageId": 1,
   "spawnEvents": [
     {
       "enemyId": "E001",

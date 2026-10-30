@@ -21,11 +21,34 @@ MonoBehaviour:
     m_SerializedLabels:
     - Patterns
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 450c56af43bfe284e8db4ed4ab01b291
+    m_Address: Json/Zako_Wave_Pattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AI
+    - Enemy
+    - Json
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 45fc4342d91792140a9bc6d367a3e7f7
     m_Address: Patterns/SpiralPattern
     m_ReadOnly: 0
     m_SerializedLabels:
     - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6655b8d583f29e64990cc97e13daeeec
+    m_Address: Json/stage_1_timeline
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - TimeLine
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 77fba4c1ac02cb845a48237b6603c22b
+    m_Address: Json/Enemy
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AI
+    - Enemy
+    - Json
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 925cd72b76ade344f9674d201342fea5
     m_Address: Ability/Skill/Body Attack
@@ -33,6 +56,24 @@ MonoBehaviour:
     m_SerializedLabels:
     - Ability
     - Skill
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 933c807edb6913d4b99d859554693714
+    m_Address: Buff/SpeedUP
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Buff
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f578ea515e83ec4e82bc6b10c70c882
+    m_Address: Image/Arrow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6f8bd881d7d7d745ac86fc998c631bf
+    m_Address: Item/SpeedUP
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Item
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb42ef358588e434d8a9d23bda420819
     m_Address: Patterns/3WayPattern
@@ -52,6 +93,14 @@ MonoBehaviour:
     m_SerializedLabels:
     - Ability
     - Ultimate
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8eb12c7b65e4c24aa4f5994e39d7829
+    m_Address: Json/enemy_master
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Enemy
+    - Json
+    - Master
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 5eab2ced1c63f5845b75395b10353738, type: 2}
