@@ -63,12 +63,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - Buff
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9f578ea515e83ec4e82bc6b10c70c882
-    m_Address: Image/Arrow
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Image
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a6f8bd881d7d7d745ac86fc998c631bf
     m_Address: Item/SpeedUP
     m_ReadOnly: 0
