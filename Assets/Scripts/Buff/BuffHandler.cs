@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.VFX;
 
 namespace Buff
 {
@@ -81,9 +82,12 @@ namespace Buff
                     // 記憶しておいたこのバフ専用のVFXインスタンスを安全に削除（消去）する
                     if (activeBuffs[i].spawnedVfxInstance != null)
                     {
-                        // 即座に消すとパーティクルが不自然にブツ切りになる場合は、
-                        // vfx.Stop() を呼んでから数秒後にDestroyする形に拡張も可能です
-                        Destroy(activeBuffs[i].spawnedVfxInstance);
+                        VisualEffect[] vfxComponents = activeBuffs[i].spawnedVfxInstance.GetComponentsInChildren<VisualEffect>();
+                        foreach (VisualEffect vfx in vfxComponents)
+                        {
+                            vfx.Stop();
+                        }
+                        Destroy(activeBuffs[i].spawnedVfxInstance, 1f);
                     }
 
                     activeBuffs.RemoveAt(i);
