@@ -8,6 +8,7 @@ namespace Ability
         public string abilityName;        // スキル・必殺技名
         public string description;        // スキル説明文（UI用）
         public Sprite icon;               // スキルアイコン（UI用）
+        public GameObject effectPrefab;      // スキル発動時のエフェクトPrefab
 
         [Header("コスト・制限")]
         public float cooldownTime = 5f;   // クールタイム（秒）
