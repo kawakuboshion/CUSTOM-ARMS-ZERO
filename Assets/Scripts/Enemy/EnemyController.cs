@@ -3,14 +3,16 @@ using Enemy.AI;
 using Pattern;
 using Systems;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Enemy
 {
     [RequireComponent(typeof(EnemyStatus))]
     public class EnemyController : MonoBehaviour
     {
-        // ランタイムで保持する動的なステータス
         public EnemyStatus Status { get; private set; }
         private EnemyStateBase currentState;
 
@@ -35,7 +37,7 @@ namespace Enemy
                 return;
             }
 
-            // 1. 基本ステータスの適用
+            // 基本ステータスの適用
             Status.EnemyId = master.EnemyId;
             Status.EnemyName = master.EnemyName;
             Status.MaxHp = master.MaxHp;
@@ -43,28 +45,85 @@ namespace Enemy
             Status.MoveSpeed = master.MoveSpeed;
             Status.RotateSpeed = master.RotateSpeed;
 
-            // 2. 弾とパターンのScriptableObjectをResourcesから動的ロード
-            Debug.Log(master.BulletTypeName[0]);
+            // 弾のタイプ（Enum）の解析
+            Status.EquippedBullets.Clear();
             for (int i = 0; i < master.BulletTypeName.Length; i++)
             {
-                Status.EquippedBullets.Add(Enum.Parse<BulletType>(master.BulletTypeName[i]));
+                if (Enum.TryParse<BulletType>(master.BulletTypeName[i], out var bulletType))
+                {
+                    Status.EquippedBullets.Add(bulletType);
+                }
             }
 
-            for(int i = 0; i < master.PatternAssetName.Length; i++)
+            // パターンアセットのロード
+            Status.CurrentPattern.Clear();
+            LoadPatternsSequentially(master.PatternAssetName, 0, () =>
             {
-                Status.CurrentPattern.Add(Resources.Load<BulletPatternBase>($"Patterns/{master.PatternAssetName[i]}"));
-            }
-
-            // 3. AIのJSONファイルをResourcesから読み込んで組み立て
-            TextAsset aiJson = Resources.Load<TextAsset>($"Json/{master.AiJsonName}");
-            if (aiJson != null)
-            {
-                AILoader.BuildAIFromJson(this, aiJson.text, out var startState);
-                if (startState != null) TransitionTo(startState);
-            }
+                // パターンのロードが「すべて完了した後」にAIのJSONをロード
+                LoadAIJson(master.AiJsonName);
+            });
         }
 
-        private void Update() => currentState?.Update();
+        // パターンアセットを順番に非同期ロードする再帰ヘルパー関数
+        private void LoadPatternsSequentially(string[] assetNames, int index, Action onComplete)
+        {
+            // すべてのロードが終わったら、完了コールバックを実行
+            if (assetNames == null || index >= assetNames.Length)
+            {
+                onComplete?.Invoke();
+                return;
+            }
+
+            string address = $"Patterns/{assetNames[index]}";
+            Addressables.LoadAssetAsync<BulletPatternBase>(address).Completed += handle =>
+            {
+                if (handle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    Status.CurrentPattern.Add(handle.Result);
+                    // 次のアセットのロードへ進む
+                    LoadPatternsSequentially(assetNames, index + 1, onComplete);
+                }
+                else
+                {
+                    Debug.LogError($"パターンアセットのロードに失敗しました: {address}");
+                    // 失敗しても止まらないように次に進む
+                    LoadPatternsSequentially(assetNames, index + 1, onComplete);
+                }
+            };
+        }
+
+        // AIのJSONファイルをAddressablesから読み込んで組み立てる関数
+        private void LoadAIJson(string aiJsonName)
+        {
+            string address = $"Json/{aiJsonName}";
+            Addressables.LoadAssetAsync<TextAsset>(address).Completed += handle =>
+            {
+                if (handle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    // AILoaderに「読み込みに成功したTextAssetのテキスト（handle.Result.text）」をそのまま渡す
+                    AILoader.BuildAIFromJson(this, handle.Result.text, out var startState);
+
+                    if (startState != null)
+                    {
+                        TransitionTo(startState);
+                    }
+                    else
+                    {
+                        Debug.LogError($"AIの組み立て（BuildAIFromJson）に失敗しました。StartステートがNullです。");
+                    }
+                }
+                else
+                {
+                    Debug.LogError($"AI JSONのロードに失敗しました: {address}");
+                }
+            };
+        }
+
+        private void Update()
+        {
+            Debug.Log($"敵名: {gameObject.name} | 現在のステート: {currentState?.GetType().Name} | 速度: {Status.MoveSpeed}");
+            currentState?.Update();
+        }
 
         public void TransitionTo(EnemyStateBase newState)
         {
