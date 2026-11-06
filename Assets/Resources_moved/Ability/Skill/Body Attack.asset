@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Body Attack
   m_EditorClassIdentifier: Assembly-CSharp::Ability.BodyAttack
   abilityName: Body Attack
-  description: 
+  description: Body Atta-----ck
   icon: {fileID: 0}
+  effectPrefab: {fileID: 6626646188060548720, guid: d7822af1b81ae464d8c90bb2db86b053, type: 3}
   cooldownTime: 5
   epCost: 0
   damageAmount: 10

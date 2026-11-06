@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using Common;
+using Player;
 
 namespace Ability.ScriptableObjects.Skill
 {
@@ -19,11 +20,17 @@ namespace Ability.ScriptableObjects.Skill
 
         private IEnumerator AttackCoroutine(GameObject user)
         {
-            if(user.TryGetComponent(out IStatus status) && status.CurrentEp >= epCost)
+            GameObject effectInstance = Instantiate(effectPrefab, user.transform.position, user.transform.rotation);
+            effectInstance.transform.SetParent(user.transform); // エフェクトをユーザーの子にする
+            if (user.TryGetComponent(out IStatus status) && status.CurrentEp >= epCost)
             {
-                if (user.TryGetComponent(out Rigidbody2D rb))
+                if (user.TryGetComponent(out PlayerController controller))
                 {
-                    rb.linearVelocity += (Vector2)(user.transform.up * speedBoost); // 前方に突進する力を加える
+                    controller.addVelocity = (user.transform.up * speedBoost); // 前方に突進する力を加える
+                }
+                else if(user.TryGetComponent(out Rigidbody2D rb))
+                {
+                    rb.linearVelocity = user.transform.up * speedBoost; // Rigidbody2Dを持つ場合は速度を加える
                 }
 
                 if (user.TryGetComponent(out Collider2D collider))
@@ -51,6 +58,18 @@ namespace Ability.ScriptableObjects.Skill
                 {
                     collider.enabled = true; // 攻撃後は当たり判定を有効化
                 }
-            }        }
+
+                if(controller != null)
+                {
+                    controller.addVelocity = Vector3.zero; // 突進後は速度をリセット
+                }
+                else if (user.TryGetComponent(out Rigidbody2D rbAfter))
+                {
+                    rbAfter.linearVelocity = Vector2.zero; // Rigidbody2Dを持つ場合も速度をリセット
+                }
+
+                Destroy(effectInstance);
+            }        
+        }
     }
 }
