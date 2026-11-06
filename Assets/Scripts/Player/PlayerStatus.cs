@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using Systems;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Player
 {
@@ -60,6 +61,7 @@ namespace Player
             {
                 CanFire = true;
             }
+            CurrentEp = Mathf.Min(CurrentEp + Time.deltaTime * 5f, MaxEp); // EPの自然回復
         }
 
         private void LateUpdate()
