@@ -2,6 +2,7 @@ using Ability;
 using Common;
 using Pattern;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -16,9 +17,16 @@ public class CustomizeUIController : MonoBehaviour
     [SerializeField] private TMP_Dropdown ultimate;
     [SerializeField] private Canvas confirmationCanvas;
 
+    // 【追加】説明文を表示するためのTextMeshProコンポーネント
+    [SerializeField] private TextMeshProUGUI skillDescriptionText;
+    [SerializeField] private TextMeshProUGUI ultimateDescriptionText;
+
     public event Action OnDropdownValueChanged;
 
-    // 選択イベントのリスナー登録
+    // 非同期ロードしたアセットデータをPresenter側と共有するための一時的な保持リスト
+    public List<AbilityData> LoadedSkills { get; private set; } = new();
+    public List<AbilityData> LoadedUltimates { get; private set; } = new();
+
     public void SetOnValueChanged()
     {
         foreach (var dropdown in bulletTypes) dropdown.onValueChanged.AddListener(_ => OnDropdownValueChanged?.Invoke());
@@ -27,7 +35,6 @@ public class CustomizeUIController : MonoBehaviour
         ultimate.onValueChanged.AddListener(_ => OnDropdownValueChanged?.Invoke());
     }
 
-    // 選択イベントのリスナーを一時的に解除する（初期化時のループ発火を防ぐため）
     public void ClearOnValueChanged()
     {
         foreach (var dropdown in bulletTypes) dropdown.onValueChanged.RemoveAllListeners();
@@ -50,7 +57,6 @@ public class CustomizeUIController : MonoBehaviour
         }
     }
 
-    // 各SetUpメソッドを、完了通知（コールバック）を受け取れるように変更（非同期ロード完了後に初期値をセットするため）
     public void SetUpPatterns(Action onComplete)
     {
         Addressables.LoadAssetsAsync<BulletPatternBase>("Patterns", null, Addressables.MergeMode.Intersection).Completed += handle =>
@@ -69,7 +75,8 @@ public class CustomizeUIController : MonoBehaviour
     {
         Addressables.LoadAssetsAsync<AbilityData>("Skill", null, Addressables.MergeMode.Intersection).Completed += handle =>
         {
-            var options = handle.Result.Select(a => new TMP_Dropdown.OptionData { text = a.abilityName }).ToList();
+            LoadedSkills = handle.Result.ToList(); // アセットをキャッシュ
+            var options = LoadedSkills.Select(a => new TMP_Dropdown.OptionData { text = a.abilityName }).ToList();
             skill.ClearOptions();
             skill.AddOptions(options);
             onComplete?.Invoke();
@@ -80,35 +87,46 @@ public class CustomizeUIController : MonoBehaviour
     {
         Addressables.LoadAssetsAsync<AbilityData>("Ultimate", null, Addressables.MergeMode.Intersection).Completed += handle =>
         {
-            var options = handle.Result.Select(a => new TMP_Dropdown.OptionData { text = a.abilityName }).ToList();
+            LoadedUltimates = handle.Result.ToList(); // アセットをキャッシュ
+            var options = LoadedUltimates.Select(a => new TMP_Dropdown.OptionData { text = a.abilityName }).ToList();
             ultimate.ClearOptions();
             ultimate.AddOptions(options);
             onComplete?.Invoke();
         };
     }
 
-    // .value と RefreshShownValue() を使用した初期値設定ルーチン
     public void ApplySaveDataToUI(Save.GameSaveData data, AbilityData skillData, AbilityData ultimateData)
     {
-        // 1. BulletTypesの初期化
         for (int i = 0; i < data.EquippedBullets.Count && i < bulletTypes.Count; i++)
         {
-            string targetText = data.EquippedBullets[i].ToString();
-            SetDropdownValueByText(bulletTypes[i], targetText);
+            SetDropdownValueByText(bulletTypes[i], data.EquippedBullets[i].ToString());
         }
 
-        // 2. Patternsの初期化
         for (int i = 0; i < data.PatternAssetNames.Count && i < patterns.Count; i++)
         {
             SetDropdownValueByText(patterns[i], data.PatternAssetNames[i]);
         }
 
-        // 3. Skill / Ultimateの初期化
         if (skillData != null) SetDropdownValueByText(skill, skillData.abilityName);
         if (ultimateData != null) SetDropdownValueByText(ultimate, ultimateData.abilityName);
+
+        // 初期表示時の説明文を更新
+        UpdateDescriptions();
     }
 
-    // 文字列からインデックスを検索してDropdownに適用するヘルパーメソッド
+    public void UpdateDescriptions()
+    {
+        if (skill.value >= 0 && skill.value < LoadedSkills.Count && skillDescriptionText != null)
+        {
+            skillDescriptionText.text = LoadedSkills[skill.value].description;
+        }
+
+        if (ultimate.value >= 0 && ultimate.value < LoadedUltimates.Count && ultimateDescriptionText != null)
+        {
+            ultimateDescriptionText.text = LoadedUltimates[ultimate.value].description;
+        }
+    }
+
     private void SetDropdownValueByText(TMP_Dropdown dropdown, string text)
     {
         int index = dropdown.options.FindIndex(option => option.text == text);
@@ -119,12 +137,11 @@ public class CustomizeUIController : MonoBehaviour
         }
     }
 
-    // 選択された文字列の取得（TMP_Dropdown.value を基準に安全に取得）
     public List<BulletType> GetCurrentBullets() => bulletTypes.Select(b => Enum.Parse<BulletType>(b.options[b.value].text)).ToList();
     public List<string> GetCurrentPatterns() => patterns.Select(p => p.options[p.value].text).ToList();
     public string GetCurrentSkillText() => skill.options[skill.value].text;
     public string GetCurrentUltimateText() => ultimate.options[ultimate.value].text;
 
-    public void ShowConfirmation() => confirmationCanvas.gameObject.SetActive(true);
     public bool HasConfirmationCanvas => confirmationCanvas != null;
+    public void ShowConfirmation() => confirmationCanvas.gameObject.SetActive(true);
 }

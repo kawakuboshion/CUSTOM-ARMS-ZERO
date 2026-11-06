@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using Player;
 using Save;
 using UnityEngine;
@@ -22,13 +23,10 @@ public class CustomizePresenter
 
     public IEnumerator Initialize()
     {
-        // 初期化中のvalue変更によるイベント発火を防ぐため、一度リスナーをクリア
         uiController.ClearOnValueChanged();
 
-        // 1. 同期的に処理できるBulletTypeを生成
         uiController.SetUpBulletTypes();
 
-        // 2. 非同期ロード（Patterns, Skill, Ultimate）の完了を待つフラグ
         bool isPatternLoaded = false;
         bool isSkillLoaded = false;
         bool isUltimateLoaded = false;
@@ -37,18 +35,14 @@ public class CustomizePresenter
         uiController.SetUpSkill(() => isSkillLoaded = true);
         uiController.SetUpUltimate(() => isUltimateLoaded = true);
 
-        // すべてのDropdownのオプション生成（非同期）が完了するまで待機
         yield return new WaitUntil(() => isPatternLoaded && isSkillLoaded && isUltimateLoaded);
 
-        // 3. セーブデータとアセットの読み込み
         GameSaveData data = saveManager.LoadRawData();
         yield return coroutineRunner.StartCoroutine(saveManager.LoadAbilityData(data, (skill, ult) =>
         {
-            // オプションが存在する状態なので、安全に .value への代入が走る
             uiController.ApplySaveDataToUI(data, skill, ult);
         }));
 
-        // 4. 初期化完了後に変更監視イベントを登録
         uiController.SetOnValueChanged();
         uiController.OnDropdownValueChanged += OnUIChanged;
 
@@ -57,10 +51,12 @@ public class CustomizePresenter
 
     private void OnUIChanged()
     {
-        coroutineRunner.StartCoroutine(ApplyCustomizeCoroutine());
+        uiController.UpdateDescriptions();
+
+        coroutineRunner.StartCoroutine(ApplyCustomizeRoutine());
     }
 
-    private IEnumerator ApplyCustomizeCoroutine()
+    private IEnumerator ApplyCustomizeRoutine()
     {
         IsChanged = true;
         GameSaveData currentData = CreateCurrentDataSnapshot();
@@ -74,7 +70,7 @@ public class CustomizePresenter
         yield return coroutineRunner.StartCoroutine(playerReceiver.ApplyCustomize(currentData));
     }
 
-    public IEnumerator SaveCoroutine()
+    public IEnumerator SaveRoutine()
     {
         yield return coroutineRunner.StartCoroutine(saveManager.SaveData(
             uiController.GetCurrentBullets(),
@@ -90,9 +86,18 @@ public class CustomizePresenter
         return new GameSaveData
         {
             EquippedBullets = uiController.GetCurrentBullets(),
-            PatternAssetNames = uiController.GetCurrentPatterns(),
-            EquippedSkillName = uiController.GetCurrentSkillText(),
-            EquippedUltimateName = uiController.GetCurrentUltimateText()
+            PatternAssetNames = uiController.GetCurrentPatterns()
         };
+    }
+
+    public IEnumerator SaveCoroutine()
+    {
+        yield return coroutineRunner.StartCoroutine(saveManager.SaveData(
+            uiController.GetCurrentBullets(),
+            uiController.GetCurrentPatterns(),
+            uiController.GetCurrentSkillText(),
+            uiController.GetCurrentUltimateText()
+        ));
+        IsChanged = false;
     }
 }
