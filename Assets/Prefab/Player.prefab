@@ -17,7 +17,6 @@ GameObject:
   - component: {fileID: 8711852205396608292}
   - component: {fileID: 1297270817578344521}
   - component: {fileID: 4516095118168514817}
-  - component: {fileID: 4502595821217705509}
   - component: {fileID: 7860348114388174674}
   - component: {fileID: 4592660991083220385}
   m_Layer: 0
@@ -203,6 +202,7 @@ MonoBehaviour:
   status: {fileID: 9036929457788171167}
   abilityExecutor: {fileID: 1297270817578344521}
   shot: {fileID: 8711852205396608292}
+  mapRadius: 40
 --- !u!114 &8711852205396608292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,20 +244,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buff.BuffHandler
   vfxContainer: {fileID: 7970483276502956896}
---- !u!114 &4502595821217705509
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4861914932037472840}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b2f7f7d1bfa0a24a9b29ca8006cd6af, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Common.MapWrapper
-  max: {x: 50, y: 55}
-  min: {x: -50, y: -55}
 --- !u!114 &7860348114388174674
 MonoBehaviour:
   m_ObjectHideFlags: 0

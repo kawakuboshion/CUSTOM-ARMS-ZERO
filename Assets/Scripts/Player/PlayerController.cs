@@ -1,19 +1,34 @@
 using Ability;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Common;
 
 namespace Player
 {
-    public class PlayerController : MonoBehaviour
+    public class PlayerController : MonoBehaviour, ICircleBoundary
     {
         [SerializeField] private PlayerStatus status;
-        [SerializeField] private PlayerShot shooter;
         [SerializeField] private AbilityExecutor abilityExecutor;
+        [SerializeField] private PlayerShot shot;
         private Rigidbody2D rb;
         private InputAction moveAction;
         private InputAction shotAction;
         private InputAction skillAction;
         private InputAction ultimateAction;
+
+        public Vector3 AddVelocity { get; set; } = Vector3.zero;
+
+        // Updateで取得した入力を保持する変数を用意
+        private Vector2 moveInput;
+
+        [Header("円形マップ制限の設定")]
+        [SerializeField] private float mapRadius = 40f; // 中心(0,0)からの飛行限界半径
+
+        // 外部のUI（警告エフェクト）に進行状況（0.0〜1.0）を伝えるためのイベント
+        // 1.0 に近づくほどマップの限界の壁に近づいていることを意味する
+        public static event Action<float> OnBorderProximityChanged;
+
 
         void Start()
         {
@@ -22,55 +37,93 @@ namespace Player
             shotAction = InputSystem.actions.FindAction("Shot");
             skillAction = InputSystem.actions.FindAction("Skill");
             ultimateAction = InputSystem.actions.FindAction("Ultimate");
+
+            // ガタツキを物理的に補間する設定をコード側からも念のため適用
+            rb.interpolation = RigidbodyInterpolation2D.Interpolate;
         }
 
+        // 毎フレームの入力受付と射撃はUpdateで行う
         void Update()
         {
-            Movement();
+            // 入力の取得だけをUpdateで行う（入力の取りこぼしを防ぐため）
+            moveInput = moveAction.ReadValue<Vector2>();
+
             Shot();
-            UseAbility();
+            Skill();
+            Ultimate();
+        }
+
+        void FixedUpdate()
+        {
+            Movement();
+            ApplyCircleBoundary();
         }
 
         private void Movement()
         {
-            // 入力値の取得
-            Vector2 moveInput = moveAction.ReadValue<Vector2>();
-
             // 入力があるときだけ回転を計算する
             if (moveInput.sqrMagnitude > 0.01f)
             {
-                // 入力方向への目標角度を計算（2Dシューティングで上方向を正面とする場合）
                 float targetAngle = Mathf.Atan2(moveInput.y, moveInput.x) * Mathf.Rad2Deg - 90f;
                 Quaternion targetRotation = Quaternion.Euler(0, 0, targetAngle);
 
-                // スムーズに回転を補間
-                float rotateSpeed = status.RotateSpeed * Time.deltaTime;
+                // FixedUpdate内なので、Time.deltaTime の代わりに Time.fixedDeltaTime を使う
+                float rotateSpeed = status.RotateSpeed * Time.fixedDeltaTime;
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotateSpeed);
             }
 
-            // Rigidbody2Dの速度を設定（Time.deltaTimeは掛けない）
-            // 物理挙動の速度（linearVelocity）は「1秒間の移動量」としてUnityが内部で時間を計算するため、deltaTimeを掛けると遅くなります。
-            rb.linearVelocity = transform.up * status.MoveSpeed;
+            // Rigidbody2Dの速度を設定
+            rb.linearVelocity = transform.up * status.MoveSpeed + AddVelocity;
         }
 
         private void Shot()
         {
             if (shotAction.IsPressed())
             {
-                shooter.Fire();
+                shot.Fire();
             }
         }
 
-        private void UseAbility()
+        private void Skill()
         {
-            if (skillAction.IsPressed())
+            if (skillAction.WasPressedThisFrame())
             {
                 abilityExecutor.TryExecuteAbility((int)AbilityType.Skill);
             }
+        }
 
-            if (ultimateAction.IsPressed())
+        private void Ultimate()
+        {
+            if (ultimateAction.WasPressedThisFrame())
             {
                 abilityExecutor.TryExecuteAbility((int)AbilityType.Ultimate);
+            }
+        }
+        private void ApplyCircleBoundary()
+        {
+            Vector2 centerToPlayer = transform.position;
+            float currentDistance = centerToPlayer.magnitude;
+
+            // 限界接近の度合いを計算（例：半径の75%を超えたら警告カウントを開始）
+            float warningStartThreshold = 0.75f;
+            float proximityRatio = currentDistance / mapRadius;
+
+            if (proximityRatio > warningStartThreshold)
+            {
+                // 75%〜100%の間を、0.0〜1.0 の値に変換してイベント送信
+                float alertIntensity = (proximityRatio - warningStartThreshold) / (1f - warningStartThreshold);
+                OnBorderProximityChanged?.Invoke(alertIntensity);
+            }
+            else
+            {
+                OnBorderProximityChanged?.Invoke(0f); // 安全圏内なら警告なし
+            }
+
+            // 限界半径を超えていたら強制クランプ
+            if (currentDistance > mapRadius)
+            {
+                Vector2 clampedPosition = centerToPlayer.normalized * mapRadius;
+                transform.position = new Vector3(clampedPosition.x, clampedPosition.y, transform.position.z);
             }
         }
     }

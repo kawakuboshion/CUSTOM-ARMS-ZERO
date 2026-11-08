@@ -20,6 +20,7 @@ namespace Systems
 
         public int CurrentScore => currentScore;
         public int ActiveEnemyCount => activeEnemyCount;
+        public static int MapRadius = 40; // 円形マップの半径
 
         // データが更新されたことをUIなどに通知するためのイベント
         public static event Action<int> OnScoreChanged;
