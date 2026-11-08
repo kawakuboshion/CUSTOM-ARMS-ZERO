@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4218044626626325371}
   - component: {fileID: 6679013915971193961}
   m_Layer: 0
-  m_Name: SpeedUP
+  m_Name: ItemBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
