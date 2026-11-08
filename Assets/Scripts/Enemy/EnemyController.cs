@@ -11,14 +11,24 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 namespace Enemy
 {
     [RequireComponent(typeof(EnemyStatus))]
-    public class EnemyController : MonoBehaviour
+    public class EnemyController : MonoBehaviour, ICircleBoundary
     {
         public EnemyStatus Status { get; private set; }
         private EnemyStateBase currentState;
 
-        private void Awake()
+        // プレイヤーの mapRadius と同じ値を設定
+        [Header("円形マップ制限の設定")]
+        [SerializeField] private float mapRadius = 40f;
+
+        private void Awake() => Status = GetComponent<EnemyStatus>();
+
+        private void Update()
         {
-            Status = GetComponent<EnemyStatus>();
+            currentState?.Update();
+
+            // 毎フレームのAI移動の直後に、敵の座標も円形制限する
+            ICircleBoundary circleBoundary = this;
+            circleBoundary.ApplyCircleBoundary();
         }
 
         public void SetupFromMaster(string enemyId)
@@ -117,12 +127,6 @@ namespace Enemy
                     Debug.LogError($"AI JSONのロードに失敗しました: {address}");
                 }
             };
-        }
-
-        private void Update()
-        {
-            Debug.Log($"敵名: {gameObject.name} | 現在のステート: {currentState?.GetType().Name} | 速度: {Status.MoveSpeed}");
-            currentState?.Update();
         }
 
         public void TransitionTo(EnemyStateBase newState)
