@@ -1,8 +1,9 @@
 using Common;
 using Pattern;
-using Systems;
 using System.Collections.Generic;
+using Systems;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Enemy
 {
@@ -89,6 +90,12 @@ namespace Enemy
         {
             // スコアを100点加算
             GameManager.Instance.AddScore(100);
+
+            if (Item.ItemDropManager.Instance != null)
+            {
+                // 敵の現在位置にアイテムをドロップ（例：ボスなら確率100%(=1.0f)にするなどの個別設定も可能）
+                Item.ItemDropManager.Instance.TryDropItem(transform.position);
+            }
 
             // 死亡した（数が減った）ことを報告
             GameManager.Instance.UnregisterEnemy();
