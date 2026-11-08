@@ -26,7 +26,7 @@ namespace Ability.ScriptableObjects.Skill
             {
                 if (user.TryGetComponent(out PlayerController controller))
                 {
-                    controller.addVelocity = (user.transform.up * speedBoost); // 前方に突進する力を加える
+                    controller.AddVelocity = (user.transform.up * speedBoost); // 前方に突進する力を加える
                 }
                 else if(user.TryGetComponent(out Rigidbody2D rb))
                 {
@@ -61,7 +61,7 @@ namespace Ability.ScriptableObjects.Skill
 
                 if(controller != null)
                 {
-                    controller.addVelocity = Vector3.zero; // 突進後は速度をリセット
+                    controller.AddVelocity = Vector2.zero; // 突進後は速度をリセット
                 }
                 else if (user.TryGetComponent(out Rigidbody2D rbAfter))
                 {
