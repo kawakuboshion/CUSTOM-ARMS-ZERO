@@ -67,7 +67,9 @@ MonoBehaviour:
     m_Address: Item/SpeedUP
     m_ReadOnly: 0
     m_SerializedLabels:
+    - DropItems
     - Item
+    - SpawnableItems
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb42ef358588e434d8a9d23bda420819
     m_Address: Patterns/3WayPattern
