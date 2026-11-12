@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using Bullet;
 
 namespace Enemy
 {
@@ -15,10 +16,7 @@ namespace Enemy
     {
         public EnemyStatus Status { get; private set; }
         private EnemyStateBase currentState;
-
-        // プレイヤーの mapRadius と同じ値を設定
-        [Header("円形マップ制限の設定")]
-        [SerializeField] private float mapRadius = 40f;
+        private List<AsyncOperationHandle> loadedHandles = new List<AsyncOperationHandle>();
 
         private void Awake() => Status = GetComponent<EnemyStatus>();
 
@@ -57,21 +55,50 @@ namespace Enemy
 
             // 弾のタイプ（Enum）の解析
             Status.EquippedBullets.Clear();
-            for (int i = 0; i < master.BulletTypeName.Length; i++)
+            LoadBulletsSequentially(master.BulletTypeName, 0, () =>
             {
-                if (Enum.TryParse<BulletType>(master.BulletTypeName[i], out var bulletType))
+                // 弾のロードが「すべて完了した後」にパターンのロードを開始
+                Status.CurrentPattern.Clear();
+                LoadPatternsSequentially(master.PatternAssetName, 0, () =>
                 {
-                    Status.EquippedBullets.Add(bulletType);
-                }
+                    // パターンのロードが「すべて完了した後」にAIのJSONをロード
+                    LoadAIJson(master.AiJsonName);
+                });
+            });
+        }
+
+        private void LoadBulletsSequentially(string[] assetNames, int index, Action onComplete)
+        {
+            if (assetNames == null || index >= assetNames.Length)
+            {
+                onComplete?.Invoke();
+                return;
             }
 
-            // パターンアセットのロード
-            Status.CurrentPattern.Clear();
-            LoadPatternsSequentially(master.PatternAssetName, 0, () =>
+            string address = $"Prefab/{assetNames[index]}";
+            // GameObject（プレハブ）としてロードする
+            Addressables.LoadAssetAsync<GameObject>(address).Completed += handle =>
             {
-                // パターンのロードが「すべて完了した後」にAIのJSONをロード
-                LoadAIJson(master.AiJsonName);
-            });
+                if (handle.Status == AsyncOperationStatus.Succeeded)
+                {
+                    // ロードしたプレハブから BulletBase コンポーネントを取り出してリストに追加
+                    if (handle.Result.TryGetComponent<BulletBase>(out var bulletComponent))
+                    {
+                        Status.EquippedBullets.Add(bulletComponent);
+                        loadedHandles.Add(handle); // 成功したハンドルを保持しておく
+                    }
+                    else
+                    {
+                        Debug.LogError($"プレハブ [{address}] に BulletBase がアタッチされていません！");
+                    }
+                }
+                else
+                {
+                    Debug.LogError($"弾プレハブのロードに失敗しました: {address}");
+                }
+
+                LoadBulletsSequentially(assetNames, index + 1, onComplete);
+            };
         }
 
         // パターンアセットを順番に非同期ロードする再帰ヘルパー関数
@@ -90,6 +117,7 @@ namespace Enemy
                 if (handle.Status == AsyncOperationStatus.Succeeded)
                 {
                     Status.CurrentPattern.Add(handle.Result);
+                    loadedHandles.Add(handle); // 成功したハンドルを保持しておく
                     // 次のアセットのロードへ進む
                     LoadPatternsSequentially(assetNames, index + 1, onComplete);
                 }
@@ -112,6 +140,7 @@ namespace Enemy
                 {
                     // AILoaderに「読み込みに成功したTextAssetのテキスト（handle.Result.text）」をそのまま渡す
                     AILoader.BuildAIFromJson(this, handle.Result.text, out var startState);
+                    loadedHandles.Add(handle); // 成功したハンドルを保持しておく
 
                     if (startState != null)
                     {
@@ -143,6 +172,19 @@ namespace Enemy
             {
                 enemyPattern.Fire(enemyBullet, HitTarget.Player, transform.position, transform.rotation);
             }
+        }
+
+        private void OnDestroy()
+        {
+            // すべてのロード済みアセットを解放
+            foreach (var handle in loadedHandles)
+            {
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+            }
+            loadedHandles.Clear();
         }
     }
 }

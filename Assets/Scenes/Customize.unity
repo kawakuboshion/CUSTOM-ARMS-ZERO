@@ -7944,7 +7944,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34090b4437b0f3e47b5cd0d68a473076, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomizeScreenManager
-  playerCustomReceiver: {fileID: 0}
+  playerCustomReceiver: {fileID: 1919432300}
   uiController: {fileID: 1288046799}
 --- !u!4 &1288046798
 Transform:
@@ -11847,7 +11847,7 @@ MonoBehaviour:
   poolConfigs:
   - type: 0
     prefab: {fileID: 8136639471696903140, guid: 3458ba1203befe544ba0baa9ae09f9e1, type: 3}
-    defaultCount: 10
+    defaultCount: 50
 --- !u!4 &1727291144
 Transform:
   m_ObjectHideFlags: 0
@@ -13595,10 +13595,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8611919493000961982, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9036929457788171167, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
       propertyPath: buffHandler
       value: 
       objectReference: {fileID: 883496188}
+    - target: {fileID: 9036929457788171167, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+      propertyPath: equippedBullets.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9036929457788171167, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+      propertyPath: 'equippedBullets.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6749059780497332654, guid: 3458ba1203befe544ba0baa9ae09f9e1, type: 3}
     m_RemovedComponents:
     - {fileID: 7553538469793174301, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
     m_RemovedGameObjects: []
@@ -13659,6 +13671,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1234438096818690888, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
   m_PrefabInstance: {fileID: 1919432294}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1919432300 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4592660991083220385, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+  m_PrefabInstance: {fileID: 1919432294}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1919432295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65caf91a6ce2f7947bbef5834bd701b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCustomReceiver
 --- !u!1 &1928945821
 GameObject:
   m_ObjectHideFlags: 0

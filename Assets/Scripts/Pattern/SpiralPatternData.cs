@@ -1,9 +1,11 @@
-using UnityEngine;
+using Bullet;
 using Common;
+using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 namespace Pattern
 {
-    [CreateAssetMenu(fileName = "NewSpiralPattern", menuName = "CustomSTG/Pattern/Spiral")]
+    [CreateAssetMenu(fileName = "NewSpiralPattern", menuName = "ScriptableObject/Pattern/Spiral")]
     [System.Serializable]
     public class SpiralPatternData : BulletPatternBase
     {
@@ -13,7 +15,7 @@ namespace Pattern
 
         private float currentRotationAngle = 0f;
 
-        public override void Fire(BulletType bulletType, HitTarget hitTarget, Vector3 origin, Quaternion rotation)
+        public override void Fire(BulletBase bullet, HitTarget hitTarget, Vector3 origin, Quaternion rotation)
         {
             if (armCount <= 0) return;
 
@@ -27,7 +29,13 @@ namespace Pattern
                 Quaternion bulletRotation = rotation * Quaternion.Euler(0, 0, finalAngle);
 
                 // オブジェクトプールから発射
-                ObjectPool.Instance.Launch(bulletType, hitTarget, origin, bulletRotation);
+                GameObject bulletObj = ObjectPool.Instance.Spawn(bullet.BulletType, origin, bulletRotation);
+
+                // 取り出した弾に「性能データ（BulletData）」と「攻撃対象（敵か味方か）」をセットする
+                if (bulletObj != null && bulletObj.TryGetComponent<PooledBulletController>(out var controller))
+                {
+                    controller.Setup(bullet, hitTarget);
+                }
             }
 
             // 次回呼び出された時のために、角度を回転スピード分だけ進める（ぐるぐる回る核）

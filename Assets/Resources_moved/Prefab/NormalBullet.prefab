@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 36817838796761056}
   - component: {fileID: 1516392298081962258}
   - component: {fileID: 6749059780497332654}
+  - component: {fileID: 6994828921547094763}
   m_Layer: 0
   m_Name: NormalBullet
   m_TagString: Untagged
@@ -171,6 +172,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet.NormalBullet
   bulletType: 0
   hitTarget: 2
-  damageAmount: 10
-  speed: 10
-  lifetime: 5
+  bulletName: Normal Bullet
+  speed: 20
+  damage: 10
+  lifeTime: 5
+--- !u!114 &6994828921547094763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8136639471696903140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5260acfd2a6742541a6b0b304bd61077, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bullet.PooledBulletController

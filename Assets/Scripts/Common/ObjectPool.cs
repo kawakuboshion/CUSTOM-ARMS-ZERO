@@ -1,6 +1,6 @@
-using Bullet;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Common
 {
@@ -11,29 +11,46 @@ namespace Common
         [System.Serializable]
         public struct PoolConfig
         {
-            public BulletType type;       // 弾の種類
-            public GameObject prefab;    // 弾のプレハブ
-            public int defaultCount;     // 最初に生成しておく個数
+            public PoolObjectType type;
+            public GameObject prefab;
+            public int defaultCount;
         }
 
+        [Header("プール対象の設定リスト")]
         [SerializeField] private List<PoolConfig> poolConfigs;
 
-        // 種類ごとに「非アクティブな弾」をストックする辞書
-        private Dictionary<BulletType, Queue<GameObject>> poolDictionary = new Dictionary<BulletType, Queue<GameObject>>();
-        // プレハブを素早く検索するための辞書
-        private Dictionary<BulletType, GameObject> prefabDictionary = new Dictionary<BulletType, GameObject>();
+        private Dictionary<PoolObjectType, Queue<GameObject>> poolDictionary = new Dictionary<PoolObjectType, Queue<GameObject>>();
+        private Dictionary<PoolObjectType, GameObject> prefabDictionary = new Dictionary<PoolObjectType, GameObject>();
+        private bool isPoolInitialized = false;
 
         private void Awake()
         {
-            if (Instance == null) { Instance = this; }
-            else { Destroy(gameObject); return; }
-
-            InitPool();
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
 
-        /// <summary>
-        /// プールの初期化
-        /// </summary>
+        private void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
+        private void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            bool isGameplayScene = FindAnyObjectByType<Enemy.EnemySpawner>() != null;
+            bool isCustomizeScene = FindAnyObjectByType<Player.PlayerShowCustomize>() != null;
+
+            if (isGameplayScene || isCustomizeScene)
+            {
+                if (!isPoolInitialized) InitPool();
+                else ResetAllObjects();
+            }
+        }
+
         private void InitPool()
         {
             foreach (var config in poolConfigs)
@@ -50,55 +67,37 @@ namespace Common
                     poolDictionary[config.type].Enqueue(obj);
                 }
             }
+            isPoolInitialized = true;
         }
 
-        /// <summary>
-        /// 弾をプールから借りる
-        /// </summary>
-        /// <param name="type">弾の種類</param>
-        /// <param name="position">弾の座標</param>
-        /// <param name="rotation">弾の回転</param>
-        /// <returns>弾</returns>
-        public GameObject Launch(BulletType type, HitTarget target, Vector3 position, Quaternion rotation)
+        private void ResetAllObjects()
         {
-            if (!poolDictionary.ContainsKey(type))
+            foreach (Transform child in transform)
             {
-                Debug.LogWarning($"プールに {type} が登録されていません。");
-                return null;
+                child.gameObject.SetActive(false);
             }
+        }
 
-            GameObject obj;
+        // 汎用的な取得メソッド（弾・エフェクト・アイテム共通）
+        public GameObject Spawn(PoolObjectType type, Vector3 position, Quaternion rotation)
+        {
+            if (!isPoolInitialized || !poolDictionary.ContainsKey(type)) return null;
 
-            // プールに空きがあれば使い回し、なければ新しく生成する
-            if (poolDictionary[type].Count > 0)
-            {
-                obj = poolDictionary[type].Dequeue();
-            }
-            else
-            {
-                obj = Instantiate(prefabDictionary[type], transform);
-            }
+            GameObject obj = (poolDictionary[type].Count > 0)
+                ? poolDictionary[type].Dequeue()
+                : Instantiate(prefabDictionary[type], transform);
 
-            // 弾のターゲットを設定
-            obj.transform.GetComponent<BulletBase>().SetHitTarget(target);
-
-            // 位置と角度を設定してアクティブにする
             obj.transform.position = position;
             obj.transform.rotation = rotation;
             obj.SetActive(true);
-
             return obj;
         }
 
-        /// <summary>
-        /// 弾をプールに戻す
-        /// </summary>
-        /// <param name="type">弾の種類</param>
-        /// <param name="obj">弾</param>
-        public void ReturnToPool(BulletType type, GameObject obj)
+        // 汎用的な返却メソッド
+        public void ReturnToPool(PoolObjectType type, GameObject obj)
         {
             obj.SetActive(false);
-            obj.transform.SetParent(transform); // プールの子要素に戻して整理
+            obj.transform.SetParent(transform);
             poolDictionary[type].Enqueue(obj);
         }
     }

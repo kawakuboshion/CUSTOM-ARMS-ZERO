@@ -5,7 +5,7 @@ namespace Common
     /// </summary>
     public enum BulletType
     {
-        Normal,  // 通常弾
-        Homing,  // 追尾弾
+        NormalBullet,  // 通常弾
+        HomingBullet,  // 追尾弾
     }
 }

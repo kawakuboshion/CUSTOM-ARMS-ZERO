@@ -1,3 +1,4 @@
+using Bullet;
 using Common;
 using UnityEngine;
 
@@ -11,6 +12,6 @@ namespace Pattern
         public float fireRate; // 連射速度
 
         // 子クラス（NWayなど）で具体的なバラまき計算を実装する
-        public abstract void Fire(BulletType bulletType, HitTarget hitTarget, Vector3 origin, Quaternion rotation);
+        public abstract void Fire(BulletBase bullet, HitTarget hitTarget, Vector3 origin, Quaternion rotation);
     }
 }
