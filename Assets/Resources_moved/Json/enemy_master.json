@@ -10,7 +10,7 @@
       "RotateSpeed": 3.0,
       "AiJsonName": "Enemy",
       "BulletTypeName": [
-        "Normal"
+        "NormalBullet"
       ] ,
       "PatternAssetName": [
         "1WayPattern"
@@ -26,7 +26,23 @@
       "RotateSpeed": 3.0,
       "AiJsonName": "Zako_Wave_Pattern",
       "BulletTypeName": [
-        "Normal"
+        "NormalBullet"
+      ] ,
+      "PatternAssetName": [
+        "1WayPattern"
+      ]
+    },
+    {
+      "EnemyId": "E003",
+      "EnemyName": "ゴブリンスナイパー（ザコ）",
+      "MaxHp": 3,
+      "MaxEp": 3,
+      "AttackPower": 100,
+      "MoveSpeed": 3.0,
+      "RotateSpeed": 3.0,
+      "AiJsonName": "sniper_enemy_ai",
+      "BulletTypeName": [
+        "NormalBullet"
       ] ,
       "PatternAssetName": [
         "1WayPattern"
@@ -42,7 +58,7 @@
       "RotateSpeed": 3.0,
       "AiJsonName": "Enemy",
       "BulletTypeName": [
-        "Normal"
+        "NormalBullet"
       ] ,
       "PatternAssetName": [
         "1WayPattern"
