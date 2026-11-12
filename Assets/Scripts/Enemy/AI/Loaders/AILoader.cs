@@ -61,6 +61,7 @@ namespace Enemy.AI
                 "Move" => new MoveState(enemy),
                 "WaveMove" => new WaveMoveState(enemy),
                 "Attack" => new AttackState(enemy),
+                "TargetedAttack" => new TargetedAttackState(enemy),
                 // 将来新しいステート（例: "Evade"）が増えたらここに1行足すだけ
                 _ => null
             };

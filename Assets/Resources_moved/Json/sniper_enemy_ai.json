@@ -1,0 +1,22 @@
+{
+  "enemyAIEngineName": "Sniper_Zako_Pattern",
+  "initialState": "WaveMove",
+  "states": [
+    { "stateType": "WaveMove" },
+    { "stateType": "TargetedAttack" }
+  ],
+  "transitions": [
+    {
+      "fromState": "WaveMove",
+      "conditionType": "Time",
+      "conditionValue": 3.0,
+      "toState": "TargetedAttack"
+    },
+    {
+      "fromState": "TargetedAttack",
+      "conditionType": "Time",
+      "conditionValue": 3.5,
+      "toState": "WaveMove"
+    }
+  ]
+}
