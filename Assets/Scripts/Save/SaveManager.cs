@@ -21,7 +21,7 @@ namespace Save
             GameSaveData newData = new()
             {
                 stageUnlocked = 1,
-                EquippedBullets = new() { BulletType.Normal },
+                EquippedBullets = new() { BulletType.NormalBullet },
                 PatternAssetNames = new() { "1WayPattern" },
                 EquippedSkillName = "Body Attack",
                 EquippedUltimateName = "Energy Burst"

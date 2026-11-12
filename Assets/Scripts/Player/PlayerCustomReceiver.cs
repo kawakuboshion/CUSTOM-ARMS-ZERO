@@ -1,6 +1,8 @@
 using Ability;
+using Bullet;
 using Pattern;
 using Save;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -30,7 +32,21 @@ namespace Player
             if (playerStatus == null) yield return null;
 
             // 弾の種類を適用
-            playerStatus.EquippedBullets = data.EquippedBullets;
+            playerStatus.EquippedBullets = new();
+            for (int i = 0; i < data.EquippedBullets.Count; i++)
+            {
+                var handle = Addressables.LoadAssetAsync<GameObject>($"Prefab/{data.EquippedBullets[i]}");
+                yield return handle;
+                if(handle.Result.TryGetComponent<BulletBase>(out var bullet))
+                {
+                    loadedHandles.Add(handle);
+                    playerStatus.EquippedBullets.Add(bullet);
+                }
+                else
+                {
+                    Debug.LogError($"弾アセットが見つかりません: {data.EquippedBullets[i]}");
+                }
+            }
 
             // パターン名からScriptableObjectを探して適用
             playerStatus.CurrentPattern = new();

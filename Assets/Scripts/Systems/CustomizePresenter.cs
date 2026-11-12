@@ -63,10 +63,13 @@ public class CustomizePresenter
 
         yield return coroutineRunner.StartCoroutine(saveManager.LoadAbilityData(currentData, (skill, ult) =>
         {
+            Debug.Log($"Loaded Skill: {skill?.abilityName}, Loaded Ultimate: {ult?.abilityName}");
             if (skill != null) currentData.EquippedSkillName = skill.name;
             if (ult != null) currentData.EquippedUltimateName = ult.name;
         }));
 
+        Debug.Log($"Applying Customize: Bullets={string.Join(", ", currentData.EquippedBullets)}, Patterns={string.Join(", ", currentData.PatternAssetNames)}, Skill={currentData.EquippedSkillName}, Ultimate={currentData.EquippedUltimateName}");
+        Debug.Log($"Player Receiver: {playerReceiver == null}, Coroutine Runner: {coroutineRunner}");
         yield return coroutineRunner.StartCoroutine(playerReceiver.ApplyCustomize(currentData));
     }
 
@@ -86,7 +89,9 @@ public class CustomizePresenter
         return new GameSaveData
         {
             EquippedBullets = uiController.GetCurrentBullets(),
-            PatternAssetNames = uiController.GetCurrentPatterns()
+            PatternAssetNames = uiController.GetCurrentPatterns(),
+            EquippedSkillName = uiController.GetCurrentSkillText(),
+            EquippedUltimateName = uiController.GetCurrentUltimateText()
         };
     }
 

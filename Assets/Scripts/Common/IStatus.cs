@@ -1,4 +1,5 @@
 using Pattern;
+using Bullet;
 using System.Collections.Generic;
 
 namespace Common
@@ -15,7 +16,7 @@ namespace Common
         public float RotateSpeed { get; set; }
 
         // 装備・所持している弾の一覧
-        List<BulletType> EquippedBullets { get; set; }
+        List<BulletBase> EquippedBullets { get; set; }
         // 装備・所持しているパターンの一覧
         public List<BulletPatternBase> CurrentPattern { get; set; }
         public bool GetIsDied() { return CurrentHp <= 0; }

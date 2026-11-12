@@ -21,6 +21,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Patterns
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 337e4e9440d03634a999e2abf89a1714
+    m_Address: Json/sniper_enemy_ai
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AI
+    - Enemy
+    - Json
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3458ba1203befe544ba0baa9ae09f9e1
+    m_Address: Prefab/NormalBullet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 450c56af43bfe284e8db4ed4ab01b291
     m_Address: Json/Zako_Wave_Pattern
     m_ReadOnly: 0

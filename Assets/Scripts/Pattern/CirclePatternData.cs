@@ -1,5 +1,7 @@
-using UnityEngine;
+using Bullet;
 using Common;
+using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 namespace Pattern
 {
@@ -11,7 +13,7 @@ namespace Pattern
         [SerializeField] private int bulletCount = 16;   // 1周に何発出すか
         [SerializeField] private float startAngleOffset = 0f; // 開始角度のズレ
 
-        public override void Fire(BulletType bulletType, HitTarget hitTarget, Vector3 origin, Quaternion rotation)
+        public override void Fire(BulletBase bullet, HitTarget hitTarget, Vector3 origin, Quaternion rotation)
         {
             if (bulletCount <= 0) return;
 
@@ -27,7 +29,13 @@ namespace Pattern
                 Quaternion bulletRotation = rotation * Quaternion.Euler(0, 0, currentAngle);
 
                 // オブジェクトプールから弾を発射！
-                ObjectPool.Instance.Launch(bulletType, hitTarget, origin, bulletRotation);
+                GameObject bulletObj = ObjectPool.Instance.Spawn(bullet.BulletType, origin, bulletRotation);
+
+                // 取り出した弾に「性能データ（BulletData）」と「攻撃対象（敵か味方か）」をセットする
+                if (bulletObj != null && bulletObj.TryGetComponent<PooledBulletController>(out var controller))
+                {
+                    controller.Setup(bullet, hitTarget);
+                }
             }
         }
     }
