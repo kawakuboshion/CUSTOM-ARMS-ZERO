@@ -1,9 +1,9 @@
 using Common;
+using Bullet;
 using Pattern;
 using System.Collections.Generic;
 using Systems;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Enemy
 {
@@ -20,7 +20,7 @@ namespace Enemy
         public float FireRate { get; set; } // 連射速度
         public bool GetIsDied() { return CurrentHp <= 0; }
         public void ApplyDamage(float damage) { CurrentHp -= damage; }
-        public List<BulletType> EquippedBullets { get => equippedBullets; set => equippedBullets = value; }
+        public List<BulletBase> EquippedBullets { get => equippedBullets; set => equippedBullets = value; }
         public List<BulletPatternBase> CurrentPattern { get => currentPattern; set => currentPattern = value; }
 
         public string EnemyId; // 敵の識別ID（マスターデータから取得）
@@ -30,10 +30,15 @@ namespace Enemy
         [SerializeField] private float attackPower = 100;
         [SerializeField] private float moveSpeed = 100;
         [SerializeField] private float rotateSpeed = 100;
-        [SerializeField] private List<BulletType> equippedBullets;
+        [SerializeField] private List<BulletBase> equippedBullets;
         [SerializeField] private List<BulletPatternBase> currentPattern;
         private int currentBulletIndex = 0;
         private int currentPatternIndex = 0;
+
+        [Header("撃破時の演出設定")]
+        [SerializeField] private GameObject explosionPrefab; // 爆発エフェクトのプレハブ
+        [SerializeField] private string explosionSeKey = "Explosion"; // SoundManagerに登録したSE名
+        [SerializeField] private int scoreValue = 100; // 撃破時の獲得スコア
 
         private void Start()
         {
@@ -43,20 +48,20 @@ namespace Enemy
 
         private void Update()
         {
-            if(CurrentHp <= 0)
+            if (CurrentHp <= 0)
             {
                 Die();
             }
         }
 
-        public (BulletType, BulletPatternBase) GetCurrentBulletAndPattern()
+        public (BulletBase, BulletPatternBase) GetCurrentBulletAndPattern()
         {
             if (EquippedBullets.Count == 0 || CurrentPattern.Count == 0)
             {
                 Debug.LogWarning("装備されている弾またはパターンがありません。");
                 return (default, default);
             }
-            BulletType currentBullet = EquippedBullets[currentBulletIndex];
+            BulletBase currentBullet = EquippedBullets[currentBulletIndex];
             BulletPatternBase currentPattern = CurrentPattern[currentPatternIndex];
             return (currentBullet, currentPattern);
         }
@@ -88,8 +93,18 @@ namespace Enemy
         // 敵のHPが0になって消滅する関数内
         public void Die()
         {
-            // スコアを100点加算
-            GameManager.Instance.AddScore(100);
+            // 爆発エフェクトの生成
+            if (explosionPrefab != null)
+            {
+                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+            }
+
+            // 効果音（SE）の再生
+            if (SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlaySE(explosionSeKey);
+            }
+
 
             if (Item.ItemDropManager.Instance != null)
             {
@@ -97,8 +112,13 @@ namespace Enemy
                 Item.ItemDropManager.Instance.TryDropItem(transform.position);
             }
 
-            // 死亡した（数が減った）ことを報告
-            GameManager.Instance.UnregisterEnemy();
+            if(GameManager.Instance != null)
+            {
+                // スコアの加算
+                GameManager.Instance.AddScore(scoreValue);
+                // 敵の数を減らす
+                GameManager.Instance.UnregisterEnemy();
+            }
 
             // プールに戻る、または破棄
             Destroy(gameObject);
