@@ -1,5 +1,6 @@
 using Buff;
 using Common;
+using Bullet;
 using Pattern;
 using System;
 using System.Collections.Generic;
@@ -21,7 +22,7 @@ namespace Player
         public float RotateSpeed { get { return rotateSpeed * buffHandler.GetMultiplier(BuffTargetStatus.MoveSpeed); } set { rotateSpeed = value; } }
         public bool GetIsDied() { return CurrentHp <= 0; }
         public void ApplyDamage(float damage) { CurrentHp -= damage; }
-        public List<BulletType> EquippedBullets { get => equippedBullets; set => equippedBullets = value; }
+        public List<BulletBase> EquippedBullets { get => equippedBullets; set => equippedBullets = value; }
         public List<BulletPatternBase> CurrentPattern { get => currentPattern; set => currentPattern = value; }
 
         [SerializeField] private float maxHp = 100;
@@ -30,7 +31,7 @@ namespace Player
         [SerializeField] private float attackPower = 100;
         [SerializeField] private float moveSpeed = 100;
         [SerializeField] private float rotateSpeed = 100;
-        [SerializeField] private List<BulletType> equippedBullets = new List<BulletType>();
+        [SerializeField] private List<BulletBase> equippedBullets = new List<BulletBase>();
         [SerializeField] private List<BulletPatternBase> currentPattern = new List<BulletPatternBase>();
         [SerializeField] private BuffHandler buffHandler;
         public bool CanFire { get; private set; } = true;
@@ -40,6 +41,10 @@ namespace Player
 
         // HPが変更されたことを外部に通知するイベント（現在のHP, 最大HP を一緒に送る）
         public static event Action<float, float> OnHpChanged;
+
+        [Header("死亡時の演出設定")]
+        [SerializeField] private GameObject explosionPrefab; // 爆発エフェクトのプレハブ
+        [SerializeField] private string explosionSeKey = "Explosion"; // SoundManagerに登録したSE名
 
         private void Start()
         {
@@ -69,7 +74,23 @@ namespace Player
             if (GetIsDied())
             {
                 Debug.Log("プレイヤーが死亡しました。");
+
+                // 爆発エフェクトの生成
+                if (explosionPrefab != null)
+                {
+                    Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+                }
+
+                // 効果音（SE）の再生
+                if (SoundManager.Instance != null)
+                {
+                    SoundManager.Instance.PlaySE(explosionSeKey);
+                }
+
                 GameManager.Instance.ChangeState(GameState.GameOver);
+
+                // プレイヤーオブジェクトを非アクティブ化
+                gameObject.SetActive(false);
             }
         }
 
@@ -79,14 +100,14 @@ namespace Player
             coolTime = 0f;
         }
 
-        public (BulletType, BulletPatternBase) GetCurrentBulletAndPattern()
+        public (BulletBase, BulletPatternBase) GetCurrentBulletAndPattern()
         {
             if (EquippedBullets.Count == 0 || CurrentPattern.Count == 0)
             {
                 Debug.LogWarning("装備されている弾またはパターンがありません。");
                 return (default, default);
             }
-            BulletType currentBullet = EquippedBullets[currentBulletIndex];
+            BulletBase currentBullet = EquippedBullets[currentBulletIndex];
             BulletPatternBase currentPattern = CurrentPattern[currentPatternIndex];
             return (currentBullet, currentPattern);
         }

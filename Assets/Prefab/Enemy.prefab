@@ -236,6 +236,9 @@ MonoBehaviour:
   rotateSpeed: 100
   equippedBullets: 
   currentPattern: []
+  explosionPrefab: {fileID: 7586936395677005832, guid: c8fd90ba4f967fd4ab5dd43437c397f8, type: 3}
+  explosionSeKey: Explosion
+  scoreValue: 100
 --- !u!58 &3821112324626231671
 CircleCollider2D:
   m_ObjectHideFlags: 0
