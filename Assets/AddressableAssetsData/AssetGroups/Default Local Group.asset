@@ -49,6 +49,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Patterns
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 54b128e81c0d9854c821d590a560c296
+    m_Address: Prefab/HomingBullet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6655b8d583f29e64990cc97e13daeeec
     m_Address: Json/stage_1_timeline
     m_ReadOnly: 0
