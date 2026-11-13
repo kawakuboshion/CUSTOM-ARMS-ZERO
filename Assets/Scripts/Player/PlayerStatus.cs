@@ -43,7 +43,6 @@ namespace Player
         public static event Action<float, float> OnHpChanged;
 
         [Header("死亡時の演出設定")]
-        [SerializeField] private GameObject explosionPrefab; // 爆発エフェクトのプレハブ
         [SerializeField] private string explosionSeKey = "Explosion"; // SoundManagerに登録したSE名
 
         private void Start()
@@ -76,10 +75,7 @@ namespace Player
                 Debug.Log("プレイヤーが死亡しました。");
 
                 // 爆発エフェクトの生成
-                if (explosionPrefab != null)
-                {
-                    Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-                }
+                ObjectPool.Instance.Spawn(PoolObjectType.SmallExplosion, transform.position, Quaternion.identity);
 
                 // 効果音（SE）の再生
                 if (SoundManager.Instance != null)

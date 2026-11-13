@@ -1,3 +1,4 @@
+using Common;
 using System.Collections.Generic;
 using Systems;
 using UnityEngine;
@@ -70,7 +71,7 @@ namespace Item
             ItemData selectedData = spawnableItems[Random.Range(0, spawnableItems.Count)];
 
             // アイテムを生成してデータを流し込む
-            GameObject itemObj = Instantiate(itemBasePrefab, randomPosition, Quaternion.identity);
+            GameObject itemObj = ObjectPool.Instance.Spawn(PoolObjectType.PowerUpItem, randomPosition, Quaternion.identity);
             if (itemObj.TryGetComponent<PowerUpItem>(out var powerUpItem))
             {
                 powerUpItem.SetItemData(selectedData);

@@ -1,3 +1,4 @@
+using Common;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets; // Addressablesを使用するため必須
@@ -8,9 +9,6 @@ namespace Item
     public class ItemDropManager : MonoBehaviour
     {
         public static ItemDropManager Instance { get; private set; }
-
-        [Header("共通のアイテムベースプレハブ")]
-        [SerializeField] private GameObject itemBasePrefab;
 
         [Header("デフォルトのドロップ確率 (0.0〜1.0)")]
         [Range(0f, 1f)]
@@ -48,14 +46,14 @@ namespace Item
         public void TryDropItem(Vector3 dropPosition, float customDropChance = -1f)
         {
             // ロードが完了していないか、リストが空ならドロップ処理をスキップ
-            if (!isReady || itemBasePrefab == null || dropItems.Count == 0) return;
+            if (!isReady || dropItems.Count == 0) return;
 
             float chance = (customDropChance >= 0f) ? customDropChance : defaultDropChance;
             if (Random.value > chance) return;
 
             ItemData chosenItem = dropItems[Random.Range(0, dropItems.Count)];
 
-            GameObject itemObj = Instantiate(itemBasePrefab, dropPosition, Quaternion.identity);
+            GameObject itemObj = ObjectPool.Instance.Spawn(PoolObjectType.PowerUpItem, dropPosition, Quaternion.identity);
             PowerUpItem powerUpItem = itemObj.GetComponent<PowerUpItem>();
             if (powerUpItem != null)
             {
