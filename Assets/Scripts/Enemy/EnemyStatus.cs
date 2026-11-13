@@ -36,7 +36,6 @@ namespace Enemy
         private int currentPatternIndex = 0;
 
         [Header("撃破時の演出設定")]
-        [SerializeField] private GameObject explosionPrefab; // 爆発エフェクトのプレハブ
         [SerializeField] private string explosionSeKey = "Explosion"; // SoundManagerに登録したSE名
         [SerializeField] private int scoreValue = 100; // 撃破時の獲得スコア
 
@@ -94,10 +93,7 @@ namespace Enemy
         public void Die()
         {
             // 爆発エフェクトの生成
-            if (explosionPrefab != null)
-            {
-                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-            }
+            ObjectPool.Instance.Spawn(PoolObjectType.SmallExplosion, transform.position, Quaternion.identity);
 
             // 効果音（SE）の再生
             if (SoundManager.Instance != null)

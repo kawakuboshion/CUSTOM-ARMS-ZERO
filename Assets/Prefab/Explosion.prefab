@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 9220267516375899155}
   - component: {fileID: 5145921144989205465}
   - component: {fileID: 4156717854329994239}
+  - component: {fileID: -255034793332208478}
   m_Layer: 0
   m_Name: Explosion
   m_TagString: Untagged
@@ -118,3 +119,17 @@ VFXRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
+--- !u!114 &-255034793332208478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7586936395677005832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 301fe8c00e63c9d4e826e12300ce0044, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Effect.PooledEffect
+  effectType: 2
+  lifeTime: 1.5
