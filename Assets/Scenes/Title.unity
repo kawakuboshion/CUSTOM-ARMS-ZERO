@@ -783,16 +783,34 @@ MonoBehaviour:
   poolConfigs:
   - type: 0
     prefab: {fileID: 8136639471696903140, guid: 3458ba1203befe544ba0baa9ae09f9e1, type: 3}
-    defaultCount: 20
+    defaultCount: 0
   - type: 1
     prefab: {fileID: 8136639471696903140, guid: 54b128e81c0d9854c821d590a560c296, type: 3}
-    defaultCount: 20
+    defaultCount: 0
   - type: 2
-    prefab: {fileID: 7586936395677005832, guid: c8fd90ba4f967fd4ab5dd43437c397f8, type: 3}
-    defaultCount: 2
+    prefab: {fileID: 8136639471696903140, guid: 1bb4a7fddf50cfd4f87d8714fe6ecaeb, type: 3}
+    defaultCount: 0
+  - type: 3
+    prefab: {fileID: 8136639471696903140, guid: d2fdb610a8ceaef43884c7d9c62a5963, type: 3}
+    defaultCount: 0
   - type: 4
+    prefab: {fileID: 8136639471696903140, guid: 6b1d9474942cc404a8a9b163934c1489, type: 3}
+    defaultCount: 0
+  - type: 5
+    prefab: {fileID: 8136639471696903140, guid: a90d15a3484e7994e9395e3f89af71b5, type: 3}
+    defaultCount: 0
+  - type: 6
+    prefab: {fileID: 8136639471696903140, guid: 876236d75ea77f044a5512d4eea335ed, type: 3}
+    defaultCount: 0
+  - type: 7
+    prefab: {fileID: 7586936395677005832, guid: c8fd90ba4f967fd4ab5dd43437c397f8, type: 3}
+    defaultCount: 0
+  - type: 8
+    prefab: {fileID: 7586936395677005832, guid: c8fd90ba4f967fd4ab5dd43437c397f8, type: 3}
+    defaultCount: 0
+  - type: 9
     prefab: {fileID: 4555170807161703335, guid: 3a72c06f368b74a40b0791ca8f518c07, type: 3}
-    defaultCount: 5
+    defaultCount: 0
 --- !u!4 &1107440415
 Transform:
   m_ObjectHideFlags: 0
