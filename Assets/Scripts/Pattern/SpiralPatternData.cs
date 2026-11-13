@@ -32,9 +32,9 @@ namespace Pattern
                 GameObject bulletObj = ObjectPool.Instance.Spawn(bullet.BulletType, origin, bulletRotation);
 
                 // 取り出した弾に「性能データ（BulletData）」と「攻撃対象（敵か味方か）」をセットする
-                if (bulletObj != null && bulletObj.TryGetComponent<PooledBulletController>(out var controller))
+                if (bulletObj != null && bulletObj.TryGetComponent<BulletBase>(out var bulletBase))
                 {
-                    controller.Setup(bullet, hitTarget);
+                    bulletBase.Setup(hitTarget);
                 }
             }
 

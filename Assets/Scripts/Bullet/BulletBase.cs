@@ -71,8 +71,7 @@ namespace Bullet
         {
             if (isReturned) return;
 
-            IStatus hitStatus = collision.GetComponent<IStatus>();
-            if (CheckHit(hitStatus, out string hitActorName))
+            if (collision.TryGetComponent<IStatus>(out var hitStatus) && CheckHit(hitStatus, out string hitActorName))
             {
                 if (hitActorName == ActorType.Player.ToString() && collision.TryGetComponent<PlayerStatus>(out var playerStatus))
                 {
@@ -108,19 +107,17 @@ namespace Bullet
             if (hitObject == null) return false;
 
             ActorType hitActor = hitObject.ActorType;
+            hitActorName = hitActor.ToString();
             if (hitTarget == HitTarget.Both && (hitActor == ActorType.Player || hitActor == ActorType.Enemy))
             {
-                hitActorName = hitActor.ToString();
                 return true;
             }
             if (hitTarget == HitTarget.Enemy && hitActor == ActorType.Enemy)
             {
-                hitActorName = hitActor.ToString();
                 return true;
             }
             if (hitTarget == HitTarget.Player && hitActor == ActorType.Player)
             {
-                hitActorName = hitActor.ToString();
                 return true;
             }
             return false;

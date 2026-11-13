@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 0987ac5353911494bb6816d701f8c28a
   m_SerializeEntries:
+  - m_GUID: 1bb4a7fddf50cfd4f87d8714fe6ecaeb
+    m_Address: Prefab/PiercingBullet
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2bec11ad6b2fced4cb8b5811920d842b
     m_Address: Patterns/CirclePattern
     m_ReadOnly: 0
@@ -62,6 +68,12 @@ MonoBehaviour:
     - Json
     - TimeLine
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6b1d9474942cc404a8a9b163934c1489
+    m_Address: Prefab/SplitBullet_Homing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 77fba4c1ac02cb845a48237b6603c22b
     m_Address: Json/Enemy
     m_ReadOnly: 0
@@ -69,6 +81,12 @@ MonoBehaviour:
     - AI
     - Enemy
     - Json
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 876236d75ea77f044a5512d4eea335ed
+    m_Address: Prefab/SplitBullet_Split
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bullet
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 925cd72b76ade344f9674d201342fea5
     m_Address: Ability/Skill/Body Attack
@@ -91,11 +109,23 @@ MonoBehaviour:
     - Item
     - SpawnableItems
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a90d15a3484e7994e9395e3f89af71b5
+    m_Address: Prefab/SplitBullet_Piercing
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb42ef358588e434d8a9d23bda420819
     m_Address: Patterns/3WayPattern
     m_ReadOnly: 0
     m_SerializedLabels:
     - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2fdb610a8ceaef43884c7d9c62a5963
+    m_Address: Prefab/SplitBullet_Normal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bullet
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: df30dfa0aa610c64b9a8f3ea569c01be
     m_Address: Patterns/1WayPattern

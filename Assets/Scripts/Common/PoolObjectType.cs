@@ -5,6 +5,11 @@ namespace Common
         // --- 弾 ---
         NormalBullet,
         HomingBullet,
+        PiercingBullet,
+        SplitBullet_Normal,
+        SplitBullet_Homing,
+        SplitBullet_Piercing,
+        SplitBullet_Split,
 
         // --- エフェクト ---
         SmallExplosion,
