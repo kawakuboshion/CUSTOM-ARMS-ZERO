@@ -18,5 +18,8 @@ MonoBehaviour:
   cooldownTime: 5
   buffs:
   - {fileID: 11400000, guid: 933c807edb6913d4b99d859554693714, type: 2}
+  - {fileID: 11400000, guid: 75f2a05ba3b580e4280c728dd8eecd6a, type: 2}
+  - {fileID: 11400000, guid: e41115f86667e414ab15dc3ea290f900, type: 2}
+  - {fileID: 11400000, guid: 65c2b191ad9715c4cb908352be1cbb36, type: 2}
   buffMultiplier: 2
   duration: 6
