@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SpeedUP
   m_EditorClassIdentifier: Assembly-CSharp::Item.ItemData
   itemName: SpeedUP
-  itemSprite: {fileID: 7625895627759901764, guid: 9f578ea515e83ec4e82bc6b10c70c882, type: 3}
+  itemSprite: {fileID: 2361463885319212176, guid: 3fecb1be4c1b2da4cb36b7bd1f1b8605, type: 3}
   moveSpeed: 2
   buffDefinition: {fileID: 11400000, guid: 933c807edb6913d4b99d859554693714, type: 2}
   buffMultiplier: 1.5

@@ -17,11 +17,11 @@ namespace Player
         public float CurrentHp { get { return currentHp; } set { OnHpChanged?.Invoke(value, MaxHp); currentHp = value; } }
         public float MaxEp { get { return maxEp; } set { maxEp = value; } }
         public float CurrentEp { get; set; }
-        public float AttackPower { get { return attackPower; } set { attackPower = value; } }
+        public float AttackPower { get { return attackPower * buffHandler.GetMultiplier(BuffTargetStatus.AttackPower); } set { attackPower = value; } }
         public float MoveSpeed { get { return moveSpeed * buffHandler.GetMultiplier(BuffTargetStatus.MoveSpeed); } set { moveSpeed = value; } }
         public float RotateSpeed { get { return rotateSpeed * buffHandler.GetMultiplier(BuffTargetStatus.MoveSpeed); } set { rotateSpeed = value; } }
         public bool GetIsDied() { return CurrentHp <= 0; }
-        public void ApplyDamage(float damage) { CurrentHp -= damage; }
+        public void ApplyDamage(float damage) { CurrentHp -= damage * buffHandler.GetMultiplier(BuffTargetStatus.Invincible); }
         public List<BulletBase> EquippedBullets { get => equippedBullets; set => equippedBullets = value; }
         public List<BulletPatternBase> CurrentPattern { get => currentPattern; set => currentPattern = value; }
 

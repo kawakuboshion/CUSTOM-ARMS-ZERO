@@ -861,7 +861,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8256a3d11ea656e48813768831279488, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item.ItemDropManager
-  defaultDropChance: 1
+  defaultDropChance: 0.5
 --- !u!4 &119360533
 Transform:
   m_ObjectHideFlags: 0
