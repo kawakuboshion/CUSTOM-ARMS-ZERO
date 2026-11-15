@@ -45,6 +45,9 @@ namespace Player
         // 毎フレームの入力受付と射撃はUpdateで行う
         void Update()
         {
+            // ポーズ中（または時間停止中）は一切の入力・射撃を受け付けない
+            if (TimeSlowManager.IsPaused || Time.timeScale <= 0f) return;
+
             // 入力の取得だけをUpdateで行う（入力の取りこぼしを防ぐため）
             moveInput = moveAction.ReadValue<Vector2>();
 
@@ -55,6 +58,9 @@ namespace Player
 
         void FixedUpdate()
         {
+            // ポーズ中は物理移動や境界制限をスキップ
+            if (TimeSlowManager.IsPaused || Time.timeScale <= 0f) return;
+
             Movement();
             ApplyCircleBoundary();
         }

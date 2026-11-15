@@ -1,41 +1,52 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.VFX;
 
 namespace Ability
 {
     public class TimeSlowManager : MonoBehaviour
     {
         public static TimeSlowManager Instance { get; private set; }
-        [SerializeField] private VisualEffect timeSlowVfx; // プレイヤーやマネージャーに配置したVFX
 
         private const float DefaultFixedDeltaTime = 0.02f;
         private Coroutine slowCoroutine;
 
-        // 現在タイムスロー中かどうかを外部から確認できるプロパティ
-        public static bool IsSlowActive => Time.timeScale < 1.0f;
+        // 基本のゲーム速度（通常1.0f、タイムスロー中は0.25fなど）
+        private static float baseTimeScale = 1.0f;
+        // ポーズ状態かどうか
+        public static bool IsPaused { get; private set; } = false;
 
         private void Awake()
         {
             if (Instance == null)
             {
-                timeSlowVfx.gameObject.SetActive(false);
                 Instance = this;
+                baseTimeScale = 1.0f;
+                IsPaused = false;
+                ApplyTimeScale();
             }
             else
             {
-                TimeSlowManager.Instance.timeSlowVfx.gameObject.SetActive(false);
                 Destroy(gameObject);
             }
         }
 
         private void OnDestroy()
         {
-            // シーン遷移時や破棄時に必ず通常の時間速度へ戻す（ポーズ画面等との競合防止）
-            ResetTimeScale();
+            // シーン破棄時は必ずすべてリセット
+            baseTimeScale = 1.0f;
+            IsPaused = false;
+            ApplyTimeScale();
             if (Instance == this) Instance = null;
         }
 
+        // ポーズの切り替え（PauseUIControllerから呼ばれる）
+        public static void SetPaused(bool paused)
+        {
+            IsPaused = paused;
+            ApplyTimeScale();
+        }
+
+        // タイムスローの開始（TimeSlowUltDataから呼ばれる）
         public void ActivateSlow(float slowFactor, float duration)
         {
             if (slowCoroutine != null)
@@ -47,26 +58,45 @@ namespace Ability
 
         private IEnumerator SlowRoutine(float slowFactor, float duration)
         {
-            // 1. 時間速度と物理演算の更新間隔を同時に下げる（ガタつき防止）
-            Time.timeScale = slowFactor;
-            Time.fixedDeltaTime = DefaultFixedDeltaTime * slowFactor;
+            baseTimeScale = slowFactor;
+            ApplyTimeScale();
 
-            if (timeSlowVfx != null) timeSlowVfx.gameObject.SetActive(true);
+            // ポーズ中（IsPaused == true）はタイムスローの残り時間も進まないように待機する
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                if (!IsPaused)
+                {
+                    elapsed += Time.unscaledDeltaTime;
+                }
+                yield return null;
+            }
 
-            // 2. スローの影響を受けない実時間（Realtime）で待機
-            yield return new WaitForSecondsRealtime(duration);
-
-            if (timeSlowVfx != null) timeSlowVfx.gameObject.SetActive(false);
-
-            // 3. 元の時間速度に戻す
-            ResetTimeScale();
+            baseTimeScale = 1.0f;
+            ApplyTimeScale();
             slowCoroutine = null;
         }
 
-        public void ResetTimeScale()
+        private static void ApplyTimeScale()
         {
-            Time.timeScale = 1.0f;
-            Time.fixedDeltaTime = DefaultFixedDeltaTime;
+            if (IsPaused)
+            {
+                Time.timeScale = 0f;
+            }
+            else
+            {
+                Time.timeScale = baseTimeScale;
+                Time.fixedDeltaTime = DefaultFixedDeltaTime * baseTimeScale;
+            }
+
+            // ポーズ中 または タイムスロー中 のいずれかであればBGMをこもらせる
+            bool shouldMuffle = IsPaused || (baseTimeScale < 0.99f);
+            if (Common.SoundManager.Instance != null)
+            {
+                // ポーズ時は素早く(0.15秒)、タイムスロー時は少し余韻を持たせて(0.3秒)切り替え
+                float transitionTime = IsPaused ? 0.15f : 0.3f;
+                Common.SoundManager.Instance.SetMuffledSnapshot(shouldMuffle, transitionTime);
+            }
         }
     }
 }

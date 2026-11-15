@@ -3335,7 +3335,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 683855490d9a09345b889e557f06e4cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ability.TimeSlowManager
-  timeSlowVfx: {fileID: 141747121}
 --- !u!4 &801419112
 Transform:
   m_ObjectHideFlags: 0
