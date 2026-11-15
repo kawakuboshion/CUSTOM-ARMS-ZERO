@@ -59,7 +59,7 @@ namespace Player
             }
             if (coolTime <= currentPattern[currentPatternIndex].fireRate * buffHandler.GetMultiplier(BuffTargetStatus.FireRate))
             {
-                coolTime += Time.deltaTime;
+                coolTime += Time.unscaledDeltaTime;
             }
             else
             {

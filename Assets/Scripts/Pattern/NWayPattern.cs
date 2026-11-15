@@ -5,7 +5,7 @@ using static UnityEngine.GraphicsBuffer;
 
 namespace Pattern
 {
-    [CreateAssetMenu(fileName = "NewNWayPattern", menuName = "ScriptableObject/Pattern/NWayPattern")]
+    [CreateAssetMenu(fileName = "NewNWayPattern", menuName = "ScriptableObject/Pattern/NWay")]
     public class NWayPattern : BulletPatternBase
     {
         [SerializeField] private int bulletCount = 3; // 弾の数（3Wayなら3）

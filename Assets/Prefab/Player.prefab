@@ -183,11 +183,10 @@ MonoBehaviour:
   attackPower: 100
   moveSpeed: 10
   rotateSpeed: 1
-  equippedBullets: 00000000
+  equippedBullets: []
   currentPattern:
   - {fileID: 11400000, guid: 45fc4342d91792140a9bc6d367a3e7f7, type: 2}
   buffHandler: {fileID: 4516095118168514817}
-  explosionPrefab: {fileID: 7586936395677005832, guid: c8fd90ba4f967fd4ab5dd43437c397f8, type: 3}
   explosionSeKey: Explosion
 --- !u!114 &7553538469793174301
 MonoBehaviour:

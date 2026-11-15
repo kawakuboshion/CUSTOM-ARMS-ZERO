@@ -36,7 +36,7 @@ namespace Bullet
         }
 
         // 親クラスの Update() から毎フレーム呼ばれる移動処理
-        protected override void Move()
+        protected override void Move(float deltaTime)
         {
             if (lifeTimer >= homingDelay)
             {
@@ -44,7 +44,7 @@ namespace Bullet
             }
 
             // 現在の正面方向へ前進
-            base.Move();
+            base.Move(deltaTime);
         }
 
         private void UpdateHoming()

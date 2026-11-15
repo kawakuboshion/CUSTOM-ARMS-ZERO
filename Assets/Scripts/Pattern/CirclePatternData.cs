@@ -5,7 +5,7 @@ using static UnityEngine.GraphicsBuffer;
 
 namespace Pattern
 {
-    [CreateAssetMenu(fileName = "NewCirclePattern", menuName = "ScriptableObject/Pattern/CirclePattern")]
+    [CreateAssetMenu(fileName = "NewCirclePattern", menuName = "ScriptableObject/Pattern/Circle")]
     [System.Serializable]
     public class CirclePatternData : BulletPatternBase
     {

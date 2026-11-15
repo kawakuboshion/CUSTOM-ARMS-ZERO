@@ -10,8 +10,6 @@ namespace Player
         [SerializeField] private PlayerShot shot;
         [SerializeField] private AbilityExecutor abilityExecutor;
         private TabState state;
-        private float timer = 0f;
-        private float fireRate = 1f; // 連射速度の制御用（秒単位）
 
         private enum TabState
         {
@@ -41,14 +39,9 @@ namespace Player
                     abilityExecutor.TryExecuteAbility((int)AbilityType.Skill);
                     break;
                 case TabState.Ultimate:
-                    if(timer >= fireRate)
-                    {
-                        abilityExecutor.TryExecuteAbility((int)AbilityType.Ultimate);
-                        timer = 0f; // タイマーをリセット
-                    }
+                    abilityExecutor.TryExecuteAbility((int)AbilityType.Ultimate);
                     break;
             }
-            timer += Time.deltaTime;
         }
 
         private void ChangeTab(bool isOn = true)

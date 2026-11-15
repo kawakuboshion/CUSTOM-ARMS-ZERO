@@ -27,10 +27,13 @@ namespace Bullet
         protected override void Update()
         {
             if (isReturned) return;
+            
+            // プレイヤーの弾（敵がターゲット）ならスロー無視（unscaledDeltaTime）、敵弾ならスロー適用（deltaTime）
+            float dt = (hitTarget == HitTarget.Enemy) ? Time.unscaledDeltaTime : Time.deltaTime;
 
-            Move();
+            Move(dt);
 
-            lifeTimer += Time.deltaTime;
+            lifeTimer += dt;
             if (lifeTimer >= lifeTime)
             {
                 if (splitOnExpire)

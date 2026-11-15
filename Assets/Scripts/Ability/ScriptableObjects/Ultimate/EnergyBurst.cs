@@ -3,7 +3,7 @@ using Common;
 
 namespace Ability.ScriptableObjects.Ultimate
 {
-    [CreateAssetMenu(fileName = "New Energy Burst", menuName = "ScriptableObject/Abilities/Ultimate/Energy Burst")]
+    [CreateAssetMenu(fileName = "New Energy Burst", menuName = "ScriptableObject/Ability/Ultimate/Energy Burst")]
     public class EnergyBurstData : AbilityData
     {
         [Header("攻撃パラメータ")]
@@ -11,12 +11,11 @@ namespace Ability.ScriptableObjects.Ultimate
         public float radius = 5f;         // 効果範囲の半径
         public override void Execute(GameObject user)
         {
-            if (user.TryGetComponent(out IStatus status) && status.CurrentEp > epCost)
+            if (user.TryGetComponent(out IStatus status))
             {
                 Debug.Log("Executing Energy Burst for user: " + user.name);
-                GameObject effectInstance = Instantiate(effectPrefab, user.transform.position, user.transform.rotation);
+                GameObject effectInstance = ObjectPool.Instance.Spawn(PoolObjectType.EnergyBurst, user.transform.position, user.transform.rotation);
                 effectInstance.transform.position = user.transform.position; // エフェクトの位置をユーザーの位置に設定
-                effectInstance.transform.SetParent(user.transform); // エフェクトをユーザーの子にする
 
                 var collider = user.GetComponent<Collider2D>();
                 if (collider != null)
@@ -24,14 +23,11 @@ namespace Ability.ScriptableObjects.Ultimate
                     collider.enabled = false; // ユーザーのコライダーを一時的に無効化して、自己ダメージを防ぐ
                 }
 
-                // 必殺技ゲージを消費
-                status.CurrentEp -= epCost;
-
                 // ユーザーの位置を中心に、指定された半径内の敵にダメージを与え,弾を消す
                 Collider2D[] hitColliders = Physics2D.OverlapCircleAll(user.transform.position, radius);
                 foreach (var hitCollider in hitColliders)
                 {
-                    if(hitCollider.TryGetComponent(out IStatus hitStatus))
+                    if(hitCollider.TryGetComponent(out IStatus hitStatus) && hitStatus != status)
                     {
                         hitStatus.ApplyDamage(damageAmount + status.AttackPower);
                         Debug.Log("Energy Burst hit: " + hitCollider.name + " for " + (damageAmount + status.AttackPower) + " damage.");
@@ -46,11 +42,6 @@ namespace Ability.ScriptableObjects.Ultimate
                 {
                     collider.enabled = true; // ユーザーのコライダーを再度有効化
                 }
-                Destroy(effectInstance,0.5f);
-            }
-            else if(status != null && status.CurrentEp <= epCost)
-            {
-                Debug.LogWarning("Not enough EP to execute Energy Burst. Required: " + epCost + ", Available: " + status.CurrentEp);
             }
         }
     }

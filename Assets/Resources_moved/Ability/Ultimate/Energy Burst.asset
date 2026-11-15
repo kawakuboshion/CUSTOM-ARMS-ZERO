@@ -15,8 +15,6 @@ MonoBehaviour:
   abilityName: Energy Burst
   description: Burst
   icon: {fileID: 0}
-  effectPrefab: {fileID: 6658943217878093147, guid: 7ea185edb089aa24fbbb2d15fa4bd8a0, type: 3}
-  cooldownTime: 0
-  epCost: 0
+  cooldownTime: 5
   damageAmount: 50
   radius: 3.5
