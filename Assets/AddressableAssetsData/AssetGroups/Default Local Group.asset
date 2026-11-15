@@ -21,6 +21,13 @@ MonoBehaviour:
     m_SerializedLabels:
     - Bullet
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 271b689348fff0c40aafa0ba10b0b196
+    m_Address: Ability/Ultimate/TimeSlow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Ultimate
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2bec11ad6b2fced4cb8b5811920d842b
     m_Address: Patterns/CirclePattern
     m_ReadOnly: 0
@@ -35,11 +42,25 @@ MonoBehaviour:
     - Enemy
     - Json
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33bfe5e47c22de54b8c5265b2789f67c
+    m_Address: Ability/Ultimate/ScreenBomb
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Ultimate
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3458ba1203befe544ba0baa9ae09f9e1
     m_Address: Prefab/NormalBullet
     m_ReadOnly: 0
     m_SerializedLabels:
     - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 423c5996383059c47bf6a2148f6b4b50
+    m_Address: Ability/Ultimate/Drone Swarm
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Ultimate
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 450c56af43bfe284e8db4ed4ab01b291
     m_Address: Json/Zako_Wave_Pattern
@@ -60,6 +81,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5e51bf1e49684e747851ba50872883ff
+    m_Address: Ability/Ultimate/Overdrive
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Ultimate
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6655b8d583f29e64990cc97e13daeeec
     m_Address: Json/stage_1_timeline
@@ -82,6 +110,12 @@ MonoBehaviour:
     - Enemy
     - Json
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ad49f85205e60e40a2fc7db73abae96
+    m_Address: Patterns/ScatterPattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 876236d75ea77f044a5512d4eea335ed
     m_Address: Prefab/SplitBullet_Split
     m_ReadOnly: 0
@@ -101,6 +135,13 @@ MonoBehaviour:
     m_SerializedLabels:
     - Buff
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a4b7c75f1caf17d4788a0ea3ad9bb5d1
+    m_Address: Ability/Skill/BulletClear
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Skill
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a6f8bd881d7d7d745ac86fc998c631bf
     m_Address: Item/SpeedUP
     m_ReadOnly: 0
@@ -115,11 +156,31 @@ MonoBehaviour:
     m_SerializedLabels:
     - Bullet
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af5f42ef41c177e46b254586b7714770
+    m_Address: Prefab/NormalBullet_Drone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bb781a16fa5fc8f49962d83e2f9d3754
+    m_Address: Ability/Skill/GravityWell
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Skill
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb42ef358588e434d8a9d23bda420819
     m_Address: Patterns/3WayPattern
     m_ReadOnly: 0
     m_SerializedLabels:
     - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cda8b014638ac484bb8897e19b4adbfc
+    m_Address: Ability/Skill/Heal
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Skill
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d2fdb610a8ceaef43884c7d9c62a5963
     m_Address: Prefab/SplitBullet_Normal
@@ -147,6 +208,13 @@ MonoBehaviour:
     - Enemy
     - Json
     - Master
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fbb792baecb717c4ebc323ce3b278d5d
+    m_Address: Ability/Skill/Reflect Shield
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Ability
+    - Skill
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 5eab2ced1c63f5845b75395b10353738, type: 2}

@@ -9,8 +9,6 @@ namespace Common
         public ActorType ActorType { get; set; }
         public float MaxHp { get; set; }
         public float CurrentHp { get; set; }
-        public float MaxEp { get; set; }
-        public float CurrentEp { get; set; }
         public float AttackPower { get; set; }
         public float MoveSpeed { get; set; }
         public float RotateSpeed { get; set; }

@@ -70,14 +70,10 @@ namespace Player
             var ultimateHandle = Addressables.LoadAssetAsync<AbilityData>("Ability/Ultimate/" + data.EquippedUltimateName);
             yield return skillHandle;
             yield return ultimateHandle;
-            List<AbilityData> newEquippedAbility = new()
-            {
-                skillHandle.Result,
-                ultimateHandle.Result
-            };
             loadedHandles.Add(skillHandle);
             loadedHandles.Add(ultimateHandle);
-            abilityExecutor.SetAbility(newEquippedAbility);
+            abilityExecutor.SetAbility(AbilityType.Skill, skillHandle.Result);
+            abilityExecutor.SetAbility(AbilityType.Ultimate, ultimateHandle.Result);
 
             Debug.Log("Apply");
         }

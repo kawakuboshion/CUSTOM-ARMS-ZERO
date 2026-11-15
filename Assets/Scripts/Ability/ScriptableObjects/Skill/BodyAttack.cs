@@ -5,7 +5,7 @@ using Player;
 
 namespace Ability.ScriptableObjects.Skill
 {
-    [CreateAssetMenu(fileName = "New Body Attack", menuName = "ScriptableObject/Abilities/Skill/Body Attack")]
+    [CreateAssetMenu(fileName = "New Body Attack", menuName = "ScriptableObject/Ability/Skill/Body Attack")]
     public class BodyAttack : AbilityData
     {
         [Header("攻撃パラメータ")]
@@ -20,9 +20,9 @@ namespace Ability.ScriptableObjects.Skill
 
         private IEnumerator AttackCoroutine(GameObject user)
         {
-            GameObject effectInstance = Instantiate(effectPrefab, user.transform.position, user.transform.rotation);
+            GameObject effectInstance = ObjectPool.Instance.Spawn(PoolObjectType.BodyAttack, user.transform.position, user.transform.rotation);
             effectInstance.transform.SetParent(user.transform); // エフェクトをユーザーの子にする
-            if (user.TryGetComponent(out IStatus status) && status.CurrentEp >= epCost)
+            if (user.TryGetComponent(out IStatus status))
             {
                 if (user.TryGetComponent(out PlayerController controller))
                 {
@@ -68,7 +68,7 @@ namespace Ability.ScriptableObjects.Skill
                     rbAfter.linearVelocity = Vector2.zero; // Rigidbody2Dを持つ場合も速度をリセット
                 }
 
-                Destroy(effectInstance);
+                ObjectPool.Instance.ReturnToPool(PoolObjectType.BodyAttack, effectInstance); // エフェクトをプールに返す
             }        
         }
     }

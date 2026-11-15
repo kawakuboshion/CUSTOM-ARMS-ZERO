@@ -14,6 +14,10 @@ namespace Common
         // --- エフェクト ---
         SmallExplosion,
         BossExplosion,
+        BodyAttack,
+        EnergyBurst,
+        BulletClear,
+        Heal,
 
         // --- アイテム ---
         PowerUpItem

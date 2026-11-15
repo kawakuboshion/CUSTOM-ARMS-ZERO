@@ -61,19 +61,21 @@ namespace Player
 
         private void Movement()
         {
-            // 入力があるときだけ回転を計算する
+            // 現在の時間倍率の逆数を計算（timeScaleが 0.25 なら 4.0倍 になる。0除算防止のガード付き）
+            float timeCompensation = (Time.timeScale > 0.001f) ? (1f / Time.timeScale) : 1f;
+
             if (moveInput.sqrMagnitude > 0.01f)
             {
                 float targetAngle = Mathf.Atan2(moveInput.y, moveInput.x) * Mathf.Rad2Deg - 90f;
                 Quaternion targetRotation = Quaternion.Euler(0, 0, targetAngle);
 
-                // FixedUpdate内なので、Time.deltaTime の代わりに Time.fixedDeltaTime を使う
-                float rotateSpeed = status.RotateSpeed * Time.fixedDeltaTime;
+                // 旋回はスローの影響を受けない unscaledDeltaTime を使用
+                float rotateSpeed = status.RotateSpeed * Time.unscaledDeltaTime;
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotateSpeed);
             }
 
-            // Rigidbody2Dの速度を設定
-            rb.linearVelocity = transform.up * status.MoveSpeed + AddVelocity;
+            // 速度に時間補正（timeCompensation）を掛けて、スロー中も通常速度で移動させる
+            rb.linearVelocity = transform.up * (status.MoveSpeed * timeCompensation);
         }
 
         private void Shot()

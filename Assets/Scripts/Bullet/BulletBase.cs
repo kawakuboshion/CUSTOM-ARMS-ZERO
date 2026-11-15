@@ -49,21 +49,22 @@ namespace Bullet
         {
             if (isReturned) return;
 
-            // 1. 移動処理（子クラスで上書き可能）
-            Move();
+            // プレイヤーの弾（敵がターゲット）ならスロー無視（unscaledDeltaTime）、敵弾ならスロー適用（deltaTime）
+            float dt = (hitTarget == HitTarget.Enemy) ? Time.unscaledDeltaTime : Time.deltaTime;
 
-            // 2. 寿命カウントダウン
-            lifeTimer += Time.deltaTime;
+            Move(dt);
+
+            lifeTimer += dt;
             if (lifeTimer >= lifeTime)
             {
                 ReturnToPool();
             }
         }
 
-        // デフォルトの移動（直進）
-        protected virtual void Move()
+        // デフォルトの移動処理（子クラスでオーバーライド可能）
+        protected virtual void Move(float deltaTime)
         {
-            transform.Translate(Vector3.up * speed * Time.deltaTime);
+            transform.Translate(Vector3.up * speed * deltaTime);
         }
 
         // 共通の衝突判定

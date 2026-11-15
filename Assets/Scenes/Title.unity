@@ -806,9 +806,21 @@ MonoBehaviour:
     prefab: {fileID: 7586936395677005832, guid: c8fd90ba4f967fd4ab5dd43437c397f8, type: 3}
     defaultCount: 0
   - type: 8
-    prefab: {fileID: 7586936395677005832, guid: c8fd90ba4f967fd4ab5dd43437c397f8, type: 3}
+    prefab: {fileID: 1096346884052900685, guid: 37c4bbebff685584597405213ead7d68, type: 3}
     defaultCount: 0
   - type: 9
+    prefab: {fileID: 6626646188060548720, guid: d7822af1b81ae464d8c90bb2db86b053, type: 3}
+    defaultCount: 0
+  - type: 10
+    prefab: {fileID: 6658943217878093147, guid: 7ea185edb089aa24fbbb2d15fa4bd8a0, type: 3}
+    defaultCount: 0
+  - type: 11
+    prefab: {fileID: 1362925220598710577, guid: e88d71067c6e68546b4e62955acb7f3f, type: 3}
+    defaultCount: 0
+  - type: 12
+    prefab: {fileID: 8311283944164223921, guid: 6c2aaf46db073654f8525fa1ad31a476, type: 3}
+    defaultCount: 0
+  - type: 13
     prefab: {fileID: 4555170807161703335, guid: 3a72c06f368b74a40b0791ca8f518c07, type: 3}
     defaultCount: 0
 --- !u!4 &1107440415
