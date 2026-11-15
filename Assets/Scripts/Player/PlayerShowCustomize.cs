@@ -13,7 +13,6 @@ namespace Player
 
         private enum TabState
         {
-            Bullet,
             Pattern,
             Skill,
             Ultimate
@@ -32,7 +31,7 @@ namespace Player
         {
             switch (state)
             {
-                case TabState.Bullet or TabState.Pattern:
+                case TabState.Pattern:
                     shot.Fire();
                     break;
                 case TabState.Skill:
