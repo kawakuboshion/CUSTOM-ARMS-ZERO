@@ -1,11 +1,14 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.VFX;
 
 namespace Ability
 {
     public class TimeSlowManager : MonoBehaviour
     {
         public static TimeSlowManager Instance { get; private set; }
+
+        [SerializeField] private VisualEffect timeSlowVfx;
 
         private const float DefaultFixedDeltaTime = 0.02f;
         private Coroutine slowCoroutine;
@@ -23,6 +26,7 @@ namespace Ability
                 baseTimeScale = 1.0f;
                 IsPaused = false;
                 ApplyTimeScale();
+                timeSlowVfx.gameObject.SetActive(false);
             }
             else
             {
@@ -61,6 +65,8 @@ namespace Ability
             baseTimeScale = slowFactor;
             ApplyTimeScale();
 
+            timeSlowVfx.gameObject.SetActive(true);
+
             // ポーズ中（IsPaused == true）はタイムスローの残り時間も進まないように待機する
             float elapsed = 0f;
             while (elapsed < duration)
@@ -72,6 +78,7 @@ namespace Ability
                 yield return null;
             }
 
+            timeSlowVfx.gameObject.SetActive(false);
             baseTimeScale = 1.0f;
             ApplyTimeScale();
             slowCoroutine = null;

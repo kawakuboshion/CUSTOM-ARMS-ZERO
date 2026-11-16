@@ -16,6 +16,7 @@ namespace Ability
 
         public override void Execute(GameObject user)
         {
+            SoundManager.Instance.PlaySE("TimeSlow");
             TimeSlowManager.Instance.ActivateSlow(slowFactor, duration);
         }
     }

@@ -14,6 +14,7 @@ namespace Ability
         {
             GameObject effectInstance = ObjectPool.Instance.Spawn(PoolObjectType.Heal, user.transform.position, Quaternion.identity);
 
+            SoundManager.Instance.PlaySE("Heal");
             if (user.TryGetComponent<IStatus>(out var status))
             {
                 // HPを回復

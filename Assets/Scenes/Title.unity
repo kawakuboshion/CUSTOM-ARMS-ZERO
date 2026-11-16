@@ -1459,11 +1459,43 @@ MonoBehaviour:
   - key: Explosion
     clip: {fileID: 8300000, guid: 57346f36cc591814ea97364eecedbb72, type: 3}
   - key: PauseSE
-    clip: {fileID: 8300000, guid: 57346f36cc591814ea97364eecedbb72, type: 3}
+    clip: {fileID: 8300000, guid: 9de60bdcc76f7944690038d768e09123, type: 3}
   - key: SelectSE
-    clip: {fileID: 8300000, guid: 57346f36cc591814ea97364eecedbb72, type: 3}
+    clip: {fileID: 8300000, guid: 29cdc3a935f1b5745b7dae223ab1a3ed, type: 3}
   - key: CancelSE
-    clip: {fileID: 8300000, guid: 57346f36cc591814ea97364eecedbb72, type: 3}
+    clip: {fileID: 8300000, guid: e5f05004c8e6712468bb52c5dbb27052, type: 3}
+  - key: GetItem
+    clip: {fileID: 8300000, guid: 77512215bcab4d34fabc9a59d05ac970, type: 3}
+  - key: SaveCustomize
+    clip: {fileID: 8300000, guid: f0b0ab6a5513bb54a8d5a63809a9672c, type: 3}
+  - key: ChangeCustomize
+    clip: {fileID: 8300000, guid: 8e096e81d679a6747b23cac90256c7fb, type: 3}
+  - key: Reset
+    clip: {fileID: 8300000, guid: 6acc22aa133a30040b0d0fd4cb9a7ec6, type: 3}
+  - key: Shot
+    clip: {fileID: 8300000, guid: 8aac45dca1a79054e9744f996312316d, type: 3}
+  - key: BigShot
+    clip: {fileID: 8300000, guid: 03ef611d9c7fa4d61ad3b5603fb6cdb4, type: 3}
+  - key: BodyAttack
+    clip: {fileID: 8300000, guid: 846c5ca1cc77f4e3d963261b770e1e69, type: 3}
+  - key: BulletClear
+    clip: {fileID: 8300000, guid: 9f29eb11c76617d4d929ba8262684a11, type: 3}
+  - key: GravityWell
+    clip: {fileID: 8300000, guid: 020e132d9a927478f8187c97d90c8bcc, type: 3}
+  - key: Heal
+    clip: {fileID: 8300000, guid: ee8642efda4f2c44a9db004867ef32c8, type: 3}
+  - key: ReflectShield
+    clip: {fileID: 8300000, guid: 88ab474ec43498f4b93ebae724400f60, type: 3}
+  - key: Reflect
+    clip: {fileID: 8300000, guid: 0817670eb430cf441977373313962b02, type: 3}
+  - key: EnergyBurst
+    clip: {fileID: 8300000, guid: 22a30bd62a5c3bd4791e372e1d34f869, type: 3}
+  - key: Overdrive
+    clip: {fileID: 8300000, guid: d065fb8a5eadd45419158122e6fa9818, type: 3}
+  - key: DroneSwarm
+    clip: {fileID: 8300000, guid: 29cdc3a935f1b5745b7dae223ab1a3ed, type: 3}
+  - key: TimeSlow
+    clip: {fileID: 8300000, guid: f9355028ee38a564f9da9a444ce063df, type: 3}
   normalSnapshot: {fileID: 24500006, guid: 2dde354e6ee52874092f0a3fd2e2eff4, type: 2}
   muffledSnapshot: {fileID: -4128136053435695447, guid: 2dde354e6ee52874092f0a3fd2e2eff4, type: 2}
 --- !u!4 &1702247385

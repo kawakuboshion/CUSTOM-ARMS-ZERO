@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Player;
+using Common;
 
 public class CustomizeScreenManager : MonoBehaviour
 {
@@ -23,11 +24,13 @@ public class CustomizeScreenManager : MonoBehaviour
 
     public void Save()
     {
+        SoundManager.Instance.PlaySE("SaveCustomize");
         StartCoroutine(presenter.SaveCoroutine());
     }
 
     public void TryQuit(string sceneName)
     {
+        SoundManager.Instance.PlaySE("SelectSE");
         if (presenter.IsChanged && uiController.HasConfirmationCanvas)
         {
             uiController.ShowConfirmation();

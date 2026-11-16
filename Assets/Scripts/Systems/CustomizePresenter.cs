@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Common;
 using Player;
 using Save;
 using UnityEngine;
@@ -52,6 +53,8 @@ public class CustomizePresenter
     private void OnUIChanged()
     {
         uiController.UpdateDescriptions();
+
+        SoundManager.Instance.PlaySE("ChangeCustomize");
 
         coroutineRunner.StartCoroutine(ApplyCustomizeRoutine());
     }

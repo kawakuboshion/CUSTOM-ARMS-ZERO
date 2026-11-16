@@ -50,6 +50,8 @@ namespace Item
                     {
                         // バフハンドラーにバフの種類・倍率・時間を叩き込む！
                         buffHandler.AddBuff(itemData.buffDefinition, itemData.buffMultiplier, itemData.duration);
+
+                        SoundManager.Instance.PlaySE("GetItem");
                     }
                 }
                 Destroy(gameObject);

@@ -16,7 +16,7 @@ namespace Ability
         {
             if (!user.TryGetComponent(out IStatus userStatus)) return;
 
-            Debug.Log("bomb");
+            SoundManager.Instance.PlaySE("Explosion");
             GameObject effectInstance = ObjectPool.Instance.Spawn(PoolObjectType.BossExplosion, user.transform.position, Quaternion.identity);
 
             Collider2D[] hits = Physics2D.OverlapCircleAll(user.transform.position, bombRadius);

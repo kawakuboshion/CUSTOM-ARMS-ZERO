@@ -15,6 +15,7 @@ namespace Ability
             GameObject effectInstance = ObjectPool.Instance.Spawn(PoolObjectType.BulletClear, user.transform.position, user.transform.rotation);
             effectInstance.transform.SetParent(user.transform); // エフェクトをユーザーの子にする
 
+            SoundManager.Instance.PlaySE("BulletClear");
             Collider2D[] hits = Physics2D.OverlapCircleAll(user.transform.position, clearRadius);
             foreach (var hit in hits)
             {

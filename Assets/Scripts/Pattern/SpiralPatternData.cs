@@ -36,6 +36,7 @@ namespace Pattern
                 {
                     bulletBase.Setup(hitTarget);
                 }
+                SoundManager.Instance.PlaySE("Shot");
             }
 
             // 次回呼び出された時のために、角度を回転スピード分だけ進める（ぐるぐる回る核）

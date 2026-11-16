@@ -57,12 +57,14 @@ namespace UI
 
         public void OnClickResume()
         {
+            SoundManager.Instance.PlaySE("CancelSE");
             if (TimeSlowManager.IsPaused) TogglePause();
         }
 
         //「オプション」ボタン用（別シーンを加算ロード）
         public void OnClickOpenOption()
         {
+            SoundManager.Instance.PlaySE("SelectSE");
             OptionSceneLoader.OpenOptionScene();
         }
 
