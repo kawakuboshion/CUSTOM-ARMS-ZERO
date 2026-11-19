@@ -777,13 +777,13 @@ AudioSource:
   m_GameObject: {fileID: 1036356400}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -218631626574824628, guid: 2dde354e6ee52874092f0a3fd2e2eff4, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -1419,6 +1419,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1482996935}
   m_CullTransparentMesh: 1
+--- !u!1 &1701095417
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1701095419}
+  - component: {fileID: 1701095418}
+  m_Layer: 0
+  m_Name: PlayBGM
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1701095418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1701095417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e97160769a4accd41b7280b5a22bcf7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Common.PlayBGM
+  bgmKey: Title
+--- !u!4 &1701095419
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1701095417}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.54159, y: 0.80518, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1702247382
 GameObject:
   m_ObjectHideFlags: 0
@@ -1454,7 +1499,15 @@ MonoBehaviour:
   seVolumeParam: SEVolume
   bgmSource: {fileID: 1036356401}
   seSource: {fileID: 2019229916}
-  bgmList: []
+  bgmList:
+  - key: Title
+    clip: {fileID: 8300000, guid: 77080a466b1ea9b439ed0946b0a1546d, type: 3}
+  - key: StagePreparation
+    clip: {fileID: 8300000, guid: 56fc6cc9e6df6db4c91bc4fda7a93bbb, type: 3}
+  - key: Stage
+    clip: {fileID: 8300000, guid: 7607415724d400249bdab7713c88f8d7, type: 3}
+  - key: Result
+    clip: {fileID: 8300000, guid: 7e6b4117ec42de641b673f28ac818a9d, type: 3}
   seList:
   - key: Explosion
     clip: {fileID: 8300000, guid: 57346f36cc591814ea97364eecedbb72, type: 3}
@@ -1718,10 +1771,10 @@ AudioSource:
   m_GameObject: {fileID: 2019229915}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7399619159686661338, guid: 2dde354e6ee52874092f0a3fd2e2eff4, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -1910,3 +1963,4 @@ SceneRoots:
   - {fileID: 1786888500}
   - {fileID: 1702247385}
   - {fileID: 1107440415}
+  - {fileID: 1701095419}
