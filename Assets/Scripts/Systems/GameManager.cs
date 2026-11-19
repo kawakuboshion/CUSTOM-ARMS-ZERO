@@ -83,9 +83,32 @@ namespace Systems
                 activeEnemyCount == 0)
             {
                 // ステージクリア時の処理
-                ChangeState(GameState.StageClear);
-                StageProgressManager.Instance.ClearCurrentStage();
+                CompleteStage();
             }
+        }
+        public void CompleteStage()
+        {
+            if (CurrentGameState == GameState.StageClear) return;
+            ChangeState(GameState.StageClear);
+
+            // タイムスローやポーズ状態を確実に通常速度へリセット
+            Ability.TimeSlowManager.SetPaused(false);
+            if (Ability.TimeSlowManager.Instance != null)
+            {
+                Ability.TimeSlowManager.Instance.ResetTimeScale();
+            }
+
+            // リザルト画面へ引き継ぐデータをセットし、次ステージをアンロック＆セーブ
+            if (StageProgressManager.Instance != null)
+            {
+                StageProgressManager.Instance.LastResultScore = CurrentScore;
+                StageProgressManager.Instance.IsLastStageCleared = true;
+                StageProgressManager.Instance.ClearCurrentStage(); // アンロック保存
+            }
+
+            currentScore = 0;
+            // リザルトシーンへ遷移
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Result");
         }
     }
 }
