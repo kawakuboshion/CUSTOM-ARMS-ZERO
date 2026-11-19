@@ -31,6 +31,8 @@ namespace Ability
                     effect.SendEvent("OnReflect");
                 }
 
+                SoundManager.Instance.PlaySE("Reflect");
+
                 // 1. 攻撃対象を書き換える
                 bullet.SetHitTarget(ownerStatus.ActorType == ActorType.Player ? HitTarget.Enemy : HitTarget.Player);
                 bullet.SetDamageAmount(reflectDamage);

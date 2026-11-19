@@ -33,6 +33,7 @@ namespace Pattern
                 {
                     bulletBase.Setup(hitTarget);
                 }
+                SoundManager.Instance.PlaySE("Shot");
             }
         }
     }

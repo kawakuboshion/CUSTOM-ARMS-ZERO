@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Ability
 {
     [CreateAssetMenu(fileName = "Overdrive", menuName = "ScriptableObject/Ability/Ultimate/Overdrive")]
-    public class OverdriveUltData : AbilityData
+    public class Overdrive : AbilityData
     {
         [Header("強化バフ設定")]
         [SerializeField] private List<BuffDefinition> buffs = new List<BuffDefinition>();
@@ -15,6 +15,7 @@ namespace Ability
 
         public override void Execute(GameObject user)
         {
+            SoundManager.Instance.PlaySE("Overdrive");
             if (user.TryGetComponent<BuffHandler>(out var buffHandler))
             {
                 foreach (var buff in buffs)

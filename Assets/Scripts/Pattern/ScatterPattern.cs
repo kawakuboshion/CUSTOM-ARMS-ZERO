@@ -29,6 +29,7 @@ namespace Pattern
             if (bullet == null || bulletCount <= 0 || ObjectPool.Instance == null) return;
 
             float halfAngle = spreadAngle / 2f;
+            SoundManager.Instance.PlaySE("BigShot");
 
             for (int i = 0; i < bulletCount; i++)
             {

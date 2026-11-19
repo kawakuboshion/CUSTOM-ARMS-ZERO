@@ -1,3 +1,4 @@
+using Common;
 using UnityEngine;
 
 namespace Ability
@@ -13,6 +14,8 @@ namespace Ability
         public override void Execute(GameObject user)
         {
             if (shieldPrefab == null) return;
+
+            SoundManager.Instance.PlaySE("ReflectShield");
 
             // プレイヤーの子要素としてバリアを生成し、自機の移動に追従させる
             GameObject shieldObj = Instantiate(shieldPrefab, user.transform.position, Quaternion.identity, user.transform);

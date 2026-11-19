@@ -22,6 +22,8 @@ namespace Ability.ScriptableObjects.Skill
         {
             GameObject effectInstance = ObjectPool.Instance.Spawn(PoolObjectType.BodyAttack, user.transform.position, user.transform.rotation);
             effectInstance.transform.SetParent(user.transform); // エフェクトをユーザーの子にする
+
+            SoundManager.Instance.PlaySE("BodyAttack");
             if (user.TryGetComponent(out IStatus status))
             {
                 if (user.TryGetComponent(out PlayerController controller))

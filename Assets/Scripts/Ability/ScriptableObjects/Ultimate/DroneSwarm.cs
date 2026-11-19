@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Ability
 {
     [CreateAssetMenu(fileName = "DroneSwarm", menuName = "ScriptableObject/Ability/Ultimate/DroneSwarm")]
-    public class DroneSwarmUltData : AbilityData
+    public class DroneSwarm : AbilityData
     {
         [Header("支援ドローン設定")]
         [Tooltip("SupportDroneをアタッチしたドローンプレハブ")]
@@ -24,6 +24,9 @@ namespace Ability
         public override void Execute(GameObject user)
         {
             if (dronePrefab == null || droneBulletPrefab == null) return;
+
+            SoundManager.Instance.PlaySE("DroneSwarm");
+
             foreach (var offset in spawnOffsets)
             {
                 // プレイヤーのローカル座標の左右に追従する子オブジェクトとして生成

@@ -4,7 +4,7 @@ using Common;
 namespace Ability.ScriptableObjects.Ultimate
 {
     [CreateAssetMenu(fileName = "New Energy Burst", menuName = "ScriptableObject/Ability/Ultimate/Energy Burst")]
-    public class EnergyBurstData : AbilityData
+    public class EnergyBurst : AbilityData
     {
         [Header("攻撃パラメータ")]
         public float damageAmount = 50f; // ダメージ量
@@ -13,7 +13,7 @@ namespace Ability.ScriptableObjects.Ultimate
         {
             if (user.TryGetComponent(out IStatus status))
             {
-                Debug.Log("Executing Energy Burst for user: " + user.name);
+                SoundManager.Instance.PlaySE("EnergyBurst");
                 GameObject effectInstance = ObjectPool.Instance.Spawn(PoolObjectType.EnergyBurst, user.transform.position, user.transform.rotation);
                 effectInstance.transform.position = user.transform.position; // エフェクトの位置をユーザーの位置に設定
 
