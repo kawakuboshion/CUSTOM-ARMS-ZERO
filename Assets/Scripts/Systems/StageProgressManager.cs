@@ -9,6 +9,9 @@ namespace Systems
 
         public int CurrentPlayingStageNum { get; set; } = 1; // 現在プレイ中のステージ番号
         public GameSaveData SaveData { get; private set; }
+        public int LastResultScore { get; set; } = 0;       // リザルト画面へ渡す最終スコア
+        public bool IsLastStageCleared { get; set; } = false; // クリアかゲームオーバーかの判定用
+
 
         private void Awake()
         {

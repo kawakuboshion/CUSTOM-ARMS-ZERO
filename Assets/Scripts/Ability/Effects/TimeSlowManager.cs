@@ -105,5 +105,11 @@ namespace Ability
                 Common.SoundManager.Instance.SetMuffledSnapshot(shouldMuffle, transitionTime);
             }
         }
+
+        public void ResetTimeScale()
+        {
+            Time.timeScale = 1.0f;
+            Time.fixedDeltaTime = DefaultFixedDeltaTime;
+        }
     }
 }

@@ -83,9 +83,61 @@ namespace Systems
                 activeEnemyCount == 0)
             {
                 // ステージクリア時の処理
-                ChangeState(GameState.StageClear);
-                StageProgressManager.Instance.ClearCurrentStage();
+                CompleteStage();
             }
+        }
+        public void CompleteStage()
+        {
+            if (CurrentGameState == GameState.StageClear) return;
+            ChangeState(GameState.StageClear);
+
+            // タイムスローやポーズ状態を確実に通常速度へリセット
+            Ability.TimeSlowManager.SetPaused(false);
+            if (Ability.TimeSlowManager.Instance != null)
+            {
+                Ability.TimeSlowManager.Instance.ResetTimeScale();
+            }
+
+            // リザルト画面へ引き継ぐデータをセットし、次ステージをアンロック＆セーブ
+            if (StageProgressManager.Instance != null)
+            {
+                StageProgressManager.Instance.LastResultScore = CurrentScore;
+                StageProgressManager.Instance.IsLastStageCleared = true;
+                StageProgressManager.Instance.ClearCurrentStage(); // アンロック保存
+            }
+
+            currentScore = 0;
+            // リザルトシーンへ遷移
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Result");
+        }
+
+        public void TriggerGameOver()
+        {
+            if (CurrentGameState == GameState.GameOver) return;
+            ChangeState(GameState.GameOver);
+
+            // タイムスローやポーズ状態を確実に通常速度へリセット（次シーンでの操作不能防止）
+            Ability.TimeSlowManager.SetPaused(false);
+            if (Ability.TimeSlowManager.Instance != null)
+            {
+                Ability.TimeSlowManager.Instance.ResetTimeScale();
+            }
+
+            // ゲームオーバー画面へ引き継ぐデータをセット（アンロック保存は行わない）
+            if (StageProgressManager.Instance != null)
+            {
+                StageProgressManager.Instance.LastResultScore = CurrentScore;
+                StageProgressManager.Instance.IsLastStageCleared = false;
+            }
+
+            // 撃破エフェクトの余韻を少し（1.5秒）見せてからゲームオーバーシーンへ遷移
+            StartCoroutine(LoadGameOverSceneRoutine(1.5f));
+        }
+
+        private System.Collections.IEnumerator LoadGameOverSceneRoutine(float delay)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            UnityEngine.SceneManagement.SceneManager.LoadScene("GameOver");
         }
     }
 }
