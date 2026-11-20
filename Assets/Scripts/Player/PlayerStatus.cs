@@ -83,7 +83,7 @@ namespace Player
                     SoundManager.Instance.PlaySE(explosionSeKey);
                 }
 
-                GameManager.Instance.ChangeState(GameState.GameOver);
+                GameManager.Instance.TriggerGameOver();
 
                 // プレイヤーオブジェクトを非アクティブ化
                 gameObject.SetActive(false);

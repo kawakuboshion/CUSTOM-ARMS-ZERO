@@ -1508,6 +1508,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 7607415724d400249bdab7713c88f8d7, type: 3}
   - key: Result
     clip: {fileID: 8300000, guid: 7e6b4117ec42de641b673f28ac818a9d, type: 3}
+  - key: GameOver
+    clip: {fileID: 8300000, guid: c3cd5642c9b6e2d4198756637354280e, type: 3}
   seList:
   - key: Explosion
     clip: {fileID: 8300000, guid: 57346f36cc591814ea97364eecedbb72, type: 3}
