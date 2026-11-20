@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 0987ac5353911494bb6816d701f8c28a
   m_SerializeEntries:
+  - m_GUID: 0e64874ae8cba29458aa0a11d8946a2b
+    m_Address: Json/Boss_Phase_AI
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1bb4a7fddf50cfd4f87d8714fe6ecaeb
     m_Address: Prefab/PiercingBullet
     m_ReadOnly: 0

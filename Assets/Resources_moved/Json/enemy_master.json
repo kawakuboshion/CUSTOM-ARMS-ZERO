@@ -14,7 +14,8 @@
       ] ,
       "PatternAssetName": [
         "1WayPattern"
-      ]
+      ],
+      "EquippedAbilities": []
     },
     {
       "EnemyId": "E002",
@@ -30,7 +31,8 @@
       ] ,
       "PatternAssetName": [
         "1WayPattern"
-      ]
+      ],
+      "EquippedAbilities": []
     },
     {
       "EnemyId": "E003",
@@ -46,7 +48,8 @@
       ] ,
       "PatternAssetName": [
         "1WayPattern"
-      ]
+      ],
+      "EquippedAbilities": []
     },
     {
       "EnemyId": "B001",
@@ -56,12 +59,16 @@
       "AttackPower": 100,
       "MoveSpeed": 3.0,
       "RotateSpeed": 3.0,
-      "AiJsonName": "Enemy",
+      "AiJsonName": "Boss_Phase_AI",
       "BulletTypeName": [
         "NormalBullet"
       ] ,
       "PatternAssetName": [
         "1WayPattern"
+      ],
+      "EquippedAbilities": [
+        "BulletClear",
+        "Energy Burst"
       ]
     }
   ]

@@ -16,6 +16,7 @@ namespace Enemy
         public string AiJsonName;       // AIのJSONファイル名
         public string[] BulletTypeName;  // 弾のタイプ名
         public string[] PatternAssetName; // パターンのSOアセット名
+        public string[] EquippedAbilities; // 使用するアビリティの名前
     }
 
     [Serializable]

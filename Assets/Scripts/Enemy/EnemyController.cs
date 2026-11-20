@@ -1,13 +1,15 @@
+using Bullet;
 using Common;
 using Enemy.AI;
 using Pattern;
-using Systems;
 using System;
 using System.Collections.Generic;
+using System.Net;
+using Systems;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
-using Bullet;
 
 namespace Enemy
 {
@@ -61,8 +63,12 @@ namespace Enemy
                 Status.CurrentPattern.Clear();
                 LoadPatternsSequentially(master.PatternAssetName, 0, () =>
                 {
-                    // パターンのロードが「すべて完了した後」にAIのJSONをロード
-                    LoadAIJson(master.AiJsonName);
+                    // パターンのロードが「すべて完了した後」にアビリティのロードを開始
+                    LoadAbilitiesSequentially(master.EquippedAbilities, 0, () =>
+                    {
+                        // パターンのロードが「すべて完了した後」にAIのJSONをロード
+                        LoadAIJson(master.AiJsonName);
+                    });
                 });
             });
         }
@@ -172,6 +178,64 @@ namespace Enemy
             {
                 enemyPattern.Fire(enemyBullet, HitTarget.Player, transform.position, transform.rotation);
             }
+        }
+
+        // AIステートから呼び出されるアビリティ実行メソッド
+        public void UseAbility(int index)
+        {
+            if (Status.EquippedAbilities == null || index < 0 || index >= Status.EquippedAbilities.Count)
+            {
+                Debug.LogWarning($"[{Status.EnemyName}] 指定されたインデックス({index})のアビリティが装備されていません。");
+                return;
+            }
+
+            Ability.AbilityData ability = Status.EquippedAbilities[index];
+            if (ability != null)
+            {
+                // 既存の AbilityData.Execute(GameObject user) をそのまま呼び出す
+                ability.Execute(gameObject);
+            }
+        }
+
+        // マスターデータからのAddressablesロード処理
+        private void LoadAbilitiesSequentially(string[] assetNames, int index, Action onComplete)
+        {
+            if (assetNames == null || index >= assetNames.Length)
+            {
+                onComplete?.Invoke();
+                return;
+            }
+
+            string targetName = assetNames[index];
+            string skillKey = $"Ability/Skill/{targetName}";
+            string ultKey = $"Ability/Ultimate/{targetName}";
+
+            // まず「Skill」側にキーが存在するか事前チェックする
+            Addressables.LoadResourceLocationsAsync(skillKey, typeof(Ability.AbilityData)).Completed += locHandle =>
+            {
+                bool existsInSkill = locHandle.Status == AsyncOperationStatus.Succeeded && locHandle.Result.Count > 0;
+                Addressables.Release(locHandle); // チェック用ハンドルを解放
+
+                // 存在する方のキーを選択
+                string loadKey = existsInSkill ? skillKey : ultKey;
+
+                // 確定したキーでアセットをロードする
+                Addressables.LoadAssetAsync<Ability.AbilityData>(loadKey).Completed += assetHandle =>
+                {
+                    if (assetHandle.Status == AsyncOperationStatus.Succeeded)
+                    {
+                        Status.EquippedAbilities.Add(assetHandle.Result);
+                        loadedHandles.Add(assetHandle);
+                    }
+                    else
+                    {
+                        Debug.LogError($"敵アビリティのロードに失敗しました（Skill/Ultimate両方で見つかりません）: {targetName}");
+                    }
+
+                    // ロードが完全に終わってから次のインデックスへ進む
+                    LoadAbilitiesSequentially(assetNames, index + 1, onComplete);
+                };
+            };
         }
 
         private void OnDestroy()
