@@ -1,21 +1,25 @@
 {
-  "enemyAIEngineName": "Zako_Wave_Pattern",
+  "enemyAIEngineName": "Zako_Wave_Shooter",
   "initialState": "WaveMove",
   "states": [
-    { "stateType": "WaveMove" },
-    { "stateType": "Attack" }
+    {
+      "stateType": "WaveMove"
+    },
+    {
+      "stateType": "TargetedAttack"
+    }
   ],
   "transitions": [
     {
       "fromState": "WaveMove",
       "conditionType": "Time",
       "conditionValue": 3.0,
-      "toState": "Attack"
+      "toState": "TargetedAttack"
     },
     {
-      "fromState": "Attack",
+      "fromState": "TargetedAttack",
       "conditionType": "Time",
-      "conditionValue": 1.5,
+      "conditionValue": 2.0,
       "toState": "WaveMove"
     }
   ]

@@ -1,0 +1,48 @@
+{
+  "enemyAIEngineName": "Boss_Phase_AI",
+  "initialState": "Move",
+  "states": [
+    {
+      "stateType": "Move"
+    },
+    {
+      "stateType": "Attack"
+    },
+    {
+      "stateType": "Ability",
+      "abilityIndex": 0,
+      "chargeTime": 0.8
+    },
+    {
+      "stateType": "Ability",
+      "abilityIndex": 1,
+      "chargeTime": 1.2
+    }
+  ],
+  "transitions": [
+    {
+      "fromState": "Move",
+      "conditionType": "Time",
+      "conditionValue": 2.0,
+      "toState": "Attack"
+    },
+    {
+      "fromState": "Attack",
+      "conditionType": "Time",
+      "conditionValue": 4.0,
+      "toState": "Ability"
+    },
+    {
+      "fromState": "Ability",
+      "conditionType": "Time",
+      "conditionValue": 1.5,
+      "toState": "Attack"
+    },
+    {
+      "fromState": "Attack",
+      "conditionType": "HP",
+      "conditionValue": 0.5,
+      "toState": "Ability"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Overlays;
 using UnityEngine;
 
 namespace Enemy.AI
@@ -19,7 +20,7 @@ namespace Enemy.AI
             // 2. すべてのステート（ノード）を生成
             foreach (var sData in aiData.states)
             {
-                EnemyStateBase stateInstance = CreateStateInstance(sData.stateType, enemy);
+                EnemyStateBase stateInstance = CreateStateInstance(sData, sData.stateType, enemy);
                 if (stateInstance != null)
                 {
                     stateMap[sData.stateType] = stateInstance;
@@ -54,14 +55,16 @@ namespace Enemy.AI
         }
 
         // 文字列から対応するステートクラスのインスタンスを作るヘルパー
-        private static EnemyStateBase CreateStateInstance(string type, EnemyController enemy)
+        private static EnemyStateBase CreateStateInstance(JsonStateData stateData, string type, EnemyController enemy)
         {
             return type switch
             {
                 "Move" => new MoveState(enemy),
                 "WaveMove" => new WaveMoveState(enemy),
+                "Chase" => new ChaseState(enemy),
                 "Attack" => new AttackState(enemy),
                 "TargetedAttack" => new TargetedAttackState(enemy),
+                "Ability" => new AbilityState(enemy, stateData.abilityIndex, stateData.chargeTime),
                 // 将来新しいステート（例: "Evade"）が増えたらここに1行足すだけ
                 _ => null
             };

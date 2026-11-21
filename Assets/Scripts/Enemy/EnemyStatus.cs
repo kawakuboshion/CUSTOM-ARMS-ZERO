@@ -31,7 +31,8 @@ namespace Enemy
         [SerializeField] private float moveSpeed = 100;
         [SerializeField] private float rotateSpeed = 100;
         [SerializeField] private List<BulletBase> equippedBullets;
-        [SerializeField] private List<BulletPatternBase> currentPattern;
+        [SerializeField] private List<BulletPatternBase> currentPattern; 
+        public List<Ability.AbilityData> EquippedAbilities { get; set; } = new List<Ability.AbilityData>();
         private int currentBulletIndex = 0;
         private int currentPatternIndex = 0;
 

@@ -2,7 +2,7 @@
   "stageId": 1,
   "spawnEvents": [
     {
-      "enemyId": "E003",
+      "enemyId": "E001",
       "spawnX": -2.0,
       "spawnY": 6.0,
       "conditionType": "Time",
@@ -23,7 +23,7 @@
       "conditionValue": 0.0
     },
     {
-      "enemyId": "E003",
+      "enemyId": "B001",
       "spawnX": 0.0,
       "spawnY": 4.0,
       "conditionType": "Defeat",
