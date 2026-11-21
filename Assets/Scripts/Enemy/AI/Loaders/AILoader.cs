@@ -61,6 +61,7 @@ namespace Enemy.AI
             {
                 "Move" => new MoveState(enemy),
                 "WaveMove" => new WaveMoveState(enemy),
+                "Chase" => new ChaseState(enemy),
                 "Attack" => new AttackState(enemy),
                 "TargetedAttack" => new TargetedAttackState(enemy),
                 "Ability" => new AbilityState(enemy, stateData.abilityIndex, stateData.chargeTime),

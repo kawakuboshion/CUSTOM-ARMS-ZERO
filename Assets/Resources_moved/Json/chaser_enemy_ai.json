@@ -1,0 +1,22 @@
+{
+  "enemyAIEngineName": "Chaser_Enemy_AI",
+  "initialState": "Chase",
+  "states": [
+    { "stateType": "Chase" },
+    { "stateType": "TargetedAttack" }
+  ],
+  "transitions": [
+    {
+      "fromState": "Chase",
+      "conditionType": "Time",
+      "conditionValue": 4.0,
+      "toState": "TargetedAttack"
+    },
+    {
+      "fromState": "TargetedAttack",
+      "conditionType": "Time",
+      "conditionValue": 1.5,
+      "toState": "Chase"
+    }
+  ]
+}

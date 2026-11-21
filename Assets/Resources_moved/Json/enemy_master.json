@@ -8,7 +8,7 @@
       "AttackPower": 100,
       "MoveSpeed": 3.0,
       "RotateSpeed": 3.0,
-      "AiJsonName": "Enemy",
+      "AiJsonName": "chaser_enemy_ai",
       "BulletTypeName": [
         "NormalBullet"
       ] ,

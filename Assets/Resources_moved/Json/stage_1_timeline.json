@@ -2,7 +2,7 @@
   "stageId": 1,
   "spawnEvents": [
     {
-      "enemyId": "E003",
+      "enemyId": "E001",
       "spawnX": -2.0,
       "spawnY": 6.0,
       "conditionType": "Time",
