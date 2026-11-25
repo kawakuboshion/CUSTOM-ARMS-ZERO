@@ -1,4 +1,5 @@
 using Common;
+using Systems;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,5 +15,10 @@ public class OnClickLoadScene : MonoBehaviour
     {
         SoundManager.Instance.PlaySE("SelectSE");
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void OpenOption()
+    {
+        OptionSceneLoader.OpenOptionScene();
     }
 }
