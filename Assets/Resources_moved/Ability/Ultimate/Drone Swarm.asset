@@ -16,6 +16,7 @@ MonoBehaviour:
   description: DroneSwarm
   icon: {fileID: 0}
   cooldownTime: 5
+  unlockStage: 8
   dronePrefab: {fileID: 6210881265117538138, guid: 4c1f7ac53b58067469019fa558cbd02f, type: 3}
   droneBulletPrefab: {fileID: 6749059780497332654, guid: af5f42ef41c177e46b254586b7714770, type: 3}
   duration: 8

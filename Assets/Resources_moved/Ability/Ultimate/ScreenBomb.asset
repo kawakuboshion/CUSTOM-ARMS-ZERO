@@ -16,5 +16,6 @@ MonoBehaviour:
   description: ScreenBomb
   icon: {fileID: 0}
   cooldownTime: 5
+  unlockStage: 12
   bombDamage: 150
   bombRadius: 50

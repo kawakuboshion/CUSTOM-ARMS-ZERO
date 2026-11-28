@@ -16,4 +16,5 @@ MonoBehaviour:
   description: GravityWell
   icon: {fileID: 0}
   cooldownTime: 5
+  unlockStage: 12
   gravityFieldPrefab: {fileID: 2675174978916518746, guid: 6b584117e2b28054286a5df0c41a6ce8, type: 3}

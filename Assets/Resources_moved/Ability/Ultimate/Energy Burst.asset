@@ -16,5 +16,6 @@ MonoBehaviour:
   description: Burst
   icon: {fileID: 0}
   cooldownTime: 5
+  unlockStage: 4
   damageAmount: 50
   radius: 3.5

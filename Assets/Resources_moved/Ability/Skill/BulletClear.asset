@@ -16,4 +16,5 @@ MonoBehaviour:
   description: BulletClear
   icon: {fileID: 0}
   cooldownTime: 5
+  unlockStage: 8
   clearRadius: 15

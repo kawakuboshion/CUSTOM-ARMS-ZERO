@@ -298,7 +298,7 @@
       "AiJsonName": "boss_heavy_ai",
       "BulletTypeName": [ "HomingBullet", "PiercingBullet" ],
       "PatternAssetName": [ "ScatterPattern", "Circle16WayPattern" ],
-      "EquippedAbilities": [ "ReflectShield", "TimeSlow" ]
+      "EquippedAbilities": [ "ReflectShield", "GravityWell" ]
     },
     {
       "EnemyId": "B003",
@@ -313,7 +313,7 @@
       "AiJsonName": "boss_heavy_ai",
       "BulletTypeName": [ "PiercingBullet", "SplitBullet" ],
       "PatternAssetName": [ "ScatterPattern", "Circle24WayPattern" ],
-      "EquippedAbilities": [ "DroneSwarm", "ScreenBomb" ]
+      "EquippedAbilities": [ "DroneSwarm", "ReflectShield" ]
     },
     {
       "EnemyId": "B004",

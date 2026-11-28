@@ -15,5 +15,6 @@ MonoBehaviour:
   patternId: 2
   patternName: Circle Pattern
   fireRate: 2
+  unlockStage: 8
   bulletCount: 16
   startAngleOffset: 0
