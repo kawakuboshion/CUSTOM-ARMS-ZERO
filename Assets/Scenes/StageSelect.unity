@@ -215,6 +215,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_9
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (8)
@@ -336,6 +340,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_18
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (17)
@@ -457,6 +465,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_15
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (14)
@@ -578,6 +590,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_5
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (4)
@@ -699,6 +715,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_2
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (1)
@@ -820,6 +840,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_12
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (11)
@@ -1217,6 +1241,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_7
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (6)
@@ -1676,6 +1704,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_14
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (13)
@@ -2435,6 +2467,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_16
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (15)
@@ -2783,6 +2819,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_10
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (9)
@@ -2979,6 +3019,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_6
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (5)
@@ -3100,6 +3144,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_13
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (12)
@@ -3221,6 +3269,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_19
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (18)
@@ -3433,6 +3485,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_17
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (16)
@@ -3752,6 +3808,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_4
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (3)
@@ -3938,6 +3998,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_8
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (7)
@@ -4338,6 +4402,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_11
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (10)
@@ -4613,6 +4681,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_3
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (2)
@@ -4951,6 +5023,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_20
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton (19)
@@ -5072,6 +5148,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1765418820}
+    - target: {fileID: 5918907007854306955, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Stage_1
+      objectReference: {fileID: 0}
     - target: {fileID: 7319468189384402198, guid: dfcf4cf9a4500974fb10f53b151293c7, type: 3}
       propertyPath: m_Name
       value: StartButton

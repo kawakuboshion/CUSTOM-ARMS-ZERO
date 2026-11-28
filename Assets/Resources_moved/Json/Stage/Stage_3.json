@@ -1,0 +1,75 @@
+{
+  "stageId": 3,
+  "spawnEvents": [
+    {
+      "enemyId": "E003",
+      "spawnX": 0.0,
+      "spawnY": 32.0,
+      "conditionType": "Time",
+      "conditionValue": 1.5
+    },
+    {
+      "enemyId": "E001",
+      "spawnX": -20.0,
+      "spawnY": 25.0,
+      "conditionType": "Time",
+      "conditionValue": 2.5
+    },
+    {
+      "enemyId": "E001",
+      "spawnX": 20.0,
+      "spawnY": 25.0,
+      "conditionType": "Time",
+      "conditionValue": 2.5
+    },
+    {
+      "enemyId": "E003",
+      "spawnX": 32.0,
+      "spawnY": 0.0,
+      "conditionType": "Defeat",
+      "conditionValue": 0.0
+    },
+    {
+      "enemyId": "E003",
+      "spawnX": -32.0,
+      "spawnY": 0.0,
+      "conditionType": "Time",
+      "conditionValue": 8.5
+    },
+    {
+      "enemyId": "E002",
+      "spawnX": 0.0,
+      "spawnY": -30.0,
+      "conditionType": "Time",
+      "conditionValue": 10.0
+    },
+    {
+      "enemyId": "E003",
+      "spawnX": -22.0,
+      "spawnY": -22.0,
+      "conditionType": "Defeat",
+      "conditionValue": 0.0
+    },
+    {
+      "enemyId": "E003",
+      "spawnX": 22.0,
+      "spawnY": -22.0,
+      "conditionType": "Time",
+      "conditionValue": 16.0
+    },
+    {
+      "enemyId": "E002",
+      "spawnX": 0.0,
+      "spawnY": 30.0,
+      "conditionType": "Time",
+      "conditionValue": 17.5
+    },
+    {
+      "enemyId": "E001",
+      "spawnX": 25.0,
+      "spawnY": 15.0,
+      "conditionType": "Time",
+      "conditionValue": 18.0
+    }
+  ]
+}
