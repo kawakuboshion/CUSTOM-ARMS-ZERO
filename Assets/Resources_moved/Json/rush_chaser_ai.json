@@ -1,0 +1,8 @@
+{
+  "enemyAIEngineName": "Rush_Chaser_AI",
+  "initialState": "Chase",
+  "states": [
+    { "stateType": "Chase" }
+  ],
+  "transitions": []
+}

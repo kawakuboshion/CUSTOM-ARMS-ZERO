@@ -54,6 +54,7 @@ namespace Enemy
             Status.AttackPower = master.AttackPower;
             Status.MoveSpeed = master.MoveSpeed;
             Status.RotateSpeed = master.RotateSpeed;
+            Status.InitializeBossEventIfNeeded();
 
             // 弾のタイプ（Enum）の解析
             Status.EquippedBullets.Clear();
@@ -71,6 +72,20 @@ namespace Enemy
                     });
                 });
             });
+
+            if (!string.IsNullOrEmpty(master.SpriteAssetName))
+            {
+                Addressables.LoadAssetAsync<Sprite>($"Image/{master.SpriteAssetName}").Completed += handle =>
+                {
+                    if (handle.Status == AsyncOperationStatus.Succeeded && TryGetComponent<SpriteRenderer>(out var sr))
+                    {
+                        sr.sprite = handle.Result;
+                        loadedHandles.Add(handle); // 成功したハンドルを保持しておく
+                    }
+                };
+            }
+            transform.localScale = Vector3.one * (master.Scale > 0 ? master.Scale : 1.0f);
+
         }
 
         private void LoadBulletsSequentially(string[] assetNames, int index, Action onComplete)

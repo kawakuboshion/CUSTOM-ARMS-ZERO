@@ -15,10 +15,73 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 0987ac5353911494bb6816d701f8c28a
   m_SerializeEntries:
-  - m_GUID: 0e64874ae8cba29458aa0a11d8946a2b
-    m_Address: Json/Boss_Phase_AI
+  - m_GUID: 018b43622a999364b8ece7c95835ce55
+    m_Address: Json/Stage/Stage_9
     m_ReadOnly: 0
-    m_SerializedLabels: []
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 01d49fccea07820488900a809a8ed66c
+    m_Address: Image/boss_leviathan_stealth
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0743e53f61699bb478dafb96eecd3608
+    m_Address: Json/Stage/Stage_3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0a05de3ca32f0634e95778641bc6417b
+    m_Address: Image/ship_wave_fighter
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0beebc9fd070c774cb6e89af58a12e8d
+    m_Address: Image/boss_chaos_overlord
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e64874ae8cba29458aa0a11d8946a2b
+    m_Address: Json/boss_phase_ai
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AI
+    - Boss
+    - Enemy
+    - Json
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10b0f1fbf791deb4a8e6ee26edc87707
+    m_Address: Json/Stage/Stage_18
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 127dd011dc56a6e459c63cc6e8c06f28
+    m_Address: Image/ship_tri_gunship
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 12bf38444ca8ea6428d29e48bd70d3a3
+    m_Address: Json/Stage/Stage_20
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a2acffd4b8334b48b0ff3e46eb08852
+    m_Address: Json/Stage/Stage_6
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1bb4a7fddf50cfd4f87d8714fe6ecaeb
     m_Address: Prefab/PiercingBullet
@@ -34,12 +97,30 @@ MonoBehaviour:
     - Item
     - SpawnableItems
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 206f77a294834c348a395166268965f8
+    m_Address: Image/boss_emperor_omega
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2426e043cf57b0149954503a0855ef99
+    m_Address: Image/ship_dreadnought
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 271b689348fff0c40aafa0ba10b0b196
     m_Address: Ability/Ultimate/TimeSlow
     m_ReadOnly: 0
     m_SerializedLabels:
     - Ability
     - Ultimate
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 29f87bc8ceb421b41ac0113c0c99d007
+    m_Address: Image/ship_drone_carrier
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2bec11ad6b2fced4cb8b5811920d842b
     m_Address: Patterns/CirclePattern
@@ -68,6 +149,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Bullet
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 392c076031ee38548871c77b47733c29
+    m_Address: Image/ship_scout_drone
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 423c5996383059c47bf6a2148f6b4b50
     m_Address: Ability/Ultimate/Drone Swarm
     m_ReadOnly: 0
@@ -75,8 +162,20 @@ MonoBehaviour:
     - Ability
     - Ultimate
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 444ee0c0739fc424b82f2fa1a329b659
+    m_Address: Image/ship_meteor_destroyer
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 44f6724052bd1b747bf71f8c26ed9686
+    m_Address: Image/boss_chronos_battleship
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 450c56af43bfe284e8db4ed4ab01b291
-    m_Address: Json/Zako_Wave_Pattern
+    m_Address: Json/wave_enemy_ai
     m_ReadOnly: 0
     m_SerializedLabels:
     - AI
@@ -88,6 +187,25 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 477b76d74def5c941ae20ee1eab365bb
+    m_Address: Image/ship_omni_sphere
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4f1a9de76d884a44dbdefcdb92a0a0bc
+    m_Address: Json/Stage/Stage_17
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5421bf2d717c86d479c12b5f3c374359
+    m_Address: Image/ship_sniper_pod
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 54b128e81c0d9854c821d590a560c296
     m_Address: Prefab/HomingBullet
@@ -102,6 +220,13 @@ MonoBehaviour:
     - Ability
     - Ultimate
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 641ce84d85d798e48b82f1e97de2a9fc
+    m_Address: Json/Stage/Stage_14
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 65c2b191ad9715c4cb908352be1cbb36
     m_Address: Buff/Invincible
     m_ReadOnly: 0
@@ -109,11 +234,17 @@ MonoBehaviour:
     - Buff
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6655b8d583f29e64990cc97e13daeeec
-    m_Address: Json/stage_1_timeline
+    m_Address: Json/Stage/stage_1_timeline
     m_ReadOnly: 0
     m_SerializedLabels:
     - Json
     - TimeLine
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 679076ba20521a942ab752a03ab3cdbc
+    m_Address: Image/ship_interceptor_red
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6b1d9474942cc404a8a9b163934c1489
     m_Address: Prefab/SplitBullet_Homing
@@ -127,13 +258,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Buff
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 77fba4c1ac02cb845a48237b6603c22b
-    m_Address: Json/Enemy
+  - m_GUID: 789bdd59f6f576642a5187bccc315bb0
+    m_Address: Image/ship_phantom_raider
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7a4bcbc2fa1823547b9de8141557f99b
+    m_Address: Json/boss_heavy_ai
     m_ReadOnly: 0
     m_SerializedLabels:
     - AI
+    - Boss
     - Enemy
     - Json
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ab00504551b33a4e9a1e89dda20b711
+    m_Address: Image/ship_seeker_missile
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7ad49f85205e60e40a2fc7db73abae96
     m_Address: Patterns/ScatterPattern
@@ -141,11 +285,38 @@ MonoBehaviour:
     m_SerializedLabels:
     - Patterns
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d2c1736ba595344093d8593833c46dc
+    m_Address: Image/boss_valkyrie_carrier
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 876236d75ea77f044a5512d4eea335ed
     m_Address: Prefab/SplitBullet_Split
     m_ReadOnly: 0
     m_SerializedLabels:
     - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b81baf46664e0243bdc380446947639
+    m_Address: Json/rush_chaser_ai
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AI
+    - Enemy
+    - Json
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8cf59e4131c7ee24a8146bb87ee61792
+    m_Address: Json/Stage/Stage_10
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8f95034fa7e44544594972690d8c21ad
+    m_Address: Image/ship_stealth_assassin
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 91beeb18e4864a449aa46a0b4e78bf9b
     m_Address: Item/AttackUP
@@ -168,6 +339,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - Buff
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99b3fd9eb9eb97141be9c455578b5c1f
+    m_Address: Json/Stage/Stage_12
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c75191e3b3b13b4480cb81e5838d18f
+    m_Address: Image/ship_chronos_jammer
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3022998b317a1a458c30273bebaf4b7
+    m_Address: Json/Stage/Stage_5
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a4b7c75f1caf17d4788a0ea3ad9bb5d1
     m_Address: Ability/Skill/BulletClear
     m_ReadOnly: 0
@@ -183,11 +374,24 @@ MonoBehaviour:
     - Item
     - SpawnableItems
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a845ccfbfe24c1a4fa140d08e07410de
+    m_Address: Json/Stage/Stage_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a90d15a3484e7994e9395e3f89af71b5
     m_Address: Prefab/SplitBullet_Piercing
     m_ReadOnly: 0
     m_SerializedLabels:
     - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: add96d89e9a73d14d92c372047ad8314
+    m_Address: Image/boss_giga_fortress
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: af5f42ef41c177e46b254586b7714770
     m_Address: Prefab/NormalBullet_Drone
@@ -195,12 +399,33 @@ MonoBehaviour:
     m_SerializedLabels:
     - Bullet
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b14810a44e2c6574db45056dc0ceccaf
+    m_Address: Json/Stage/Stage_13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bb781a16fa5fc8f49962d83e2f9d3754
     m_Address: Ability/Skill/GravityWell
     m_ReadOnly: 0
     m_SerializedLabels:
     - Ability
     - Skill
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c5b9a11689428aa44bc5ab2da153fea7
+    m_Address: Json/Stage/Stage_4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c94f7818aabc3ab4a9453208e0d87cd6
+    m_Address: Json/Stage/Stage_7
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb42ef358588e434d8a9d23bda420819
     m_Address: Patterns/3WayPattern
@@ -223,11 +448,45 @@ MonoBehaviour:
     - Ability
     - Skill
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d10a4e426beccfd4f960a35411fb9033
+    m_Address: Json/Stage/Stage_19
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d2fdb610a8ceaef43884c7d9c62a5963
     m_Address: Prefab/SplitBullet_Normal
     m_ReadOnly: 0
     m_SerializedLabels:
     - Bullet
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d35ede5025756fc42acdb34a715e5fbe
+    m_Address: Image/ship_aegis_frigate
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d59b5f09c25162c459bfa8df2c3c76bc
+    m_Address: Image/ship_heavy_cruiser
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5d1ec2522dbcb14f80eb2f6b0c93d9f
+    m_Address: Json/Stage/Stage_15
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: db2b8d41009d2a244aee179ffa1207e6
+    m_Address: Json/chaser_enemy_ai
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - AI
+    - Enemy
+    - Json
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: df30dfa0aa610c64b9a8f3ea569c01be
     m_Address: Patterns/1WayPattern
@@ -241,12 +500,51 @@ MonoBehaviour:
     m_SerializedLabels:
     - Buff
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ec5ac30a48bb4a24e9bac121b2e076e6
+    m_Address: Image/ship_gravity_unit
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ecc5d7e266ce89442826d982d3464596
     m_Address: Ability/Ultimate/Energy Burst
     m_ReadOnly: 0
     m_SerializedLabels:
     - Ability
     - Ultimate
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee68cec879e9bdf489889354615e661a
+    m_Address: Json/Stage/Stage_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f136cc4ed5db9d64780a5d9f66991ff3
+    m_Address: Json/Stage/Stage_11
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f1ec0a9fa14375c45948d8e0f0744002
+    m_Address: Image/ship_arc_guardian
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f429061496ee23d4aa46b8de17a412af
+    m_Address: Json/Stage/Stage_8
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f71fc5da788a3d145a3155affda98cad
+    m_Address: Image/ship_cluster_bomber
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f8eb12c7b65e4c24aa4f5994e39d7829
     m_Address: Json/enemy_master
@@ -255,6 +553,13 @@ MonoBehaviour:
     - Enemy
     - Json
     - Master
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fa3fb86779839f041b9d6bfadc5d0563
+    m_Address: Json/Stage/Stage_16
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Json
+    - Stage
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fbb792baecb717c4ebc323ce3b278d5d
     m_Address: Ability/Skill/Reflect Shield

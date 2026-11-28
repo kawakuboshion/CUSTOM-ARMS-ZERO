@@ -117,6 +117,8 @@ MonoBehaviour:
     - SpawnableItems
     - Bullet
     - Effect
+    - Stage
+    - Boss
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 091bc8171b3da464aa7d0193e7e68d95, type: 2}

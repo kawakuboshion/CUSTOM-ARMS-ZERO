@@ -1,6 +1,7 @@
-using Common;
 using Bullet;
+using Common;
 using Pattern;
+using System;
 using System.Collections.Generic;
 using Systems;
 using UnityEngine;
@@ -19,7 +20,22 @@ namespace Enemy
         public float RotateSpeed { get { return rotateSpeed; } set { rotateSpeed = value; } }
         public float FireRate { get; set; } // 連射速度
         public bool GetIsDied() { return CurrentHp <= 0; }
-        public void ApplyDamage(float damage) { CurrentHp -= damage; }
+        public void ApplyDamage(float damage) 
+        {
+            CurrentHp = Mathf.Max(0, CurrentHp - damage);
+
+            // ボスであればHPバーの更新イベントを発火
+            if (IsBoss)
+            {
+                OnBossHpChanged?.Invoke(this);
+            }
+
+            if (CurrentHp <= 0)
+            {
+                Die();
+            }
+        }
+
         public List<BulletBase> EquippedBullets { get => equippedBullets; set => equippedBullets = value; }
         public List<BulletPatternBase> CurrentPattern { get => currentPattern; set => currentPattern = value; }
 
@@ -40,18 +56,18 @@ namespace Enemy
         [SerializeField] private string explosionSeKey = "Explosion"; // SoundManagerに登録したSE名
         [SerializeField] private int scoreValue = 100; // 撃破時の獲得スコア
 
+        // ボスかどうかをIDの先頭文字（"B001"など）で自動判定
+        public bool IsBoss => !string.IsNullOrEmpty(EnemyId) && EnemyId.StartsWith("B");
+
+        // UI（BossHudPresenter）へ送る静的イベント
+        public static event Action<EnemyStatus> OnBossSpawned;
+        public static event Action<EnemyStatus> OnBossHpChanged;
+        public static event Action<EnemyStatus> OnBossDefeated;
+
         private void Start()
         {
             CurrentHp = MaxHp;
             GameManager.Instance.RegisterEnemy();
-        }
-
-        private void Update()
-        {
-            if (CurrentHp <= 0)
-            {
-                Die();
-            }
         }
 
         public (BulletBase, BulletPatternBase) GetCurrentBulletAndPattern()
@@ -93,6 +109,12 @@ namespace Enemy
         // 敵のHPが0になって消滅する関数内
         public void Die()
         {
+            // ボスであればHPバー非表示イベントを発火
+            if (IsBoss)
+            {
+                OnBossDefeated?.Invoke(this);
+            }
+
             // 爆発エフェクトの生成
             ObjectPool.Instance.Spawn(PoolObjectType.SmallExplosion, transform.position, Quaternion.identity);
 
@@ -119,6 +141,17 @@ namespace Enemy
 
             // プールに戻る、または破棄
             Destroy(gameObject);
+        }
+
+
+        // マスターデータのセットアップ完了時（EnemyController.SetupFromMasterの最後）に呼ぶ初期化
+        public void InitializeBossEventIfNeeded()
+        {
+            CurrentHp = MaxHp;
+            if (IsBoss)
+            {
+                OnBossSpawned?.Invoke(this);
+            }
         }
     }
 }

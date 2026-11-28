@@ -7,7 +7,9 @@ namespace Enemy
     public class EnemyMasterRow
     {
         public string EnemyId;
-        public string EnemyName;
+        public string EnemyName; 
+        public string SpriteAssetName;
+        public float Scale = 1.0f;
         public int MaxHp;
         public int MaxEp;
         public float AttackPower;
