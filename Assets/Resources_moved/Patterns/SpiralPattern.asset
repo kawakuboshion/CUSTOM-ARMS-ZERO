@@ -15,5 +15,6 @@ MonoBehaviour:
   patternId: 3
   patternName: Spiral Pattern
   fireRate: 0.1
+  unlockStage: 12
   armCount: 1
   rotationSpeed: 10

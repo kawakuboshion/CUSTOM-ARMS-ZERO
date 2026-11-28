@@ -16,5 +16,6 @@ MonoBehaviour:
   description: Time Slow
   icon: {fileID: 0}
   cooldownTime: 5
+  unlockStage: 16
   slowFactor: 0.25
   duration: 5

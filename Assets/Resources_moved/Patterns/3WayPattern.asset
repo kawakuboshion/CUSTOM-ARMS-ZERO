@@ -15,5 +15,6 @@ MonoBehaviour:
   patternId: 0
   patternName: 3WayPattern
   fireRate: 0.5
+  unlockStage: 4
   bulletCount: 3
   angleRange: 30

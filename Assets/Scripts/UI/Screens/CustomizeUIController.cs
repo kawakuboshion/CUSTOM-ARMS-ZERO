@@ -2,7 +2,6 @@ using Ability;
 using Common;
 using Pattern;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -17,13 +16,12 @@ public class CustomizeUIController : MonoBehaviour
     [SerializeField] private TMP_Dropdown ultimate;
     [SerializeField] private Canvas confirmationCanvas;
 
-    // 【追加】説明文を表示するためのTextMeshProコンポーネント
     [SerializeField] private TextMeshProUGUI skillDescriptionText;
     [SerializeField] private TextMeshProUGUI ultimateDescriptionText;
 
     public event Action OnDropdownValueChanged;
 
-    // 非同期ロードしたアセットデータをPresenter側と共有するための一時的な保持リスト
+    // 解放済みのアセットだけを保持するリスト（ドロップダウンのインデックスと完全一致させるため）
     public List<AbilityData> LoadedSkills { get; private set; } = new();
     public List<AbilityData> LoadedUltimates { get; private set; } = new();
 
@@ -43,10 +41,12 @@ public class CustomizeUIController : MonoBehaviour
         ultimate.onValueChanged.RemoveAllListeners();
     }
 
+    // 1. 弾の種類（Enum）のアンロック適用
     public void SetUpBulletTypes()
     {
         List<TMP_Dropdown.OptionData> options = Enum.GetValues(typeof(BulletType))
             .Cast<BulletType>()
+            .Where(b => IsStageUnlocked(GetBulletUnlockStage(b))) // 解放済みの弾だけを抽出
             .Select(b => new TMP_Dropdown.OptionData { text = b.ToString() })
             .ToList();
 
@@ -57,11 +57,31 @@ public class CustomizeUIController : MonoBehaviour
         }
     }
 
+    // BulletType ごとの解放ステージ番号を定義（ステージ進行に合わせて自由に書き換え可能）
+    private int GetBulletUnlockStage(BulletType type)
+    {
+        return type switch
+        {
+            BulletType.NormalBullet => 1,     // 初期装備
+            BulletType.HomingBullet => 6,     // Stage 5 ボス撃破後（6面到達）で解放
+            BulletType.PiercingBullet => 11,  // Stage 10 ボス撃破後（11面到達）で解放
+            BulletType.SplitBullet_Normal => 16,     // Stage 15 ボス撃破後（16面到達）で解放
+            BulletType.SplitBullet_Homing => 17,
+            BulletType.SplitBullet_Piercing => 18,
+            BulletType.SplitBullet_Split => 19,
+            _ => 1
+        };
+    }
+
+    // 2. パターンのアンロック適用
     public void SetUpPatterns(Action onComplete)
     {
         Addressables.LoadAssetsAsync<BulletPatternBase>("Patterns", null, Addressables.MergeMode.Intersection).Completed += handle =>
         {
-            var options = handle.Result.Select(p => new TMP_Dropdown.OptionData { text = p.name }).ToList();
+            // IUnlockableItem を実装しているパターンを解放ステージで絞り込む
+            var unlockedPatterns = FilterUnlockedObjects(handle.Result);
+            var options = unlockedPatterns.Select(p => new TMP_Dropdown.OptionData { text = p.name }).ToList();
+
             foreach (var dropdown in patterns)
             {
                 dropdown.ClearOptions();
@@ -71,28 +91,62 @@ public class CustomizeUIController : MonoBehaviour
         };
     }
 
+    // 3. スキルのアンロック適用
     public void SetUpSkill(Action onComplete)
     {
         Addressables.LoadAssetsAsync<AbilityData>("Skill", null, Addressables.MergeMode.Intersection).Completed += handle =>
         {
-            LoadedSkills = handle.Result.ToList(); // アセットをキャッシュ
+            // 解放済みのスキルだけをキャッシュに保存（説明文のインデックスと一致させる）
+            LoadedSkills = FilterUnlockedObjects(handle.Result);
             var options = LoadedSkills.Select(a => new TMP_Dropdown.OptionData { text = a.abilityName }).ToList();
+
             skill.ClearOptions();
             skill.AddOptions(options);
             onComplete?.Invoke();
         };
     }
 
+    // 4. 必殺技のアンロック適用
     public void SetUpUltimate(Action onComplete)
     {
         Addressables.LoadAssetsAsync<AbilityData>("Ultimate", null, Addressables.MergeMode.Intersection).Completed += handle =>
         {
-            LoadedUltimates = handle.Result.ToList(); // アセットをキャッシュ
+            // 解放済みの必殺技だけをキャッシュに保存
+            LoadedUltimates = FilterUnlockedObjects(handle.Result);
             var options = LoadedUltimates.Select(a => new TMP_Dropdown.OptionData { text = a.abilityName }).ToList();
+
             ultimate.ClearOptions();
             ultimate.AddOptions(options);
             onComplete?.Invoke();
         };
+    }
+
+    // 共通のアンロック判定ヘルパー（オブジェクト自体を絞り込んで返す）
+    private List<T> FilterUnlockedObjects<T>(IEnumerable<T> allItems) where T : IUnlockableItem
+    {
+        List<T> unlockedList = new List<T>();
+        if (allItems == null) return unlockedList;
+
+        foreach (var item in allItems)
+        {
+            if (item == null) continue;
+
+            if (IsStageUnlocked(item.UnlockStage))
+            {
+                unlockedList.Add(item);
+            }
+        }
+        return unlockedList;
+    }
+
+    // StageProgressManager と連携したステージ到達判定
+    private bool IsStageUnlocked(int requiredStage)
+    {
+        if (Systems.StageProgressManager.Instance != null)
+        {
+            return Systems.StageProgressManager.Instance.IsItemUnlocked(requiredStage);
+        }
+        return requiredStage <= 1;
     }
 
     public void ApplySaveDataToUI(Save.GameSaveData data, AbilityData skillData, AbilityData ultimateData)
@@ -110,7 +164,6 @@ public class CustomizeUIController : MonoBehaviour
         if (skillData != null) SetDropdownValueByText(skill, skillData.abilityName);
         if (ultimateData != null) SetDropdownValueByText(ultimate, ultimateData.abilityName);
 
-        // 初期表示時の説明文を更新
         UpdateDescriptions();
     }
 
@@ -139,8 +192,8 @@ public class CustomizeUIController : MonoBehaviour
 
     public List<BulletType> GetCurrentBullets() => bulletTypes.Select(b => Enum.Parse<BulletType>(b.options[b.value].text)).ToList();
     public List<string> GetCurrentPatterns() => patterns.Select(p => p.options[p.value].text).ToList();
-    public string GetCurrentSkillText() => skill.options[skill.value].text;
-    public string GetCurrentUltimateText() => ultimate.options[ultimate.value].text;
+    public string GetCurrentSkillText() => skill.options.Count > 0 ? skill.options[skill.value].text : string.Empty;
+    public string GetCurrentUltimateText() => ultimate.options.Count > 0 ? ultimate.options[ultimate.value].text : string.Empty;
 
     public bool HasConfirmationCanvas => confirmationCanvas != null;
     public void ShowConfirmation() => confirmationCanvas.gameObject.SetActive(true);

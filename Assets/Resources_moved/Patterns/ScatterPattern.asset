@@ -15,6 +15,7 @@ MonoBehaviour:
   patternId: 4
   patternName: ScatterPattern
   fireRate: 1
+  unlockStage: 16
   bulletCount: 8
   spreadAngle: 45
   minSpeedMultiplier: 0.8
