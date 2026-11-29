@@ -21,4 +21,9 @@ public class OnClickLoadScene : MonoBehaviour
     {
         OptionSceneLoader.OpenOptionScene();
     }
+
+    public void OpenHowToPlay()
+    {
+        HowToPlaySceneLoader.OpenHowToPlayScene();
+    }
 }
