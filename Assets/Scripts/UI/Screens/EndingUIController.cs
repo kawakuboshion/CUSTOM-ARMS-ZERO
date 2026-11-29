@@ -67,14 +67,14 @@ namespace UI
 
         private IEnumerator EndingSequenceRoutine()
         {
-            // 祝福メッセージを2秒かけてゆっくりフェードアウト
+            // 祝福メッセージを10秒かけてゆっくりフェードアウト
             if (celebrationGroup != null)
             {
                 float timer = 0f;
-                while (timer < 2.0f)
+                while (timer < 10.0f)
                 {
                     timer += Time.deltaTime;
-                    celebrationGroup.alpha -= 1 - Mathf.Clamp01(timer / 2.0f);
+                    celebrationGroup.alpha = 1 - Mathf.Clamp01(timer / 10.0f);
                     yield return null;
                 }
                 celebrationGroup.alpha = 0f;
