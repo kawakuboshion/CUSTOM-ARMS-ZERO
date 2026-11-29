@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Title.unity
     guid: 4e8d10eb40bb7354cab06136a7dbaaa3
   - enabled: 1
+    path: Assets/Scenes/HowToPlay.unity
+    guid: ce02dcec2de26d743beeee6f1f33ac2d
+  - enabled: 1
     path: Assets/Scenes/StageSelect.unity
     guid: 9999cad301ebc3344b9e82db966b65b4
   - enabled: 1
@@ -29,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: 03d93b680f1e09f449522d97c160df3f
+  - enabled: 1
+    path: Assets/Scenes/Ending.unity
+    guid: 07182255aad360e45a2a0096b9f3398a
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 4a74958288509f249ad38ac3f63ba4e1, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
