@@ -10,6 +10,7 @@ namespace Save
     {
         // 1. ステージ進捗データ
         public int stageUnlocked = 1; //アンロックされているステージ(ビットフラグとして使用、初期値はステージ1のみ）
+        public bool isAllStagesCleared = false;
 
         // 2. プレイヤーのカスタマイズデータ（以前のものを統合）
         public List<BulletType> EquippedBullets;       // 選択中の弾の種類（Enum）

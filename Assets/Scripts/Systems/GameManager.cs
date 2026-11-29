@@ -98,17 +98,32 @@ namespace Systems
                 Ability.TimeSlowManager.Instance.ResetTimeScale();
             }
 
+            int clearedStage = 1;
             // リザルト画面へ引き継ぐデータをセットし、次ステージをアンロック＆セーブ
             if (StageProgressManager.Instance != null)
             {
+                clearedStage = StageProgressManager.Instance.CurrentPlayingStageNum;
                 StageProgressManager.Instance.LastResultScore = CurrentScore;
                 StageProgressManager.Instance.IsLastStageCleared = true;
                 StageProgressManager.Instance.ClearCurrentStage(); // アンロック保存
             }
 
             currentScore = 0;
-            // リザルトシーンへ遷移
-            UnityEngine.SceneManagement.SceneManager.LoadScene("Result");
+            // 最終ステージ（20面）クリアならエンディングシーンへ、それ以外は通常のリザルトシーンへ
+            if (clearedStage >= StageProgressManager.MaxStageCount)
+            {
+                StartCoroutine(LoadSceneWithDelayRoutine("Ending", 2.0f)); // ラスボス撃破の余韻を2秒残して遷移
+            }
+            else
+            {
+                UnityEngine.SceneManagement.SceneManager.LoadScene("Result");
+            }
+        }
+
+        private System.Collections.IEnumerator LoadSceneWithDelayRoutine(string sceneName, float delay)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
         }
 
         public void TriggerGameOver()

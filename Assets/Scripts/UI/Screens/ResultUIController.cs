@@ -23,7 +23,7 @@ namespace UI
         [Header("新規アンロック通知UI")]
         [SerializeField] private GameObject unlockNotificationPanel; // 通知枠全体のパネル
         [SerializeField] private TMP_Text unlockedItemsText;         // 解放された装備一覧を表示するテキスト
-        [SerializeField] private string unlockSeKey = "UnlockSE";    // 解放時のファンファーレSE
+        [SerializeField] private string unlockSeKey = "Unlock";    // 解放時のファンファーレSE
 
         [Header("遷移ボタン")]
         [SerializeField] private Button nextStageButton;
@@ -36,7 +36,7 @@ namespace UI
 
         [Header("演出・サウンド設定")]
         [SerializeField] private float scoreCountDuration = 1.0f;
-        [SerializeField] private string clearBgmKey = "StageClearBGM";
+        [SerializeField] private string clearBgmKey = "Result";
         [SerializeField] private string buttonSeKey = "SelectSE";
 
         private void Awake()
