@@ -12,6 +12,8 @@ namespace Systems
         public int LastResultScore { get; set; } = 0;       // リザルト画面へ渡す最終スコア
         public bool IsLastStageCleared { get; set; } = false; // クリアかゲームオーバーかの判定用
         public int NewlyUnlockedStage { get; private set; } = -1;
+        public const int MaxStageCount = 20;
+        public bool IsAllStagesCleared => SaveData != null && SaveData.isAllStagesCleared;
 
 
         private void Awake()
@@ -35,20 +37,26 @@ namespace Systems
 
         public void ClearCurrentStage()
         {
-            int previousUnlocked = SaveData.stageUnlocked;
-
-            // 現在のステージをクリアしたことで、次のステージ（CurrentPlayingStageNum + 1）が解放される判定
             int nextStage = CurrentPlayingStageNum + 1;
-            if (nextStage > SaveData.stageUnlocked && nextStage <= 20)
+
+            // 通常ステージクリア時の次ステージ解放
+            if (nextStage > SaveData.stageUnlocked && nextStage <= MaxStageCount)
             {
                 SaveData.stageUnlocked = nextStage;
-                NewlyUnlockedStage = nextStage; // 新規アンロック発生！
-                SaveManager.Save(SaveData);
+                NewlyUnlockedStage = nextStage;
             }
             else
             {
-                NewlyUnlockedStage = -1; // すでにクリア済みのステージだった場合は通知しない
+                NewlyUnlockedStage = -1;
             }
+
+            // 最終ステージ（Stage 20）をクリアした場合、全ステージ制覇フラグを保存
+            if (CurrentPlayingStageNum >= MaxStageCount)
+            {
+                SaveData.isAllStagesCleared = true;
+            }
+
+            SaveManager.Save(SaveData);
         }
 
         public bool IsItemUnlocked(int requiredStage)
