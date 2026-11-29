@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TimeSlow
   m_EditorClassIdentifier: Assembly-CSharp::Ability.TimeSlowUltData
   abilityName: TimeSlow
-  description: Time Slow
+  description: "\u6642\u9593\u306E\u6D41\u308C\u3092\u9045\u304F\u3059\u308B\u3002\u81EA\u5206\u4EE5\u5916\u306E\u52D5\u304D\u304C\u9045\u304F\u306A\u308B\u3002"
   icon: {fileID: 0}
   cooldownTime: 5
   unlockStage: 16

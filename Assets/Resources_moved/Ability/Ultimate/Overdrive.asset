@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Overdrive
   m_EditorClassIdentifier: Assembly-CSharp::Ability.OverdriveUltData
   abilityName: Overdrive
-  description: Overdrive
+  description: "\u6A5F\u4F53\u306E\u30EA\u30DF\u30C3\u30BF\u30FC\u3092\u89E3\u9664\u3057\u3001\u4E00\u5B9A\u6642\u9593\u5F37\u5316\u3092\u5F97\u308B\u3002"
   icon: {fileID: 0}
   cooldownTime: 5
+  unlockStage: 1
   buffs:
   - {fileID: 11400000, guid: 933c807edb6913d4b99d859554693714, type: 2}
   - {fileID: 11400000, guid: 75f2a05ba3b580e4280c728dd8eecd6a, type: 2}

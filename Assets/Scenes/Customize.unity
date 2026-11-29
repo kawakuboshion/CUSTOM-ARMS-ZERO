@@ -757,7 +757,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: daiojefioahepijfe90aj90fuj09sauje90
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a034674b372792943a1c54d362f7b144, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb208c0549665584e957d338eb37afdb, type: 2}
   m_sharedMaterial: {fileID: -5963720489182951567, guid: a034674b372792943a1c54d362f7b144, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -824,7 +824,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &312217829
@@ -4373,7 +4373,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: daiojefioahepijfe90aj90fuj09sauje90
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a034674b372792943a1c54d362f7b144, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb208c0549665584e957d338eb37afdb, type: 2}
   m_sharedMaterial: {fileID: -5963720489182951567, guid: a034674b372792943a1c54d362f7b144, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -4440,7 +4440,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1515786369
@@ -6330,6 +6330,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4861914932037472840, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1919432298}
+    - targetCorrespondingSourceObject: {fileID: 4861914932037472840, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1919432301}
   m_SourcePrefab: {fileID: 100100000, guid: 13f5c39bd11930b44b08ffaa3e724f0f, type: 3}
 --- !u!1 &1919432295 stripped
 GameObject:
@@ -6392,6 +6395,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65caf91a6ce2f7947bbef5834bd701b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerCustomReceiver
+--- !u!114 &1919432301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1919432295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2099c0fb1f416d845ab5a778b7b9b567, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CircleBoundary
+  mapRadius: 10
 --- !u!1 &2028995529
 GameObject:
   m_ObjectHideFlags: 0

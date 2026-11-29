@@ -23,8 +23,8 @@ namespace Save
                 stageUnlocked = 1,
                 EquippedBullets = new() { BulletType.NormalBullet },
                 PatternAssetNames = new() { "1WayPattern" },
-                EquippedSkillName = "Body Attack",
-                EquippedUltimateName = "Energy Burst"
+                EquippedSkillName = "Heal",
+                EquippedUltimateName = "Overdrive"
             };
             Save(newData);
             return newData;
