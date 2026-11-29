@@ -18,13 +18,11 @@ namespace Systems
         // セーブデータを確認して、ボタンの有効・無効をカチカチ切り替える核心の処理
         private void RefreshStageButtons()
         {
-            if (StageProgressManager.Instance == null) return;
-
-            int stageUnlocked = StageProgressManager.Instance.SaveData.stageUnlocked;
+            int stageUnlocked = Save.SaveManager.Load().stageUnlocked;
 
             for (int i = 0; i < stageButtons.Count; i++)
             {
-                if ((stageUnlocked & 1 << i) != 0)
+                if (i <= stageUnlocked - 1)
                 {
                     // アンロックされている：ボタンを押せるようにする
                     stageButtons[i].interactable = true;

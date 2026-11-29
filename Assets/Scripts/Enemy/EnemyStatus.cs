@@ -63,6 +63,7 @@ namespace Enemy
         public static event Action<EnemyStatus> OnBossSpawned;
         public static event Action<EnemyStatus> OnBossHpChanged;
         public static event Action<EnemyStatus> OnBossDefeated;
+        private bool isDead = false; // 二重死亡防止フラグ
 
         private void Start()
         {
@@ -109,38 +110,51 @@ namespace Enemy
         // 敵のHPが0になって消滅する関数内
         public void Die()
         {
-            // ボスであればHPバー非表示イベントを発火
-            if (IsBoss)
+            if (isDead) return; // すでに死亡処理に入っていたら無視
+            isDead = true;
+
+            if (TryGetComponent<SpriteRenderer>(out var sr)) sr.enabled = false;
+
+            try
             {
-                OnBossDefeated?.Invoke(this);
+                // ボスであればHPバー非表示イベントを発火
+                if (IsBoss)
+                {
+                    OnBossDefeated?.Invoke(this);
+                }
+
+                // 爆発エフェクトの生成
+                ObjectPool.Instance.Spawn(PoolObjectType.SmallExplosion, transform.position, Quaternion.identity);
+
+                // 効果音（SE）の再生
+                if (SoundManager.Instance != null)
+                {
+                    SoundManager.Instance.PlaySE(explosionSeKey);
+                }
+
+
+                if (Item.ItemDropManager.Instance != null)
+                {
+                    // 敵の現在位置にアイテムをドロップ（例：ボスなら確率100%(=1.0f)にするなどの個別設定も可能）
+                    Item.ItemDropManager.Instance.TryDropItem(transform.position);
+                }
+
+                if (GameManager.Instance != null)
+                {
+                    // スコアの加算
+                    GameManager.Instance.AddScore(scoreValue);
+                    // 敵の数を減らす
+                    GameManager.Instance.UnregisterEnemy();
+                }
+
+                // プールに戻る、または破棄
+                Destroy(gameObject);
             }
-
-            // 爆発エフェクトの生成
-            ObjectPool.Instance.Spawn(PoolObjectType.SmallExplosion, transform.position, Quaternion.identity);
-
-            // 効果音（SE）の再生
-            if (SoundManager.Instance != null)
+            catch (System.Exception e)
             {
-                SoundManager.Instance.PlaySE(explosionSeKey);
+                // 万が一ドロップ処理等でエラーが出てもログに残し、下のDestroyは必ず実行させる
+                Debug.LogError($"[{EnemyName}] 死亡時処理でエラーが発生しました: {e.Message}");
             }
-
-
-            if (Item.ItemDropManager.Instance != null)
-            {
-                // 敵の現在位置にアイテムをドロップ（例：ボスなら確率100%(=1.0f)にするなどの個別設定も可能）
-                Item.ItemDropManager.Instance.TryDropItem(transform.position);
-            }
-
-            if(GameManager.Instance != null)
-            {
-                // スコアの加算
-                GameManager.Instance.AddScore(scoreValue);
-                // 敵の数を減らす
-                GameManager.Instance.UnregisterEnemy();
-            }
-
-            // プールに戻る、または破棄
-            Destroy(gameObject);
         }
 
 

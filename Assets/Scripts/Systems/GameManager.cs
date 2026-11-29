@@ -70,6 +70,10 @@ namespace Systems
         public void SetEnemySpawner(EnemySpawner spawner)
         {
             enemySpawner = spawner;
+
+            // 新しいスポナーが登録された＝ステージ開始なので、前プレイの残骸をすべてリセット
+            activeEnemyCount = 0; // ※生存敵数や統計カウンターがある場合は0に初期化
+            currentScore = 0;     // スコアをステージ開始時にリセットする場合
         }
 
         // 敵が倒された（または画面外で消えた）時にカウントを減らす関数

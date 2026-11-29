@@ -34,11 +34,14 @@ namespace Ability
 
         private void Update()
         {
+            // ポーズ中（時間停止中）はクールタイムを進めない
+            if (TimeSlowManager.IsPaused) return;
+
             for (int i = 0; i < cooldownTimers.Length; i++)
             {
                 if (cooldownTimers[i] > 0f)
                 {
-                    // タイムスロー中でも正常にクールタイムが進むよう unscaledDeltaTime を使用
+                    // タイムスロー中は正常に進み、ポーズ中だけは上のガードで完全に止まる
                     cooldownTimers[i] = Mathf.Max(0f, cooldownTimers[i] - Time.unscaledDeltaTime);
                     NotifyCooldown((AbilityType)i);
                 }

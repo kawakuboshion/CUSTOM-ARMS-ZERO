@@ -33,7 +33,7 @@ public class CustomizeSaveManager
 
     public IEnumerator SaveData(List<BulletType> bullets, List<string> patterns, string skillText, string ultimateText)
     {
-        GameSaveData saveData = new GameSaveData();
+        GameSaveData saveData = LoadRawData();
         saveData.EquippedBullets = bullets;
         saveData.PatternAssetNames = patterns;
 

@@ -14,7 +14,7 @@ namespace UI.HUD
         [SerializeField] private CanvasGroup warningCanvasGroup; // 点滅アニメーション用
         [SerializeField] private float warningDuration = 3.0f;   // 警告を表示する秒数
         [SerializeField] private string warningSeKey = "WarningAlarmSE";
-        [SerializeField] private string bossBgmKey = "Boss_BGM";
+        [SerializeField] private string bossBgmKey = "Boss";
 
         [Header("画面上部のボスHPバーUI")]
         [SerializeField] private GameObject bossHpBarPanel;    // HPバー全体の親パネル

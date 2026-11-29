@@ -37,6 +37,7 @@ namespace Systems
 
         public void ClearCurrentStage()
         {
+            LoadGameProgress();
             int nextStage = CurrentPlayingStageNum + 1;
 
             // 通常ステージクリア時の次ステージ解放

@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04c462d4eba43a740bc0c32d568b4ca9, type: 3}
-  m_Name: Body Attack
+  m_Name: BodyAttack
   m_EditorClassIdentifier: Assembly-CSharp::Ability.BodyAttack
-  abilityName: Body Attack
+  abilityName: BodyAttack
   description: "\u6A5F\u4F53\u3067\u4F53\u5F53\u305F\u308A\u3092\u3059\u308B\u3002\u5B9F\u884C\u4E2D\u306F\u7121\u6575\u306B\u306A\u308B\u3002"
   icon: {fileID: 0}
   cooldownTime: 5
   unlockStage: 4
-  damageAmount: 10
+  damageAmount: 30
   attackRange: 1
   attackDuration: 0.5
   speedBoost: 20

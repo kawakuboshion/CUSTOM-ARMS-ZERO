@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43bd128b53950f14182a386877122627, type: 3}
-  m_Name: CirclePattern
+  m_Name: Circle8WayPattern
   m_EditorClassIdentifier: Assembly-CSharp::Pattern.CirclePatternData
   patternId: 2
-  patternName: Circle Pattern
+  patternName: Circle 8Way Pattern
   fireRate: 2
-  unlockStage: 8
-  bulletCount: 16
+  unlockStage: 6
+  bulletCount: 8
   startAngleOffset: 0

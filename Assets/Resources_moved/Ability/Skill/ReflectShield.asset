@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c3cf5836b6760d43b08bcea284887e6, type: 3}
-  m_Name: Reflect Shield
+  m_Name: ReflectShield
   m_EditorClassIdentifier: Assembly-CSharp::Ability.ReflectShield
-  abilityName: Reflect Shield
+  abilityName: ReflectShield
   description: "\u6575\u306E\u5F3E\u3092\u53CD\u5C04\u3059\u308B\u30B7\u30FC\u30EB\u30C9\u3092\u6A5F\u4F53\u306E\u5468\u56F2\u306B\u5C55\u958B\u3059\u308B\u3002"
   icon: {fileID: 0}
   cooldownTime: 5

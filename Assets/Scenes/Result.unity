@@ -809,51 +809,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &472812156
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 472812158}
-  - component: {fileID: 472812157}
-  m_Layer: 0
-  m_Name: PlayBGM
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &472812157
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 472812156}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e97160769a4accd41b7280b5a22bcf7f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Common.PlayBGM
-  bgmKey: Result
---- !u!4 &472812158
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 472812156}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.54159, y: 0.80518, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1717,16 +1672,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI.ResultUIController
   stageTitleText: {fileID: 1967894111}
   finalScoreText: {fileID: 1317550408}
-  unlockNotificationPanel: {fileID: 0}
-  unlockedItemsText: {fileID: 0}
-  unlockSeKey: UnlockSE
+  unlockNotificationPanel: {fileID: 1825556110}
+  unlockedItemsText: {fileID: 1687181121}
+  unlockSeKey: Unlock
   nextStageButton: {fileID: 401452265}
   stageSelectButton: {fileID: 631820296}
-  totalStagesCount: 3
+  totalStagesCount: 20
   gameplaySceneName: GamePlay
   stageSelectSceneName: StageSelect
   scoreCountDuration: 1
-  clearBgmKey: StageClearBGM
+  clearBgmKey: Result
   buttonSeKey: SelectSE
 --- !u!4 &939393382
 Transform:
@@ -2899,5 +2854,4 @@ SceneRoots:
   - {fileID: 1711486784}
   - {fileID: 2124114797}
   - {fileID: 939393382}
-  - {fileID: 472812158}
   - {fileID: 147639339}

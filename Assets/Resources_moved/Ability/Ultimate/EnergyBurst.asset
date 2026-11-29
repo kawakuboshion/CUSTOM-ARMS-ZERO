@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4a111ce3580d114b90f548016daa5b5, type: 3}
-  m_Name: Energy Burst
+  m_Name: EnergyBurst
   m_EditorClassIdentifier: Assembly-CSharp::Ability.EnergyBurstData
-  abilityName: Energy Burst
+  abilityName: EnergyBurst
   description: "\u30A8\u30CD\u30EB\u30AE\u30FC\u3092\u5186\u72B6\u306B\u653E\u51FA\u3057\u3001\u5468\u56F2\u306E\u6575\u306B\u653B\u6483\u3059\u308B\u3002"
   icon: {fileID: 0}
   cooldownTime: 5

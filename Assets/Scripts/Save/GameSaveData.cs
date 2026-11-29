@@ -9,7 +9,7 @@ namespace Save
     public class GameSaveData
     {
         // 1. ステージ進捗データ
-        public int stageUnlocked = 1; //アンロックされているステージ(ビットフラグとして使用、初期値はステージ1のみ）
+        public int stageUnlocked = 1; //アンロックされているステージ(初期値はステージ1のみ）
         public bool isAllStagesCleared = false;
 
         // 2. プレイヤーのカスタマイズデータ（以前のものを統合）

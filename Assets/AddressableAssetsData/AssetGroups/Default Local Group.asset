@@ -76,6 +76,12 @@ MonoBehaviour:
     - Json
     - Stage
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 14d3863d872a6db4583a83c4ae170150
+    m_Address: Patterns/Circle8WayPattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Patterns
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1a2acffd4b8334b48b0ff3e46eb08852
     m_Address: Json/Stage/Stage_6
     m_ReadOnly: 0
@@ -123,7 +129,7 @@ MonoBehaviour:
     - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2bec11ad6b2fced4cb8b5811920d842b
-    m_Address: Patterns/CirclePattern
+    m_Address: Patterns/Circle16WayPattern
     m_ReadOnly: 0
     m_SerializedLabels:
     - Patterns
@@ -156,7 +162,7 @@ MonoBehaviour:
     - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 423c5996383059c47bf6a2148f6b4b50
-    m_Address: Ability/Ultimate/Drone Swarm
+    m_Address: Ability/Ultimate/DroneSwarm
     m_ReadOnly: 0
     m_SerializedLabels:
     - Ability
@@ -327,7 +333,7 @@ MonoBehaviour:
     - SpawnableItems
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 925cd72b76ade344f9674d201342fea5
-    m_Address: Ability/Skill/Body Attack
+    m_Address: Ability/Skill/BodyAttack
     m_ReadOnly: 0
     m_SerializedLabels:
     - Ability
@@ -338,6 +344,12 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - Buff
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 978720ffdbf08224f8331d2bc39fdf1b
+    m_Address: Patterns/5WayPattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Patterns
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 99b3fd9eb9eb97141be9c455578b5c1f
     m_Address: Json/Stage/Stage_12
@@ -405,6 +417,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Json
     - Stage
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b34fcd24190c48e4aadcd047362c34f4
+    m_Address: Patterns/Circle24WayPattern
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Patterns
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bb781a16fa5fc8f49962d83e2f9d3754
     m_Address: Ability/Skill/GravityWell
@@ -507,7 +525,7 @@ MonoBehaviour:
     - Image
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ecc5d7e266ce89442826d982d3464596
-    m_Address: Ability/Ultimate/Energy Burst
+    m_Address: Ability/Ultimate/EnergyBurst
     m_ReadOnly: 0
     m_SerializedLabels:
     - Ability
@@ -562,7 +580,7 @@ MonoBehaviour:
     - Stage
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fbb792baecb717c4ebc323ce3b278d5d
-    m_Address: Ability/Skill/Reflect Shield
+    m_Address: Ability/Skill/ReflectShield
     m_ReadOnly: 0
     m_SerializedLabels:
     - Ability

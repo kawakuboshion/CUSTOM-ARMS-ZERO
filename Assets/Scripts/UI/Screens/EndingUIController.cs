@@ -59,7 +59,7 @@ namespace UI
                 finalScoreText.text = $"FINAL SCORE: {finalScore:N0}";
             }
 
-            if (celebrationGroup != null) celebrationGroup.alpha = 0f;
+            if (celebrationGroup != null) celebrationGroup.alpha = 1f;
 
             // エンディング演出シーケンスを開始
             StartCoroutine(EndingSequenceRoutine());
@@ -67,17 +67,18 @@ namespace UI
 
         private IEnumerator EndingSequenceRoutine()
         {
-            // 祝福メッセージを2秒かけてゆっくりフェードイン
+            // 祝福メッセージを2秒かけてゆっくりフェードアウト
             if (celebrationGroup != null)
             {
                 float timer = 0f;
                 while (timer < 2.0f)
                 {
                     timer += Time.deltaTime;
-                    celebrationGroup.alpha = Mathf.Clamp01(timer / 2.0f);
+                    celebrationGroup.alpha -= 1 - Mathf.Clamp01(timer / 2.0f);
                     yield return null;
                 }
-                celebrationGroup.alpha = 1f;
+                celebrationGroup.alpha = 0f;
+                celebrationGroup.gameObject.SetActive(false);
             }
 
             yield return new WaitForSeconds(1.5f);

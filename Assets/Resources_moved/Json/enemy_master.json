@@ -131,7 +131,7 @@
       "MoveSpeed": 2.8,
       "RotateSpeed": 3.0,
       "AiJsonName": "sniper_enemy_ai",
-      "BulletTypeName": [ "SplitBullet" ],
+      "BulletTypeName": [ "SplitBullet_Normal" ],
       "PatternAssetName": [ "1WayPattern" ],
       "EquippedAbilities": []
     },
@@ -221,7 +221,7 @@
       "MoveSpeed": 2.6,
       "RotateSpeed": 3.0,
       "AiJsonName": "wave_enemy_ai",
-      "BulletTypeName": [ "SplitBullet" ],
+      "BulletTypeName": [ "SplitBullet_Normal" ],
       "PatternAssetName": [ "3WayPattern" ],
       "EquippedAbilities": []
     },
@@ -266,7 +266,7 @@
       "MoveSpeed": 3.0,
       "RotateSpeed": 3.5,
       "AiJsonName": "boss_phase_ai",
-      "BulletTypeName": [ "SplitBullet" ],
+      "BulletTypeName": [ "SplitBullet_Homing" ],
       "PatternAssetName": [ "ScatterPattern" ],
       "EquippedAbilities": [ "ReflectShield" ]
     },
@@ -281,7 +281,7 @@
       "MoveSpeed": 2.8,
       "RotateSpeed": 3.5,
       "AiJsonName": "boss_phase_ai",
-      "BulletTypeName": [ "NormalBullet", "SplitBullet" ],
+      "BulletTypeName": [ "NormalBullet", "SplitBullet_Normal" ],
       "PatternAssetName": [ "5WayPattern", "Circle16WayPattern" ],
       "EquippedAbilities": [ "BulletClear", "GravityWell" ]
     },
@@ -311,7 +311,7 @@
       "MoveSpeed": 1.5,
       "RotateSpeed": 2.0,
       "AiJsonName": "boss_heavy_ai",
-      "BulletTypeName": [ "PiercingBullet", "SplitBullet" ],
+      "BulletTypeName": [ "PiercingBullet", "SplitBullet_Piercing" ],
       "PatternAssetName": [ "ScatterPattern", "Circle24WayPattern" ],
       "EquippedAbilities": [ "DroneSwarm", "ReflectShield" ]
     },
@@ -326,7 +326,7 @@
       "MoveSpeed": 4.0,
       "RotateSpeed": 6.0,
       "AiJsonName": "boss_heavy_ai",
-      "BulletTypeName": [ "HomingBullet", "SplitBullet", "PiercingBullet" ],
+      "BulletTypeName": [ "HomingBullet", "SplitBullet_Homing", "PiercingBullet" ],
       "PatternAssetName": [ "Circle24WayPattern", "ScatterPattern", "5WayPattern" ],
       "EquippedAbilities": [ "GravityWell", "DroneSwarm" ]
     },
@@ -356,9 +356,9 @@
       "MoveSpeed": 3.8,
       "RotateSpeed": 5.0,
       "AiJsonName": "boss_heavy_ai",
-      "BulletTypeName": [ "HomingBullet", "SplitBullet", "PiercingBullet" ],
+      "BulletTypeName": [ "HomingBullet", "SplitBullet_Homing", "PiercingBullet" ],
       "PatternAssetName": [ "Circle24WayPattern", "ScatterPattern", "5WayPattern" ],
       "EquippedAbilities": [ "ReflectShield", "DroneSwarm" ]
     }
-  ] 
+  ]
 }

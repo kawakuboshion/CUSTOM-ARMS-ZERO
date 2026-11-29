@@ -15,6 +15,6 @@ MonoBehaviour:
   abilityName: BulletClear
   description: "\u5468\u56F2\u306B\u3042\u308B\u6575\u306E\u5F3E\u3092\u6D88\u3059\u3002"
   icon: {fileID: 0}
-  cooldownTime: 5
+  cooldownTime: 1
   unlockStage: 8
   clearRadius: 15

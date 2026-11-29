@@ -68,7 +68,6 @@ public class CustomizeUIController : MonoBehaviour
             BulletType.SplitBullet_Normal => 16,     // Stage 15 ボス撃破後（16面到達）で解放
             BulletType.SplitBullet_Homing => 17,
             BulletType.SplitBullet_Piercing => 18,
-            BulletType.SplitBullet_Split => 19,
             _ => 1
         };
     }

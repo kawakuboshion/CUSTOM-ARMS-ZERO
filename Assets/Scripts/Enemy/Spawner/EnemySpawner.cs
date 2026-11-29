@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Systems;
 using UnityEngine;
@@ -21,17 +20,15 @@ namespace Enemy
         private List<SpawnEvent> spawnTimeline = new List<SpawnEvent>();
         private float elapsedTime = 0f;
 
-        // UIに進捗を伝えるためのイベント
-        public static event Action<TimelineProgressInfo> OnTimelineProgressChanged;
-
-        // 統計用のカウンター
-        private TimelineProgressInfo timelineProgressInfo;
-
         private AsyncOperationHandle<TextAsset> handle;
         private int currentStageNum = 1;
 
         private void Awake()
         {
+            // リトライや途中退出後の再突入時に、必ず時間を通常速度に戻す
+            Ability.TimeSlowManager.SetPaused(false);
+            Time.timeScale = 1.0f;
+
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.SetEnemySpawner(this);
@@ -52,35 +49,13 @@ namespace Enemy
             LoadStage(targetJsonName);
         }
 
-        private void NotifyProgress()
-        {
-            // 残りウェーブ数も最新値に同期
-            timelineProgressInfo.remainingCount = spawnTimeline.Count;
-
-            // 現在の目標テキストを条件クラスから取得
-            if (spawnTimeline.Count > 0 && spawnTimeline[0].condition != null)
-            {
-                string conditionText = spawnTimeline[0].condition.ConditionText;
-                timelineProgressInfo.currentConditionText = conditionText;
-            }
-            else
-            {
-                timelineProgressInfo.currentConditionText = "ALL WAVES SPAWNED";
-            }
-
-            // イベントを発火してUIシーンに届ける
-            OnTimelineProgressChanged?.Invoke(timelineProgressInfo);
-        }
-
         public int GetSpawnTimeLineCount() { return spawnTimeline.Count; }
 
-        void Update()
+        private void Update()
         {
             if (spawnTimeline.Count == 0) return;
 
             elapsedTime += Time.deltaTime;
-
-            NotifyProgress();
 
             spawnTimeline[0].condition.UpdateConditon();
 
@@ -88,11 +63,6 @@ namespace Enemy
             {
                 Spawn(spawnTimeline[0]);
                 spawnTimeline.RemoveAt(0);
-
-                timelineProgressInfo.completedCount++; // 達成数をカウントアップ
-
-                // タイムラインが進んだのでUIに最新情報を通知
-                NotifyProgress();
             }
         }
 
@@ -131,10 +101,6 @@ namespace Enemy
             {
                 elapsedTime = 0f; // リトライや連続ロード時のために経過時間をリセット
                 spawnTimeline = SpawnerJsonLoader.LoadTimelineFromJson(stageJson.text);
-                timelineProgressInfo.remainingCount = spawnTimeline.Count;
-                timelineProgressInfo.completedCount = 0;
-
-                NotifyProgress();
             }
             else
             {
@@ -154,7 +120,7 @@ namespace Enemy
                 }
                 else
                 {
-                    Debug.LogError($"AddressablesからのステージJSONロードに失敗しました: Json/{stageJsonName}");
+                    Debug.LogError($"AddressablesからのステージJSONロードに失敗しました: Json/Stage/{stageJsonName}");
                 }
             };
         }

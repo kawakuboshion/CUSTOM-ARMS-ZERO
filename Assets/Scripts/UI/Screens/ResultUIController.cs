@@ -169,7 +169,6 @@ namespace UI
                 BulletType.SplitBullet_Normal => 16,     // Stage 15 ボス撃破後（16面到達）で解放
                 BulletType.SplitBullet_Homing => 17,
                 BulletType.SplitBullet_Piercing => 18,
-                BulletType.SplitBullet_Split => 19,
                 _ => 1
             };
         }
@@ -197,13 +196,22 @@ namespace UI
         {
             if (SoundManager.Instance != null) SoundManager.Instance.PlaySE(buttonSeKey);
 
+            int nextStageNum = 1;
             if (StageProgressManager.Instance != null)
             {
                 StageProgressManager.Instance.CurrentPlayingStageNum++;
+                nextStageNum = StageProgressManager.Instance.CurrentPlayingStageNum;
+            }
+
+            // 次のステージ番号に合わせたJSONファイル名（例: "Stage_2"）をセットして遷移
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.StageJsonName = $"Stage_{nextStageNum}";
             }
 
             SceneManager.LoadScene(gameplaySceneName);
         }
+
 
         public void OnClickStageSelect()
         {
