@@ -7,7 +7,7 @@ namespace Systems
     {
         public const string OptionSceneName = "Option";
 
-        // 現在オプションシーンがロード（表示）されているかどうか
+        // 現在シーンがロード（表示）されているかどうか
         public static bool IsOptionOpen
         {
             get
@@ -17,7 +17,7 @@ namespace Systems
             }
         }
 
-        // オプション画面を重ねて開く（タイトル画面・ポーズ画面のどちらからでも呼べる）
+        // 画面を重ねて開く（タイトル画面・ポーズ画面のどちらからでも呼べる）
         public static void OpenOptionScene()
         {
             if (IsOptionOpen) return; // 二重ロード防止
@@ -25,7 +25,7 @@ namespace Systems
             SceneManager.LoadSceneAsync(OptionSceneName, LoadSceneMode.Additive);
         }
 
-        // オプション画面を閉じる（シーンをアンロードする）
+        // 画面を閉じる（シーンをアンロードする）
         public static void CloseOptionScene()
         {
             if (!IsOptionOpen) return;
