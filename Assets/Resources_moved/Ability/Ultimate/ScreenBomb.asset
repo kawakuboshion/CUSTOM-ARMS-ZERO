@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ScreenBomb
   m_EditorClassIdentifier: Assembly-CSharp::Ability.ScreenBomb
   abilityName: ScreenBomb
-  description: ScreenBomb
+  description: "\u753B\u9762\u3092\u8986\u3044\u3064\u304F\u3059\u3088\u3046\u306A\u7206\u767A\u3092\u8D77\u3053\u3059\u3002"
   icon: {fileID: 0}
   cooldownTime: 5
   unlockStage: 12

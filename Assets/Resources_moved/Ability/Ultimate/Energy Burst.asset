@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Energy Burst
   m_EditorClassIdentifier: Assembly-CSharp::Ability.EnergyBurstData
   abilityName: Energy Burst
-  description: Burst
+  description: "\u30A8\u30CD\u30EB\u30AE\u30FC\u3092\u5186\u72B6\u306B\u653E\u51FA\u3057\u3001\u5468\u56F2\u306E\u6575\u306B\u653B\u6483\u3059\u308B\u3002"
   icon: {fileID: 0}
   cooldownTime: 5
   unlockStage: 4

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Body Attack
   m_EditorClassIdentifier: Assembly-CSharp::Ability.BodyAttack
   abilityName: Body Attack
-  description: Body Atta-----ck
+  description: "\u6A5F\u4F53\u3067\u4F53\u5F53\u305F\u308A\u3092\u3059\u308B\u3002\u5B9F\u884C\u4E2D\u306F\u7121\u6575\u306B\u306A\u308B\u3002"
   icon: {fileID: 0}
   cooldownTime: 5
   unlockStage: 4

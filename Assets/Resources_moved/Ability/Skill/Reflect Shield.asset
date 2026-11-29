@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Reflect Shield
   m_EditorClassIdentifier: Assembly-CSharp::Ability.ReflectShield
   abilityName: Reflect Shield
-  description: Reflect bullets
+  description: "\u6575\u306E\u5F3E\u3092\u53CD\u5C04\u3059\u308B\u30B7\u30FC\u30EB\u30C9\u3092\u6A5F\u4F53\u306E\u5468\u56F2\u306B\u5C55\u958B\u3059\u308B\u3002"
   icon: {fileID: 0}
   cooldownTime: 5
   unlockStage: 16
